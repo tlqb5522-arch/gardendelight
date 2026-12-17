@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "gardendelight",
+  "name": "Garden Delight",
+  "description": "Thêm dứa, sắn, cải xoăn, dâu tây, chuối, rau muống, khoai môn, đậu xanh và các món ăn cho Farmer's Delight.",
+  "version": "${version}",
+  "license": "MIT",
+  "authors": ["Tran Quoc"],
+  "icon": "assets/gardendelight/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.tranquoc.gardendelight.GardenDelight"
+    ],
+    "client": [
+      "com.tranquoc.gardendelight.client.GardenDelightClient"
+    ]
+  },
+  "depends": {
+    "minecraft": "~26.3",
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "farmersdelight": "*"
+  }
+}

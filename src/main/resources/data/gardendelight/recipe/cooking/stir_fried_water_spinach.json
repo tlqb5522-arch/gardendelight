@@ -1,0 +1,15 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "gardendelight:water_spinach",
+    "gardendelight:water_spinach",
+    "#gardendelight:garlic_or_onion"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:stir_fried_water_spinach",
+    "count": 1
+  }
+}

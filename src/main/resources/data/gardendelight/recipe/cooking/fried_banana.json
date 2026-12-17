@@ -1,0 +1,16 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "gardendelight:banana",
+    "gardendelight:banana",
+    "#c:foods/dough",
+    "minecraft:sugar"
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "id": "gardendelight:fried_banana",
+    "count": 2
+  }
+}

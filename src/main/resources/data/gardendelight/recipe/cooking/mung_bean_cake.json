@@ -1,0 +1,15 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "gardendelight:mung_beans",
+    "gardendelight:mung_beans",
+    "minecraft:sugar"
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "id": "gardendelight:mung_bean_cake",
+    "count": 4
+  }
+}

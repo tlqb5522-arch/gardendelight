@@ -1,0 +1,135 @@
+package com.tranquoc.gardendelight.registry;
+
+import com.tranquoc.gardendelight.GardenDelight;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
+import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.food.VillagerFood;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
+import vectorwing.farmersdelight.common.FoodValues;
+import vectorwing.farmersdelight.common.item.ConsumableItem;
+
+public final class GDItems {
+    private GDItems() {
+    }
+
+    // Thứ tự trong tab sáng tạo
+    public static final List<Item> ALL = new ArrayList<>();
+
+    // Cây dại
+    public static final Item WILD_PINEAPPLE = blockItem(GDBlocks.WILD_PINEAPPLE, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item WILD_CASSAVA = blockItem(GDBlocks.WILD_CASSAVA, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item WILD_KALE = blockItem(GDBlocks.WILD_KALE, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item WILD_STRAWBERRIES = blockItem(GDBlocks.WILD_STRAWBERRIES, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item WILD_BANANA = blockItem(GDBlocks.WILD_BANANA, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item WILD_WATER_SPINACH = blockItem(GDBlocks.WILD_WATER_SPINACH, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item WILD_TARO = blockItem(GDBlocks.WILD_TARO, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item WILD_MUNG_BEANS = blockItem(GDBlocks.WILD_MUNG_BEANS, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+
+    // Thùng và bao
+    public static final Item PINEAPPLE_CRATE = blockItem(GDBlocks.PINEAPPLE_CRATE, new Item.Properties());
+    public static final Item CASSAVA_CRATE = blockItem(GDBlocks.CASSAVA_CRATE, new Item.Properties());
+    public static final Item KALE_CRATE = blockItem(GDBlocks.KALE_CRATE, new Item.Properties());
+    public static final Item STRAWBERRY_CRATE = blockItem(GDBlocks.STRAWBERRY_CRATE, new Item.Properties());
+    public static final Item BANANA_CRATE = blockItem(GDBlocks.BANANA_CRATE, new Item.Properties());
+    public static final Item TARO_CRATE = blockItem(GDBlocks.TARO_CRATE, new Item.Properties());
+    public static final Item MUNG_BEAN_BAG = blockItem(GDBlocks.MUNG_BEAN_BAG, new Item.Properties());
+
+    // Nông sản và hạt giống (vật phẩm trồng được mang tên riêng, không lấy tên khối cây)
+    public static final Item PINEAPPLE = register("pineapple", Item::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH));
+    public static final Item PINEAPPLE_SLICE = register("pineapple_slice", Item::new,
+            food(GDFoods.PINEAPPLE_SLICE, FoodValues.ConsumableValues.FAST_FOOD).compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item PINEAPPLE_CROWN = seed("pineapple_crown", GDBlocks.PINEAPPLE_CROP, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+    public static final Item CASSAVA = seed("cassava", GDBlocks.CASSAVA_CROP, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item KALE = register("kale", Item::new,
+            villager(food(GDFoods.KALE, null).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item KALE_SEEDS = seed("kale_seeds", GDBlocks.KALE_CROP, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+    public static final Item STRAWBERRY = register("strawberry", Item::new,
+            villager(food(GDFoods.STRAWBERRY, FoodValues.ConsumableValues.FAST_FOOD).compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)));
+    public static final Item STRAWBERRY_SEEDS = seed("strawberry_seeds", GDBlocks.STRAWBERRY_CROP, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+    public static final Item BANANA = register("banana", Item::new,
+            villager(food(GDFoods.BANANA, null).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item BANANA_SHOOT = seed("banana_shoot", GDBlocks.BANANA_STALK, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item WATER_SPINACH = register("water_spinach", Item::new,
+            villager(food(GDFoods.WATER_SPINACH, FoodValues.ConsumableValues.FAST_FOOD).compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)));
+    public static final Item WATER_SPINACH_SEEDS = seed("water_spinach_seeds", GDBlocks.WATER_SPINACH_CROP, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+    public static final Item TARO = seed("taro", GDBlocks.TARO_CROP, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item MUNG_BEANS = seed("mung_beans", GDBlocks.MUNG_BEAN_CROP, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW)));
+
+    // Món ăn
+    public static final Item BOILED_CASSAVA = register("boiled_cassava", Item::new, food(GDFoods.BOILED_CASSAVA, null));
+    public static final Item CASSAVA_CAKE = register("cassava_cake", Item::new, food(GDFoods.CASSAVA_CAKE, null));
+    public static final Item KALE_CHIPS = register("kale_chips", Item::new, food(GDFoods.KALE_CHIPS, FoodValues.ConsumableValues.FAST_FOOD));
+    public static final Item MUNG_BEAN_CAKE = register("mung_bean_cake", Item::new, food(GDFoods.MUNG_BEAN_CAKE, FoodValues.ConsumableValues.FAST_FOOD));
+    public static final Item FRIED_BANANA = register("fried_banana", Item::new, food(GDFoods.FRIED_BANANA, null));
+    public static final Item STRAWBERRY_JAM = register("strawberry_jam", props -> new ConsumableItem(props, true),
+            food(GDFoods.STRAWBERRY_JAM, null).craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    public static final Item FRUIT_SMOOTHIE = register("fruit_smoothie", props -> new ConsumableItem(props, true),
+            drink(GDFoods.FRUIT_SMOOTHIE, GDFoods.SMOOTHIE));
+    public static final Item PINEAPPLE_JUICE = register("pineapple_juice", props -> new ConsumableItem(props, true),
+            drink(GDFoods.PINEAPPLE_JUICE, GDFoods.PINEAPPLE_JUICE_DRINK));
+    public static final Item KALE_SALAD = register("kale_salad", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.KALE_SALAD, FoodValues.ConsumableValues.MIXED_SALAD));
+    public static final Item STIR_FRIED_WATER_SPINACH = register("stir_fried_water_spinach", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.STIR_FRIED_WATER_SPINACH, FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION));
+    public static final Item TARO_SOUP = register("taro_soup", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.TARO_SOUP, FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION));
+    public static final Item STICKY_RICE_WITH_MUNG_BEANS = register("sticky_rice_with_mung_beans", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.STICKY_RICE_WITH_MUNG_BEANS, FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION));
+    public static final Item PINEAPPLE_FRIED_RICE = register("pineapple_fried_rice", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.PINEAPPLE_FRIED_RICE, FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION));
+    public static final Item BANANA_CHE = register("banana_che", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.BANANA_CHE, GDFoods.COMFORT_MEDIUM));
+    public static final Item MUNG_BEAN_CHE = register("mung_bean_che", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.MUNG_BEAN_CHE, GDFoods.COMFORT_MEDIUM));
+
+    private static Item.Properties villager(Item.Properties properties) {
+        return properties.component(DataComponents.VILLAGER_FOOD, new VillagerFood(1));
+    }
+
+    private static Item.Properties food(FoodProperties food, Consumable consumable) {
+        return new Item.Properties().food(food)
+                .component(DataComponents.CONSUMABLE, consumable != null ? consumable : Consumables.DEFAULT_FOOD);
+    }
+
+    private static Item.Properties bowl(FoodProperties food, Consumable consumable) {
+        return food(food, consumable).craftRemainder(Items.BOWL).stacksTo(16);
+    }
+
+    private static Item.Properties drink(FoodProperties food, Consumable consumable) {
+        return food(food, consumable).craftRemainder(Items.GLASS_BOTTLE).stacksTo(16);
+    }
+
+    private static Item seed(String name, Block crop, Item.Properties properties) {
+        return register(name, props -> new BlockItem(crop, props), properties);
+    }
+
+    private static Item blockItem(Block block, Item.Properties properties) {
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, BuiltInRegistries.BLOCK.getKey(block));
+        Item item = Registry.register(BuiltInRegistries.ITEM, key, new BlockItem(block, properties.setId(key).useBlockDescriptionPrefix()));
+        ALL.add(item);
+        return item;
+    }
+
+    private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, GardenDelight.id(name));
+        Item item = Registry.register(BuiltInRegistries.ITEM, key, factory.apply(properties.setId(key)));
+        ALL.add(item);
+        return item;
+    }
+
+    public static void init() {
+    }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "gardendelight:pineapple_slice",
+    "gardendelight:pineapple_slice",
+    "#c:crops/rice",
+    "#minecraft:eggs",
+    "#c:crops/onion"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:pineapple_fried_rice",
+    "count": 1
+  }
+}

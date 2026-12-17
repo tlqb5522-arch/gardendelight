@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:mung_bean_bag"
+  ],
+  "result": {
+    "id": "gardendelight:mung_beans",
+    "count": 9
+  }
+}

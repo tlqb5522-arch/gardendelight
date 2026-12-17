@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:kale"
+  ],
+  "result": {
+    "id": "gardendelight:kale_seeds",
+    "count": 1
+  }
+}

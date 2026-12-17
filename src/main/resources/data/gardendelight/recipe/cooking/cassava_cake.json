@@ -1,0 +1,16 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "gardendelight:cassava",
+    "gardendelight:cassava",
+    "minecraft:sugar",
+    "#c:drinks/milk"
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "id": "gardendelight:cassava_cake",
+    "count": 2
+  }
+}

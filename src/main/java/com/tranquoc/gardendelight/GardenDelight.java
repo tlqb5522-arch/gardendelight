@@ -1,0 +1,60 @@
+package com.tranquoc.gardendelight;
+
+import com.tranquoc.gardendelight.registry.GDBlocks;
+import com.tranquoc.gardendelight.registry.GDItems;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBiomeTags;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import vectorwing.farmersdelight.common.registry.ModBiomeModifiers;
+
+// Garden Delight: thêm các cây còn thiếu trong bộ mod Farmer's Delight 26.3 (dứa, sắn, cải xoăn, dâu tây, chuối, rau muống, khoai môn, đậu xanh).
+public class GardenDelight implements ModInitializer {
+    public static final String MOD_ID = "gardendelight";
+    public static final ResourceKey<CreativeModeTab> TAB = ResourceKey.create(Registries.CREATIVE_MODE_TAB, id("main"));
+
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
+    }
+
+    @Override
+    public void onInitialize() {
+        GDBlocks.init();
+        GDItems.init();
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, TAB, FabricCreativeModeTab.builder()
+                .title(Component.translatable("itemGroup.gardendelight"))
+                .icon(() -> new ItemStack(GDItems.PINEAPPLE))
+                .displayItems((parameters, output) -> GDItems.ALL.forEach(output::accept))
+                .build());
+
+        // Cây dại: nhiệt độ min/max theo nhiệt độ gốc của quần xã (đồng bằng 0,8; rừng rậm 0,95; xavan 2,0; taiga 0,25)
+        wild("wild_pineapple", 1.0F, 2.0F, BiomeTags.IS_SAVANNA);
+        wild("wild_cassava", 0.9F, 2.0F, BiomeTags.IS_JUNGLE);
+        wild("wild_banana", 0.9F, 2.0F, BiomeTags.IS_JUNGLE);
+        wild("wild_kale", -0.5F, 0.4F, BiomeTags.IS_TAIGA);
+        wild("wild_strawberries", 0.5F, 0.8F, BiomeTags.IS_FOREST);
+        wild("wild_water_spinach", 0.5F, 1.0F, ConventionalBiomeTags.IS_SWAMP);
+        wild("wild_taro", 0.5F, 1.0F, ConventionalBiomeTags.IS_SWAMP);
+        wild("wild_mung_beans", 0.7F, 1.0F, ConventionalBiomeTags.IS_PLAINS);
+        wild("wild_water_spinach_river", 0.5F, 1.0F, BiomeTags.IS_RIVER);
+    }
+
+    private static void wild(String placed, float minTemp, float maxTemp, TagKey<Biome> biomes) {
+        BiomeModifications.addFeature(new ModBiomeModifiers.FDBiomeSelector(minTemp, maxTemp, biomes, null),
+                GenerationStep.Decoration.VEGETAL_DECORATION,
+                ResourceKey.create(Registries.PLACED_FEATURE, id("patch_" + placed)));
+    }
+}

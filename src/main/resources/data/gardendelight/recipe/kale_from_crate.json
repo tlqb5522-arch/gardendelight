@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:kale_crate"
+  ],
+  "result": {
+    "id": "gardendelight:kale",
+    "count": 9
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:pineapple_crate"
+  ],
+  "result": {
+    "id": "gardendelight:pineapple",
+    "count": 9
+  }
+}

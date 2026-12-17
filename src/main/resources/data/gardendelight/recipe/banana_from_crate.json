@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:banana_crate"
+  ],
+  "result": {
+    "id": "gardendelight:banana",
+    "count": 9
+  }
+}

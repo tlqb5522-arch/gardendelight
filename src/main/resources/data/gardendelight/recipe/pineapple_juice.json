@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:pineapple_slice",
+    "gardendelight:pineapple_slice",
+    "gardendelight:pineapple_slice",
+    "gardendelight:pineapple_slice",
+    "minecraft:sugar",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "gardendelight:pineapple_juice",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:taro_crate"
+  ],
+  "result": {
+    "id": "gardendelight:taro",
+    "count": 9
+  }
+}

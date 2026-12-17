@@ -1,0 +1,16 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "#c:crops/rice",
+    "#c:crops/rice",
+    "gardendelight:mung_beans",
+    "gardendelight:mung_beans"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:sticky_rice_with_mung_beans",
+    "count": 1
+  }
+}

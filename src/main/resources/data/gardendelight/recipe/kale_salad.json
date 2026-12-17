@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:kale",
+    "gardendelight:kale",
+    "#c:crops/tomato",
+    "#c:crops/onion",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "gardendelight:kale_salad",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "gardendelight:mung_beans",
+    "gardendelight:mung_beans",
+    "#c:drinks/milk",
+    "minecraft:sugar"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:mung_bean_che",
+    "count": 1
+  }
+}

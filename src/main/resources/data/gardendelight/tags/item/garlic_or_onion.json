@@ -1,0 +1,9 @@
+{
+  "values": [
+    {
+      "id": "#c:crops/garlic",
+      "required": false
+    },
+    "#c:crops/onion"
+  ]
+}

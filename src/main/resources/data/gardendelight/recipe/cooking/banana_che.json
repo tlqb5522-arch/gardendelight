@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "gardendelight:banana",
+    "gardendelight:banana",
+    "gardendelight:cassava",
+    "#c:drinks/milk",
+    "minecraft:sugar"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:banana_che",
+    "count": 1
+  }
+}

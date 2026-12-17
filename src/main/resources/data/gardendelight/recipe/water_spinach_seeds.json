@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:water_spinach"
+  ],
+  "result": {
+    "id": "gardendelight:water_spinach_seeds",
+    "count": 1
+  }
+}

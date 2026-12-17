@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "gardendelight:block/banana_stalk_stage0"
+    },
+    "age=1": {
+      "model": "gardendelight:block/banana_stalk_stage1"
+    },
+    "age=2": {
+      "model": "gardendelight:block/banana_stalk_stage2"
+    },
+    "age=3": {
+      "model": "gardendelight:block/banana_stalk_stage3"
+    }
+  }
+}

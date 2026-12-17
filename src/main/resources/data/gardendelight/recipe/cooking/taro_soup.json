@@ -1,0 +1,16 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "gardendelight:taro",
+    "gardendelight:taro",
+    "#c:crops/onion",
+    "#c:foods/leafy_green"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:taro_soup",
+    "count": 1
+  }
+}
