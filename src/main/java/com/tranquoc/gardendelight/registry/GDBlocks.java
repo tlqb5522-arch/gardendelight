@@ -1,5 +1,6 @@
 package com.tranquoc.gardendelight.registry;
 
+import net.minecraft.world.level.material.MapColor;
 import com.tranquoc.gardendelight.GardenDelight;
 import com.tranquoc.gardendelight.block.BananaCanopyBlock;
 import com.tranquoc.gardendelight.block.BananaStalkBlock;
@@ -33,9 +34,9 @@ public final class GDBlocks {
     public static final Block TARO_CROP = crop("taro_crop", () -> GDItems.TARO);
     public static final Block MUNG_BEAN_CROP = crop("mung_bean_crop", () -> GDItems.MUNG_BEANS);
     public static final Block BANANA_STALK = register("banana_stalk", BananaStalkBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).sound(SoundType.GRASS));
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT).sound(SoundType.GRASS));
     public static final Block BANANA_CANOPY = register("banana_canopy", BananaCanopyBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).sound(SoundType.GRASS));
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT).sound(SoundType.GRASS));
 
     // Cây dại
     public static final Block WILD_PINEAPPLE = wild("wild_pineapple", MobEffects.SPEED, 6);
