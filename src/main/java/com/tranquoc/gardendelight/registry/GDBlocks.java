@@ -5,6 +5,7 @@ import com.tranquoc.gardendelight.GardenDelight;
 import com.tranquoc.gardendelight.block.BananaCanopyBlock;
 import com.tranquoc.gardendelight.block.BananaStalkBlock;
 import com.tranquoc.gardendelight.block.GardenCropBlock;
+import com.tranquoc.gardendelight.block.WaterSpinachCropBlock;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import net.minecraft.core.Holder;
@@ -30,7 +31,8 @@ public final class GDBlocks {
     public static final Block CASSAVA_CROP = crop("cassava_crop", () -> GDItems.CASSAVA);
     public static final Block KALE_CROP = crop("kale_crop", () -> GDItems.KALE_SEEDS);
     public static final Block STRAWBERRY_CROP = crop("strawberry_crop", () -> GDItems.STRAWBERRY_SEEDS);
-    public static final Block WATER_SPINACH_CROP = crop("water_spinach_crop", () -> GDItems.WATER_SPINACH_SEEDS);
+    public static final Block WATER_SPINACH_CROP = register("water_spinach_crop", props -> new WaterSpinachCropBlock(() -> GDItems.WATER_SPINACH_SEEDS, props),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT));
     public static final Block TARO_CROP = crop("taro_crop", () -> GDItems.TARO);
     public static final Block MUNG_BEAN_CROP = crop("mung_bean_crop", () -> GDItems.MUNG_BEANS);
     public static final Block BANANA_STALK = register("banana_stalk", BananaStalkBlock::new,

@@ -1,7 +1,7 @@
 {
-  "parent": "farmersdelight:block/template_crop_cross",
+  "parent": "gardendelight:block/template_creeping_crop",
   "render_type": "minecraft:cutout",
   "textures": {
-    "cross": "gardendelight:block/water_spinach_stage2"
+    "creep": "gardendelight:block/water_spinach_stage2"
   }
 }
