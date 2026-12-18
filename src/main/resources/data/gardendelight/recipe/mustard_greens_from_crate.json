@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:mustard_greens_crate"
+  ],
+  "result": {
+    "id": "gardendelight:mustard_greens",
+    "count": 9
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:coriander"
+  ],
+  "result": {
+    "id": "gardendelight:coriander_seeds",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "#c:foods/pasta",
+    "#c:foods/raw_beef",
+    "gardendelight:green_onion",
+    "gardendelight:coriander",
+    "#c:crops/onion"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:beef_pho",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:sesame_bag"
+  ],
+  "result": {
+    "id": "gardendelight:sesame_seeds",
+    "count": 9
+  }
+}

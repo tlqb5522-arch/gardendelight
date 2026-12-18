@@ -37,6 +37,14 @@ public final class GDItems {
     public static final Item WILD_WATER_SPINACH = blockItem(GDBlocks.WILD_WATER_SPINACH, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
     public static final Item WILD_TARO = blockItem(GDBlocks.WILD_TARO, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
     public static final Item WILD_MUNG_BEANS = blockItem(GDBlocks.WILD_MUNG_BEANS, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item WILD_CORIANDER = blockItem(GDBlocks.WILD_CORIANDER, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item WILD_GREEN_ONION = blockItem(GDBlocks.WILD_GREEN_ONION, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item WILD_WATER_CELERY = blockItem(GDBlocks.WILD_WATER_CELERY, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item WILD_MUSTARD_GREENS = blockItem(GDBlocks.WILD_MUSTARD_GREENS, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item WILD_PERILLA = blockItem(GDBlocks.WILD_PERILLA, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item WILD_VIETNAMESE_CORIANDER = blockItem(GDBlocks.WILD_VIETNAMESE_CORIANDER, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item WILD_MINT = blockItem(GDBlocks.WILD_MINT, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item WILD_SESAME = blockItem(GDBlocks.WILD_SESAME, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
 
     // Thùng và bao
     public static final Item PINEAPPLE_CRATE = blockItem(GDBlocks.PINEAPPLE_CRATE, new Item.Properties());
@@ -46,6 +54,10 @@ public final class GDItems {
     public static final Item BANANA_CRATE = blockItem(GDBlocks.BANANA_CRATE, new Item.Properties());
     public static final Item TARO_CRATE = blockItem(GDBlocks.TARO_CRATE, new Item.Properties());
     public static final Item MUNG_BEAN_BAG = blockItem(GDBlocks.MUNG_BEAN_BAG, new Item.Properties());
+    public static final Item GREEN_ONION_CRATE = blockItem(GDBlocks.GREEN_ONION_CRATE, new Item.Properties());
+    public static final Item MUSTARD_GREENS_CRATE = blockItem(GDBlocks.MUSTARD_GREENS_CRATE, new Item.Properties());
+    public static final Item WATER_CELERY_CRATE = blockItem(GDBlocks.WATER_CELERY_CRATE, new Item.Properties());
+    public static final Item SESAME_BAG = blockItem(GDBlocks.SESAME_BAG, new Item.Properties());
 
     // Nông sản và hạt giống (vật phẩm trồng được mang tên riêng, không lấy tên khối cây)
     public static final Item PINEAPPLE = register("pineapple", Item::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH));
@@ -67,6 +79,22 @@ public final class GDItems {
     public static final Item WATER_SPINACH_SEEDS = seed("water_spinach_seeds", GDBlocks.WATER_SPINACH_CROP, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
     public static final Item TARO = seed("taro", GDBlocks.TARO_CROP, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
     public static final Item MUNG_BEANS = seed("mung_beans", GDBlocks.MUNG_BEAN_CROP, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW)));
+
+    // Đợt 1: rau gia vị, rau thơm, vừng (hành lá, rau cần, rau răm, húng lủi trồng bằng chính cây/ngọn)
+    public static final Item CORIANDER = register("coriander", Item::new,
+            villager(food(GDFoods.CORIANDER, FoodValues.ConsumableValues.FAST_FOOD).compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)));
+    public static final Item CORIANDER_SEEDS = seed("coriander_seeds", GDBlocks.CORIANDER_CROP, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+    public static final Item GREEN_ONION = seed("green_onion", GDBlocks.GREEN_ONION_CROP, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)));
+    public static final Item WATER_CELERY = seed("water_celery", GDBlocks.WATER_CELERY_CROP, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)));
+    public static final Item MUSTARD_GREENS = register("mustard_greens", Item::new,
+            villager(food(GDFoods.MUSTARD_GREENS, null).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item MUSTARD_SEEDS = seed("mustard_seeds", GDBlocks.MUSTARD_GREENS_CROP, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+    public static final Item PERILLA = register("perilla", Item::new,
+            villager(food(GDFoods.PERILLA, FoodValues.ConsumableValues.FAST_FOOD).compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)));
+    public static final Item PERILLA_SEEDS = seed("perilla_seeds", GDBlocks.PERILLA_CROP, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+    public static final Item VIETNAMESE_CORIANDER = seed("vietnamese_coriander", GDBlocks.VIETNAMESE_CORIANDER_CROP, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)));
+    public static final Item MINT = seed("mint", GDBlocks.MINT_CROP, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)));
+    public static final Item SESAME_SEEDS = seed("sesame_seeds", GDBlocks.SESAME_CROP, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW)));
 
     // Món ăn
     public static final Item BOILED_CASSAVA = register("boiled_cassava", Item::new, food(GDFoods.BOILED_CASSAVA, null));
@@ -94,6 +122,17 @@ public final class GDItems {
             bowl(GDFoods.BANANA_CHE, GDFoods.COMFORT_MEDIUM));
     public static final Item MUNG_BEAN_CHE = register("mung_bean_che", props -> new ConsumableItem(props, true),
             bowl(GDFoods.MUNG_BEAN_CHE, GDFoods.COMFORT_MEDIUM));
+    public static final Item MUSTARD_GREENS_SOUP = register("mustard_greens_soup", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.MUSTARD_GREENS_SOUP, FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION));
+    public static final Item BEEF_PHO = register("beef_pho", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.BEEF_PHO, FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION));
+    public static final Item CHICKEN_HERB_SALAD = register("chicken_herb_salad", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.CHICKEN_HERB_SALAD, FoodValues.ConsumableValues.MIXED_SALAD));
+    public static final Item STIR_FRIED_WATER_CELERY = register("stir_fried_water_celery", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.STIR_FRIED_WATER_CELERY, FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION));
+    public static final Item FRESH_SPRING_ROLLS = register("fresh_spring_rolls", Item::new, food(GDFoods.FRESH_SPRING_ROLLS, null));
+    public static final Item GREEN_ONION_OMELETTE = register("green_onion_omelette", Item::new, food(GDFoods.GREEN_ONION_OMELETTE, null));
+    public static final Item SESAME_CANDY = register("sesame_candy", Item::new, food(GDFoods.SESAME_CANDY, FoodValues.ConsumableValues.FAST_FOOD));
 
     private static Item.Properties villager(Item.Properties properties) {
         return properties.component(DataComponents.VILLAGER_FOOD, new VillagerFood(1));

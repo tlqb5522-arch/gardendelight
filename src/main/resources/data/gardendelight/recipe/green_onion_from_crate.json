@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:green_onion_crate"
+  ],
+  "result": {
+    "id": "gardendelight:green_onion",
+    "count": 9
+  }
+}

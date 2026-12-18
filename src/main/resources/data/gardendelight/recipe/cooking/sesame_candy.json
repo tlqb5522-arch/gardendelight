@@ -1,0 +1,16 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "gardendelight:sesame_seeds",
+    "gardendelight:sesame_seeds",
+    "gardendelight:sesame_seeds",
+    "minecraft:sugar"
+  ],
+  "recipe_book_tab": "misc",
+  "result": {
+    "id": "gardendelight:sesame_candy",
+    "count": 3
+  }
+}

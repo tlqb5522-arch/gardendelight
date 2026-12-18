@@ -5,6 +5,7 @@ import com.tranquoc.gardendelight.GardenDelight;
 import com.tranquoc.gardendelight.block.BananaCanopyBlock;
 import com.tranquoc.gardendelight.block.BananaStalkBlock;
 import com.tranquoc.gardendelight.block.GardenCropBlock;
+import com.tranquoc.gardendelight.block.HerbCropBlock;
 import com.tranquoc.gardendelight.block.WaterSpinachCropBlock;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -35,6 +36,15 @@ public final class GDBlocks {
             BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT));
     public static final Block TARO_CROP = crop("taro_crop", () -> GDItems.TARO);
     public static final Block MUNG_BEAN_CROP = crop("mung_bean_crop", () -> GDItems.MUNG_BEANS);
+    // Đợt 1: rau gia vị, rau thơm, vừng
+    public static final Block CORIANDER_CROP = crop("coriander_crop", () -> GDItems.CORIANDER_SEEDS);
+    public static final Block GREEN_ONION_CROP = herb("green_onion_crop", () -> GDItems.GREEN_ONION, () -> GDItems.GREEN_ONION);
+    public static final Block WATER_CELERY_CROP = herb("water_celery_crop", () -> GDItems.WATER_CELERY, () -> GDItems.WATER_CELERY);
+    public static final Block MUSTARD_GREENS_CROP = crop("mustard_greens_crop", () -> GDItems.MUSTARD_SEEDS);
+    public static final Block PERILLA_CROP = herb("perilla_crop", () -> GDItems.PERILLA_SEEDS, () -> GDItems.PERILLA);
+    public static final Block VIETNAMESE_CORIANDER_CROP = herb("vietnamese_coriander_crop", () -> GDItems.VIETNAMESE_CORIANDER, () -> GDItems.VIETNAMESE_CORIANDER);
+    public static final Block MINT_CROP = herb("mint_crop", () -> GDItems.MINT, () -> GDItems.MINT);
+    public static final Block SESAME_CROP = crop("sesame_crop", () -> GDItems.SESAME_SEEDS);
     public static final Block BANANA_STALK = register("banana_stalk", BananaStalkBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT).sound(SoundType.GRASS));
     public static final Block BANANA_CANOPY = register("banana_canopy", BananaCanopyBlock::new,
@@ -49,6 +59,14 @@ public final class GDBlocks {
     public static final Block WILD_WATER_SPINACH = wild("wild_water_spinach", MobEffects.WATER_BREATHING, 6);
     public static final Block WILD_TARO = wild("wild_taro", MobEffects.NIGHT_VISION, 6);
     public static final Block WILD_MUNG_BEANS = wild("wild_mung_beans", MobEffects.FIRE_RESISTANCE, 6);
+    public static final Block WILD_CORIANDER = wild("wild_coriander", MobEffects.HASTE, 6);
+    public static final Block WILD_GREEN_ONION = wild("wild_green_onion", MobEffects.STRENGTH, 6);
+    public static final Block WILD_WATER_CELERY = wild("wild_water_celery", MobEffects.WATER_BREATHING, 6);
+    public static final Block WILD_MUSTARD_GREENS = wild("wild_mustard_greens", MobEffects.RESISTANCE, 6);
+    public static final Block WILD_PERILLA = wild("wild_perilla", MobEffects.REGENERATION, 6);
+    public static final Block WILD_VIETNAMESE_CORIANDER = wild("wild_vietnamese_coriander", MobEffects.FIRE_RESISTANCE, 6);
+    public static final Block WILD_MINT = wild("wild_mint", MobEffects.SPEED, 6);
+    public static final Block WILD_SESAME = wild("wild_sesame", MobEffects.SATURATION, 6);
 
     // Thùng và bao
     public static final Block PINEAPPLE_CRATE = crate("pineapple_crate");
@@ -59,9 +77,18 @@ public final class GDBlocks {
     public static final Block TARO_CRATE = crate("taro_crate");
     public static final Block MUNG_BEAN_BAG = register("mung_bean_bag", Block::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.white()));
+    public static final Block GREEN_ONION_CRATE = crate("green_onion_crate");
+    public static final Block MUSTARD_GREENS_CRATE = crate("mustard_greens_crate");
+    public static final Block WATER_CELERY_CRATE = crate("water_celery_crate");
+    public static final Block SESAME_BAG = register("sesame_bag", Block::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.white()));
 
     private static Block crop(String name, Supplier<ItemLike> seed) {
         return register(name, props -> new GardenCropBlock(seed, props), BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT));
+    }
+
+    private static Block herb(String name, Supplier<ItemLike> seed, Supplier<ItemLike> produce) {
+        return register(name, props -> new HerbCropBlock(seed, produce, props), BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT));
     }
 
     private static Block wild(String name, Holder<MobEffect> stewEffect, int stewSeconds) {

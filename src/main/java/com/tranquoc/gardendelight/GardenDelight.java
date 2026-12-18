@@ -50,6 +50,15 @@ public class GardenDelight implements ModInitializer {
         wild("wild_taro", 0.5F, 1.0F, ConventionalBiomeTags.IS_SWAMP);
         wild("wild_mung_beans", 0.7F, 1.0F, ConventionalBiomeTags.IS_PLAINS);
         wild("wild_water_spinach_river", 0.5F, 1.0F, BiomeTags.IS_RIVER);
+        wild("wild_coriander", 0.5F, 1.0F, ConventionalBiomeTags.IS_PLAINS);
+        wild("wild_green_onion", 0.3F, 0.9F, ConventionalBiomeTags.IS_PLAINS);
+        wild("wild_water_celery", 0.5F, 1.0F, ConventionalBiomeTags.IS_SWAMP);
+        wild("wild_water_celery_river", 0.5F, 1.0F, BiomeTags.IS_RIVER);
+        wild("wild_mustard_greens", 0.2F, 0.8F, BiomeTags.IS_FOREST);
+        wild("wild_perilla", 0.5F, 1.0F, BiomeTags.IS_FOREST);
+        wild("wild_vietnamese_coriander", 0.8F, 2.0F, BiomeTags.IS_JUNGLE);
+        wild("wild_mint", 0.5F, 1.0F, BiomeTags.IS_RIVER);
+        wild("wild_sesame", 1.0F, 2.0F, BiomeTags.IS_SAVANNA);
     }
 
     private static void wild(String placed, float minTemp, float maxTemp, TagKey<Biome> biomes) {

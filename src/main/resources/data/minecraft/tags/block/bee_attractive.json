@@ -1,6 +1,11 @@
 {
   "values": [
     "gardendelight:strawberry_crop",
-    "gardendelight:mung_bean_crop"
+    "gardendelight:mung_bean_crop",
+    "gardendelight:coriander_crop",
+    "gardendelight:mustard_greens_crop",
+    "gardendelight:perilla_crop",
+    "gardendelight:mint_crop",
+    "gardendelight:sesame_crop"
   ]
 }

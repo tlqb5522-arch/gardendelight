@@ -10,7 +10,15 @@ B=[('pineapple_crop','Pineapples','Dứa'),('cassava_crop','Cassava','Sắn'),('
  ('wild_taro','Wild Taro','Khoai môn dại'),('wild_mung_beans','Wild Mung Beans','Đậu xanh dại'),
  ('pineapple_crate','Pineapple Crate','Thùng dứa'),('cassava_crate','Cassava Crate','Thùng sắn'),('kale_crate','Kale Crate','Thùng cải xoăn'),
  ('strawberry_crate','Strawberry Crate','Thùng dâu tây'),('banana_crate','Banana Crate','Thùng chuối'),('taro_crate','Taro Crate','Thùng khoai môn'),
- ('mung_bean_bag','Bag of Mung Beans','Bao đậu xanh')]
+ ('mung_bean_bag','Bag of Mung Beans','Bao đậu xanh'),
+ ('coriander_crop','Coriander','Rau mùi'),('green_onion_crop','Green Onions','Hành lá'),('water_celery_crop','Water Celery','Rau cần'),
+ ('mustard_greens_crop','Mustard Greens','Cải xanh'),('perilla_crop','Perilla','Tía tô'),('vietnamese_coriander_crop','Vietnamese Coriander','Rau răm'),
+ ('mint_crop','Mint','Húng lủi'),('sesame_crop','Sesame','Vừng'),
+ ('wild_coriander','Wild Coriander','Rau mùi dại'),('wild_green_onion','Wild Green Onions','Hành lá dại'),('wild_water_celery','Wild Water Celery','Rau cần dại'),
+ ('wild_mustard_greens','Wild Mustard Greens','Cải xanh dại'),('wild_perilla','Wild Perilla','Tía tô dại'),('wild_vietnamese_coriander','Wild Vietnamese Coriander','Rau răm dại'),
+ ('wild_mint','Wild Mint','Húng lủi dại'),('wild_sesame','Wild Sesame','Vừng dại'),
+ ('green_onion_crate','Green Onion Crate','Thùng hành lá'),('mustard_greens_crate','Mustard Greens Crate','Thùng cải xanh'),
+ ('water_celery_crate','Water Celery Crate','Thùng rau cần'),('sesame_bag','Bag of Sesame Seeds','Bao vừng')]
 I=[('pineapple','Pineapple','Quả dứa'),('pineapple_slice','Pineapple Slice','Miếng dứa'),('pineapple_crown','Pineapple Crown','Ngọn dứa'),
  ('cassava','Cassava','Củ sắn'),('kale','Kale','Cải xoăn'),('kale_seeds','Kale Seeds','Hạt cải xoăn'),('strawberry','Strawberry','Quả dâu tây'),
  ('strawberry_seeds','Strawberry Seeds','Hạt dâu tây'),('banana','Banana','Quả chuối'),('banana_shoot','Banana Shoot','Chồi chuối'),
@@ -20,7 +28,14 @@ I=[('pineapple','Pineapple','Quả dứa'),('pineapple_slice','Pineapple Slice',
  ('strawberry_jam','Strawberry Jam','Mứt dâu tây'),('fruit_smoothie','Strawberry Banana Smoothie','Sinh tố dâu chuối'),('pineapple_juice','Pineapple Juice','Nước dứa'),
  ('kale_salad','Kale Salad','Salad cải xoăn'),('stir_fried_water_spinach','Stir-Fried Water Spinach','Rau muống xào tỏi'),('taro_soup','Taro Soup','Canh khoai môn'),
  ('sticky_rice_with_mung_beans','Sticky Rice with Mung Beans','Xôi đậu xanh'),('pineapple_fried_rice','Pineapple Fried Rice','Cơm chiên dứa'),
- ('banana_che','Banana Tapioca Pudding','Chè chuối'),('mung_bean_che','Mung Bean Sweet Soup','Chè đậu xanh')]
+ ('banana_che','Banana Tapioca Pudding','Chè chuối'),('mung_bean_che','Mung Bean Sweet Soup','Chè đậu xanh'),
+ ('coriander','Coriander','Rau mùi'),('coriander_seeds','Coriander Seeds','Hạt rau mùi'),('green_onion','Green Onion','Hành lá'),
+ ('water_celery','Water Celery','Rau cần'),('mustard_greens','Mustard Greens','Cải xanh'),('mustard_seeds','Mustard Seeds','Hạt cải xanh'),
+ ('perilla','Perilla','Tía tô'),('perilla_seeds','Perilla Seeds','Hạt tía tô'),('vietnamese_coriander','Vietnamese Coriander','Rau răm'),
+ ('mint','Mint','Húng lủi'),('sesame_seeds','Sesame Seeds','Hạt vừng'),
+ ('mustard_greens_soup','Mustard Greens Soup','Canh cải'),('beef_pho','Beef Pho','Phở bò'),('chicken_herb_salad','Chicken Salad with Vietnamese Coriander','Gỏi gà rau răm'),
+ ('stir_fried_water_celery','Stir-Fried Water Celery','Rau cần xào'),('fresh_spring_rolls','Fresh Spring Rolls','Gỏi cuốn'),
+ ('green_onion_omelette','Green Onion Omelette','Trứng chiên hành'),('sesame_candy','Sesame Candy','Kẹo vừng')]
 en={'itemGroup.gardendelight':'Garden Delight'}; vi={'itemGroup.gardendelight':'Garden Delight'}
 for k,e,v in B: en[f'block.gardendelight.{k}']=e; vi[f'block.gardendelight.{k}']=v
 for k,e,v in I: en[f'item.gardendelight.{k}']=e; vi[f'item.gardendelight.{k}']=v

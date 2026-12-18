@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:foods/cooked_chicken",
+    "gardendelight:vietnamese_coriander",
+    "gardendelight:vietnamese_coriander",
+    "#c:crops/onion",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "gardendelight:chicken_herb_salad",
+    "count": 1
+  }
+}

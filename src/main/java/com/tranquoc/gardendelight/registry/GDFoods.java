@@ -38,6 +38,18 @@ public final class GDFoods {
     public static final FoodProperties PINEAPPLE_FRIED_RICE = food(12, 0.8F);
     public static final FoodProperties PINEAPPLE_JUICE = food(2, 0.2F);
 
+    // Đợt 1
+    public static final FoodProperties CORIANDER = food(1, 0.2F);
+    public static final FoodProperties PERILLA = food(1, 0.2F);
+    public static final FoodProperties MUSTARD_GREENS = food(2, 0.4F);
+    public static final FoodProperties MUSTARD_GREENS_SOUP = food(8, 0.7F);
+    public static final FoodProperties BEEF_PHO = food(14, 0.8F);
+    public static final FoodProperties FRESH_SPRING_ROLLS = food(6, 0.6F);
+    public static final FoodProperties GREEN_ONION_OMELETTE = food(6, 0.6F);
+    public static final FoodProperties CHICKEN_HERB_SALAD = food(8, 0.7F);
+    public static final FoodProperties STIR_FRIED_WATER_CELERY = food(7, 0.6F);
+    public static final FoodProperties SESAME_CANDY = food(4, 0.4F);
+
     // Chè ngọt ấm bụng: hiệu ứng Dễ chịu (Comfort) của Farmer's Delight
     public static final Consumable COMFORT_MEDIUM = Consumables.defaultFood()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION, 0, false, false)))

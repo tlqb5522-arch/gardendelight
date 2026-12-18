@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "farmersdelight:cooked_rice",
+    "gardendelight:mint",
+    "gardendelight:perilla",
+    "#c:foods/leafy_green",
+    "#c:foods/cooked_pork"
+  ],
+  "result": {
+    "id": "gardendelight:fresh_spring_rolls",
+    "count": 2
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "farmersdelight:block/crate_bottom",
+    "side": "gardendelight:block/water_celery_crate_side",
+    "top": "gardendelight:block/water_celery_crate_top"
+  }
+}
