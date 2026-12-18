@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:bottle_gourd"
+  ],
+  "result": {
+    "id": "gardendelight:bottle_gourd_seeds",
+    "count": 2
+  }
+}

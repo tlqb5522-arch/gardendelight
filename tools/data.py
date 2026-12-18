@@ -27,7 +27,11 @@ CROPS = {
   'mint_crop': ('mint', None),
   'culantro_crop': ('culantro', 'culantro_seeds'),
   'sesame_crop': ('sesame_seeds', None),
+  'luffa_crop': ('luffa', 'luffa_seeds'),
+  'bottle_gourd_crop': ('bottle_gourd', 'bottle_gourd_seeds'),
+  'yardlong_bean_crop': ('yardlong_beans', 'yardlong_bean_seeds'),
 }
+VINES = ['luffa_crop', 'bottle_gourd_crop', 'yardlong_bean_crop']
 WILD = {  # cây dại: nông sản, hạt (None = nông sản tự trồng)
   'wild_pineapple': ('pineapple', 'pineapple_crown'),
   'wild_cassava': ('cassava', None),
@@ -46,10 +50,14 @@ WILD = {  # cây dại: nông sản, hạt (None = nông sản tự trồng)
   'wild_mint': ('mint', None),
   'wild_culantro': ('culantro', 'culantro_seeds'),
   'wild_sesame': ('sesame_seeds', None),
+  'wild_luffa': ('luffa', 'luffa_seeds'),
+  'wild_bottle_gourd': ('bottle_gourd', 'bottle_gourd_seeds'),
+  'wild_yardlong_beans': ('yardlong_beans', 'yardlong_bean_seeds'),
 }
 CRATES = {'pineapple_crate': 'pineapple', 'cassava_crate': 'cassava', 'kale_crate': 'kale',
           'strawberry_crate': 'strawberry', 'banana_crate': 'banana', 'taro_crate': 'taro', 'mung_bean_bag': 'mung_beans',
-          'green_onion_crate': 'green_onion', 'mustard_greens_crate': 'mustard_greens', 'water_celery_crate': 'water_celery', 'sesame_bag': 'sesame_seeds'}
+          'green_onion_crate': 'green_onion', 'mustard_greens_crate': 'mustard_greens', 'water_celery_crate': 'water_celery', 'sesame_bag': 'sesame_seeds',
+          'luffa_crate': 'luffa', 'bottle_gourd_crate': 'bottle_gourd', 'yardlong_bean_crate': 'yardlong_beans'}
 FLAT_ITEMS = ['pineapple','pineapple_slice','pineapple_crown','cassava','kale','kale_seeds','strawberry','strawberry_seeds',
   'banana','banana_shoot','water_spinach','water_spinach_seeds','taro','mung_beans',
   'boiled_cassava','cassava_cake','kale_chips','mung_bean_cake','fried_banana','strawberry_jam','fruit_smoothie',
@@ -57,6 +65,8 @@ FLAT_ITEMS = ['pineapple','pineapple_slice','pineapple_crown','cassava','kale','
   'pineapple_fried_rice','banana_che','mung_bean_che',
   'coriander','coriander_seeds','green_onion','water_celery','mustard_greens','mustard_seeds','perilla','perilla_seeds',
   'vietnamese_coriander','mint','sesame_seeds','culantro','culantro_seeds','canh_chua',
+  'luffa','luffa_seeds','bottle_gourd','bottle_gourd_seeds','yardlong_beans','yardlong_bean_seeds',
+  'luffa_soup','bottle_gourd_soup','stir_fried_bottle_gourd','stir_fried_yardlong_beans','bamboo_trellis',
   'mustard_greens_soup','beef_pho','chicken_herb_salad','stir_fried_water_celery','fresh_spring_rolls','green_onion_omelette','sesame_candy']
 
 # ---------------- loot ----------------
@@ -147,6 +157,14 @@ shapeless('fruit_smoothie', [g('strawberry'), g('strawberry'), g('banana'), "min
 shapeless('pineapple_juice', [g('pineapple_slice'), g('pineapple_slice'), g('pineapple_slice'), g('pineapple_slice'), "minecraft:sugar", "minecraft:glass_bottle"], g('pineapple_juice'))
 shapeless('coriander_seeds', [g('coriander')], g('coriander_seeds'))
 shapeless('mustard_seeds', [g('mustard_greens')], g('mustard_seeds'))
+shapeless('luffa_seeds', [g('luffa')], g('luffa_seeds'), 2)
+shapeless('bottle_gourd_seeds', [g('bottle_gourd')], g('bottle_gourd_seeds'), 2)
+shapeless('yardlong_bean_seeds', [g('yardlong_beans')], g('yardlong_bean_seeds'))
+shaped('bamboo_trellis', {"B": "minecraft:bamboo"}, ["B B", "BBB", "B B"], g('bamboo_trellis'), 3, 'building')
+cooking('luffa_soup', [g('luffa'), g('luffa'), "#c:foods/raw_fish", g('green_onion')], g('luffa_soup'))
+cooking('bottle_gourd_soup', [g('bottle_gourd'), "#c:foods/raw_pork", g('green_onion'), g('coriander')], g('bottle_gourd_soup'))
+cooking('stir_fried_bottle_gourd', [g('bottle_gourd'), "#minecraft:eggs", f"#{NS}:garlic_or_onion"], g('stir_fried_bottle_gourd'))
+cooking('stir_fried_yardlong_beans', [g('yardlong_beans'), g('yardlong_beans'), "#c:foods/raw_beef", f"#{NS}:garlic_or_onion"], g('stir_fried_yardlong_beans'))
 shapeless('culantro_seeds', [g('culantro')], g('culantro_seeds'))
 cooking('canh_chua', ["#c:foods/raw_fish", "#c:crops/tomato", g('pineapple_slice'), g('culantro'), g('vietnamese_coriander')], g('canh_chua'))
 shapeless('perilla_seeds', [g('perilla')], g('perilla_seeds'))
@@ -163,35 +181,36 @@ shapeless('kale_salad', [g('kale'), g('kale'), "#c:crops/tomato", "#c:crops/onio
 def tag(path, values): w(f'data/{path}.json', {"values": values})
 def opt(x): return {"id": x, "required": False}
 tag(f'{NS}/tags/item/garlic_or_onion', [opt("#c:crops/garlic"), "#c:crops/onion"])
-CTAG = ['pineapple','cassava','kale','strawberry','banana','water_spinach','taro','coriander','green_onion','water_celery','mustard_greens','perilla','vietnamese_coriander','mint','culantro']
+CTAG = ['pineapple','cassava','kale','strawberry','banana','water_spinach','taro','coriander','green_onion','water_celery','mustard_greens','perilla','vietnamese_coriander','mint','culantro','luffa','bottle_gourd','yardlong_beans']
 for prod in CTAG:
     tag(f'c/tags/item/crops/{prod}', [g(prod)])
 tag('c/tags/item/crops/mung_bean', [g('mung_beans')])
 tag('c/tags/item/crops/sesame', [g('sesame_seeds')])
 tag('c/tags/item/crops', ["#c:crops/" + x for x in CTAG + ['mung_bean','sesame']])
 tag('c/tags/item/foods/leafy_green', [g('kale'), g('water_spinach'), g('mustard_greens')])
-tag('c/tags/item/foods/vegetable', [g('kale'), g('water_spinach'), g('cassava'), g('taro'), g('mustard_greens'), g('green_onion'), g('water_celery')])
+tag('c/tags/item/foods/vegetable', [g('luffa'), g('bottle_gourd'), g('yardlong_beans'), g('kale'), g('water_spinach'), g('cassava'), g('taro'), g('mustard_greens'), g('green_onion'), g('water_celery')])
 tag(f'{NS}/tags/item/herbs', [g(x) for x in ['culantro','coriander','perilla','vietnamese_coriander','mint','green_onion']])
 tag('c/tags/item/foods/fruit', [g('pineapple_slice'), g('strawberry'), g('banana')])
 tag('c/tags/item/foods/berry', [g('strawberry')])
 tag('c/tags/item/foods', ["#c:foods/fruit"])
 tag('c/tags/item/seeds', [g('kale_seeds'), g('strawberry_seeds'), g('water_spinach_seeds'), g('pineapple_crown'), g('banana_shoot'),
-    g('coriander_seeds'), g('mustard_seeds'), g('perilla_seeds'), g('sesame_seeds'), g('culantro_seeds')])
+    g('coriander_seeds'), g('mustard_seeds'), g('perilla_seeds'), g('sesame_seeds'), g('culantro_seeds'), g('luffa_seeds'), g('bottle_gourd_seeds'), g('yardlong_bean_seeds')])
 tag('c/tags/item/storage_blocks', [g(b) for b in CRATES])
 tag('farmersdelight/tags/item/wild_crops', [g(b) for b in WILD])
 tag('farmersdelight/tags/block/wild_crops', [g(b) for b in WILD])
 tag('farmersdelight/tags/item/meals', [g(x) for x in ['kale_salad','stir_fried_water_spinach','taro_soup','sticky_rice_with_mung_beans','pineapple_fried_rice',
-    'mustard_greens_soup','beef_pho','chicken_herb_salad','stir_fried_water_celery','canh_chua']])
+    'mustard_greens_soup','beef_pho','chicken_herb_salad','stir_fried_water_celery','canh_chua','luffa_soup','bottle_gourd_soup','stir_fried_bottle_gourd','stir_fried_yardlong_beans']])
 tag('farmersdelight/tags/item/sweets', [g(x) for x in ['cassava_cake','mung_bean_cake','fried_banana','banana_che','mung_bean_che','strawberry_jam','sesame_candy']])
 tag('farmersdelight/tags/item/drinks', [g('fruit_smoothie'), g('pineapple_juice')])
 tag('farmersdelight/tags/item/snacks', [g('kale_chips'), g('boiled_cassava'), g('fresh_spring_rolls'), g('green_onion_omelette')])
 tag('minecraft/tags/block/crops', [g(b) for b in list(CROPS)+['banana_stalk','banana_canopy']])
 tag('minecraft/tags/block/maintains_farmland', [g(b) for b in list(CROPS)+['banana_stalk']])
-tag('minecraft/tags/block/bee_attractive', [g(x) for x in ['strawberry_crop','mung_bean_crop','coriander_crop','mustard_greens_crop','perilla_crop','mint_crop','sesame_crop']])
+tag('minecraft/tags/block/climbable', [g('bamboo_trellis')])
+tag('minecraft/tags/block/mineable/axe', [g(b) for b in CRATES if b.endswith('crate')] + [g('bamboo_trellis')])
+tag('minecraft/tags/block/bee_attractive', [g(x) for x in ['luffa_crop','bottle_gourd_crop','yardlong_bean_crop','strawberry_crop','mung_bean_crop','coriander_crop','mustard_greens_crop','perilla_crop','mint_crop','sesame_crop']])
 tag('minecraft/tags/block/sword_efficient', [g(b) for b in WILD])
-tag('minecraft/tags/block/mineable/axe', [g(b) for b in CRATES if b.endswith('crate')])
 tag('minecraft/tags/item/villager_plantable_seeds', [g(x) for x in ['kale_seeds','strawberry_seeds','water_spinach_seeds','cassava','taro','mung_beans',
-    'coriander_seeds','mustard_seeds','perilla_seeds','green_onion','water_celery','vietnamese_coriander','mint','sesame_seeds','culantro_seeds']])
+    'coriander_seeds','mustard_seeds','perilla_seeds','green_onion','water_celery','vietnamese_coriander','mint','sesame_seeds','culantro_seeds','luffa_seeds','bottle_gourd_seeds','yardlong_bean_seeds']])
 
 # ---------------- worldgen ----------------
 def patch(block, secondary, ground_tag):
@@ -221,6 +240,9 @@ GEN = {  # placed id: (block, cây đi kèm, đất, độ hiếm)
   'wild_vietnamese_coriander': ('wild_vietnamese_coriander','minecraft:fern','minecraft:substrate_overworld',50),
   'wild_mint': ('wild_mint','minecraft:short_grass','minecraft:substrate_overworld',35),
   'wild_culantro': ('wild_culantro','minecraft:fern','minecraft:substrate_overworld',50),
+  'wild_luffa': ('wild_luffa','minecraft:fern','minecraft:substrate_overworld',60),
+  'wild_bottle_gourd': ('wild_bottle_gourd','minecraft:short_grass','minecraft:substrate_overworld',50),
+  'wild_yardlong_beans': ('wild_yardlong_beans','minecraft:short_grass','minecraft:substrate_overworld',70),
   'wild_sesame': ('wild_sesame','minecraft:short_grass','minecraft:substrate_overworld',60),
 }
 for pid,(block,sec,ground,chance) in GEN.items():
@@ -240,6 +262,17 @@ def itemdef(name, model_id): w(f'{A}/items/{name}.json', {"model":{"type":"minec
 STAGE = [0,0,1,1,2,2,2,3]
 for b in CROPS:
     base = b.replace('_crop','')
+    if b in VINES:
+        for s in range(4):
+            model(f'block/{base}_stage{s}', {"parent":"minecraft:block/cross","render_type":"minecraft:cutout","textures":{"cross":f"{NS}:block/{base}_stage{s}"}})
+            model(f'block/{base}_stage{s}_trellis', {"parent":f"{NS}:block/template_trellis_vine","render_type":"minecraft:cutout",
+                "textures":{"lattice":f"{NS}:block/bamboo_trellis","cross":f"{NS}:block/{base}_stage{s}","particle":f"{NS}:block/{base}_stage{s}"}})
+        v={}
+        for a in range(8):
+            v[f"age={a},trellis=false"]={"model":f"{NS}:block/{base}_stage{STAGE[a]}"}
+            v[f"age={a},trellis=true"]={"model":f"{NS}:block/{base}_stage{STAGE[a]}_trellis"}
+        bstate(b, v)
+        continue
     if b == 'water_spinach_crop':
         bstate(b, {f"age={a}": {"model": f"{NS}:block/{base}_stage{STAGE[a]}"} for a in range(8)})
         continue
@@ -251,6 +284,17 @@ for s in range(4):
     model(f'block/banana_canopy_stage{s}', {"parent":"minecraft:block/cross","render_type":"minecraft:cutout","textures":{"cross":f"{NS}:block/banana_canopy_stage{s}"}})
 bstate('banana_stalk', {f"age={a}": {"model": f"{NS}:block/banana_stalk_stage{a}"} for a in range(4)})
 bstate('banana_canopy', {f"age={a}": {"model": f"{NS}:block/banana_canopy_stage{a}"} for a in range(4)})
+PLANE=lambda f,t,faces: {"from":f,"to":t,"shade_direction_override":"up","faces":{k:{"uv":[0,0,16,16],"texture":tex} for k,tex in faces}}
+CROSS=[{"from":[0.8,0,8],"to":[15.2,16,8],"rotation":{"origin":[8,8,8],"axis":"y","angle":45,"rescale":True},"shade_direction_override":"up",
+        "faces":{"north":{"uv":[0,0,16,16],"texture":"#cross"},"south":{"uv":[0,0,16,16],"texture":"#cross"}}},
+       {"from":[8,0,0.8],"to":[8,16,15.2],"rotation":{"origin":[8,8,8],"axis":"y","angle":45,"rescale":True},"shade_direction_override":"up",
+        "faces":{"west":{"uv":[0,0,16,16],"texture":"#cross"},"east":{"uv":[0,0,16,16],"texture":"#cross"}}}]
+LATTICE=[PLANE([0,0,8],[16,16,8],[("north","#lattice"),("south","#lattice")]), PLANE([8,0,0],[8,16,16],[("west","#lattice"),("east","#lattice")])]
+model('block/template_trellis', {"ambientocclusion":False,"textures":{"particle":"#lattice"},"elements":LATTICE})
+model('block/template_trellis_vine', {"ambientocclusion":False,"elements":LATTICE+CROSS})
+model('block/bamboo_trellis', {"parent":f"{NS}:block/template_trellis","render_type":"minecraft:cutout","textures":{"lattice":f"{NS}:block/bamboo_trellis"}})
+bstate('bamboo_trellis', {"": {"model": f"{NS}:block/bamboo_trellis"}})
+w(f'data/{NS}/loot_table/blocks/bamboo_trellis.json', survive_self('bamboo_trellis'))
 for b in WILD:
     if b != 'wild_water_spinach': model(f'block/{b}', {"parent":"minecraft:block/cross","render_type":"minecraft:cutout","textures":{"cross":f"{NS}:block/{b}"}})
     bstate(b, {"": {"model": f"{NS}:block/{b}"}})

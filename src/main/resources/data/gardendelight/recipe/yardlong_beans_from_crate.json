@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:yardlong_bean_crate"
+  ],
+  "result": {
+    "id": "gardendelight:yardlong_beans",
+    "count": 9
+  }
+}

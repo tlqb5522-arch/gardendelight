@@ -1,0 +1,9 @@
+{
+  "parent": "gardendelight:block/template_trellis_vine",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "lattice": "gardendelight:block/bamboo_trellis",
+    "cross": "gardendelight:block/bottle_gourd_stage2",
+    "particle": "gardendelight:block/bottle_gourd_stage2"
+  }
+}

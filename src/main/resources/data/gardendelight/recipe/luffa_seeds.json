@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:luffa"
+  ],
+  "result": {
+    "id": "gardendelight:luffa_seeds",
+    "count": 2
+  }
+}

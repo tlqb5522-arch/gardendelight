@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "age=0,trellis=false": {
+      "model": "gardendelight:block/luffa_stage0"
+    },
+    "age=0,trellis=true": {
+      "model": "gardendelight:block/luffa_stage0_trellis"
+    },
+    "age=1,trellis=false": {
+      "model": "gardendelight:block/luffa_stage0"
+    },
+    "age=1,trellis=true": {
+      "model": "gardendelight:block/luffa_stage0_trellis"
+    },
+    "age=2,trellis=false": {
+      "model": "gardendelight:block/luffa_stage1"
+    },
+    "age=2,trellis=true": {
+      "model": "gardendelight:block/luffa_stage1_trellis"
+    },
+    "age=3,trellis=false": {
+      "model": "gardendelight:block/luffa_stage1"
+    },
+    "age=3,trellis=true": {
+      "model": "gardendelight:block/luffa_stage1_trellis"
+    },
+    "age=4,trellis=false": {
+      "model": "gardendelight:block/luffa_stage2"
+    },
+    "age=4,trellis=true": {
+      "model": "gardendelight:block/luffa_stage2_trellis"
+    },
+    "age=5,trellis=false": {
+      "model": "gardendelight:block/luffa_stage2"
+    },
+    "age=5,trellis=true": {
+      "model": "gardendelight:block/luffa_stage2_trellis"
+    },
+    "age=6,trellis=false": {
+      "model": "gardendelight:block/luffa_stage2"
+    },
+    "age=6,trellis=true": {
+      "model": "gardendelight:block/luffa_stage2_trellis"
+    },
+    "age=7,trellis=false": {
+      "model": "gardendelight:block/luffa_stage3"
+    },
+    "age=7,trellis=true": {
+      "model": "gardendelight:block/luffa_stage3_trellis"
+    }
+  }
+}

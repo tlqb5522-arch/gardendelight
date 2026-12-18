@@ -1,0 +1,7 @@
+{
+  "parent": "gardendelight:block/template_trellis",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "lattice": "gardendelight:block/bamboo_trellis"
+  }
+}

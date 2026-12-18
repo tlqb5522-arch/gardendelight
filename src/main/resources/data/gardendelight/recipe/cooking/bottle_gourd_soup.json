@@ -1,0 +1,16 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "gardendelight:bottle_gourd",
+    "#c:foods/raw_pork",
+    "gardendelight:green_onion",
+    "gardendelight:coriander"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:bottle_gourd_soup",
+    "count": 1
+  }
+}
