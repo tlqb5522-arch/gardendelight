@@ -16,7 +16,7 @@ B=[('pineapple_crop','Pineapples','Dứa'),('cassava_crop','Cassava','Sắn'),('
  ('mint_crop','Mint','Húng lủi'),('sesame_crop','Sesame','Vừng'),
  ('wild_coriander','Wild Coriander','Rau mùi dại'),('wild_green_onion','Wild Green Onions','Hành lá dại'),('wild_water_celery','Wild Water Celery','Rau cần dại'),
  ('wild_mustard_greens','Wild Mustard Greens','Cải xanh dại'),('wild_perilla','Wild Perilla','Tía tô dại'),('wild_vietnamese_coriander','Wild Vietnamese Coriander','Rau răm dại'),
- ('wild_mint','Wild Mint','Húng lủi dại'),('wild_sesame','Wild Sesame','Vừng dại'),
+ ('wild_mint','Wild Mint','Húng lủi dại'),('wild_sesame','Wild Sesame','Vừng dại'),('culantro_crop','Culantro','Ngò gai'),('wild_culantro','Wild Culantro','Ngò gai dại'),
  ('green_onion_crate','Green Onion Crate','Thùng hành lá'),('mustard_greens_crate','Mustard Greens Crate','Thùng cải xanh'),
  ('water_celery_crate','Water Celery Crate','Thùng rau cần'),('sesame_bag','Bag of Sesame Seeds','Bao vừng')]
 I=[('pineapple','Pineapple','Quả dứa'),('pineapple_slice','Pineapple Slice','Miếng dứa'),('pineapple_crown','Pineapple Crown','Ngọn dứa'),
@@ -35,7 +35,7 @@ I=[('pineapple','Pineapple','Quả dứa'),('pineapple_slice','Pineapple Slice',
  ('mint','Mint','Húng lủi'),('sesame_seeds','Sesame Seeds','Hạt vừng'),
  ('mustard_greens_soup','Mustard Greens Soup','Canh cải'),('beef_pho','Beef Pho','Phở bò'),('chicken_herb_salad','Chicken Salad with Vietnamese Coriander','Gỏi gà rau răm'),
  ('stir_fried_water_celery','Stir-Fried Water Celery','Rau cần xào'),('fresh_spring_rolls','Fresh Spring Rolls','Gỏi cuốn'),
- ('green_onion_omelette','Green Onion Omelette','Trứng chiên hành'),('sesame_candy','Sesame Candy','Kẹo vừng')]
+ ('green_onion_omelette','Green Onion Omelette','Trứng chiên hành'),('sesame_candy','Sesame Candy','Kẹo vừng'),('culantro','Culantro','Ngò gai'),('culantro_seeds','Culantro Seeds','Hạt ngò gai'),('canh_chua','Vietnamese Sour Soup','Canh chua')]
 en={'itemGroup.gardendelight':'Garden Delight'}; vi={'itemGroup.gardendelight':'Garden Delight'}
 for k,e,v in B: en[f'block.gardendelight.{k}']=e; vi[f'block.gardendelight.{k}']=v
 for k,e,v in I: en[f'item.gardendelight.{k}']=e; vi[f'item.gardendelight.{k}']=v

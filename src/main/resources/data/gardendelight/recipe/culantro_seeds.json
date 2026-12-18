@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:culantro"
+  ],
+  "result": {
+    "id": "gardendelight:culantro_seeds",
+    "count": 1
+  }
+}

@@ -25,6 +25,7 @@ CROPS = {
   'perilla_crop': ('perilla', 'perilla_seeds'),
   'vietnamese_coriander_crop': ('vietnamese_coriander', None),
   'mint_crop': ('mint', None),
+  'culantro_crop': ('culantro', 'culantro_seeds'),
   'sesame_crop': ('sesame_seeds', None),
 }
 WILD = {  # cây dại: nông sản, hạt (None = nông sản tự trồng)
@@ -43,6 +44,7 @@ WILD = {  # cây dại: nông sản, hạt (None = nông sản tự trồng)
   'wild_perilla': ('perilla', 'perilla_seeds'),
   'wild_vietnamese_coriander': ('vietnamese_coriander', None),
   'wild_mint': ('mint', None),
+  'wild_culantro': ('culantro', 'culantro_seeds'),
   'wild_sesame': ('sesame_seeds', None),
 }
 CRATES = {'pineapple_crate': 'pineapple', 'cassava_crate': 'cassava', 'kale_crate': 'kale',
@@ -54,7 +56,7 @@ FLAT_ITEMS = ['pineapple','pineapple_slice','pineapple_crown','cassava','kale','
   'pineapple_juice','kale_salad','stir_fried_water_spinach','taro_soup','sticky_rice_with_mung_beans',
   'pineapple_fried_rice','banana_che','mung_bean_che',
   'coriander','coriander_seeds','green_onion','water_celery','mustard_greens','mustard_seeds','perilla','perilla_seeds',
-  'vietnamese_coriander','mint','sesame_seeds',
+  'vietnamese_coriander','mint','sesame_seeds','culantro','culantro_seeds','canh_chua',
   'mustard_greens_soup','beef_pho','chicken_herb_salad','stir_fried_water_celery','fresh_spring_rolls','green_onion_omelette','sesame_candy']
 
 # ---------------- loot ----------------
@@ -145,6 +147,8 @@ shapeless('fruit_smoothie', [g('strawberry'), g('strawberry'), g('banana'), "min
 shapeless('pineapple_juice', [g('pineapple_slice'), g('pineapple_slice'), g('pineapple_slice'), g('pineapple_slice'), "minecraft:sugar", "minecraft:glass_bottle"], g('pineapple_juice'))
 shapeless('coriander_seeds', [g('coriander')], g('coriander_seeds'))
 shapeless('mustard_seeds', [g('mustard_greens')], g('mustard_seeds'))
+shapeless('culantro_seeds', [g('culantro')], g('culantro_seeds'))
+cooking('canh_chua', ["#c:foods/raw_fish", "#c:crops/tomato", g('pineapple_slice'), g('culantro'), g('vietnamese_coriander')], g('canh_chua'))
 shapeless('perilla_seeds', [g('perilla')], g('perilla_seeds'))
 cooking('mustard_greens_soup', [g('mustard_greens'), g('mustard_greens'), "#c:foods/raw_pork", g('green_onion')], g('mustard_greens_soup'))
 cooking('beef_pho', ["#c:foods/pasta", "#c:foods/raw_beef", g('green_onion'), g('coriander'), "#c:crops/onion"], g('beef_pho'))
@@ -159,7 +163,7 @@ shapeless('kale_salad', [g('kale'), g('kale'), "#c:crops/tomato", "#c:crops/onio
 def tag(path, values): w(f'data/{path}.json', {"values": values})
 def opt(x): return {"id": x, "required": False}
 tag(f'{NS}/tags/item/garlic_or_onion', [opt("#c:crops/garlic"), "#c:crops/onion"])
-CTAG = ['pineapple','cassava','kale','strawberry','banana','water_spinach','taro','coriander','green_onion','water_celery','mustard_greens','perilla','vietnamese_coriander','mint']
+CTAG = ['pineapple','cassava','kale','strawberry','banana','water_spinach','taro','coriander','green_onion','water_celery','mustard_greens','perilla','vietnamese_coriander','mint','culantro']
 for prod in CTAG:
     tag(f'c/tags/item/crops/{prod}', [g(prod)])
 tag('c/tags/item/crops/mung_bean', [g('mung_beans')])
@@ -167,17 +171,17 @@ tag('c/tags/item/crops/sesame', [g('sesame_seeds')])
 tag('c/tags/item/crops', ["#c:crops/" + x for x in CTAG + ['mung_bean','sesame']])
 tag('c/tags/item/foods/leafy_green', [g('kale'), g('water_spinach'), g('mustard_greens')])
 tag('c/tags/item/foods/vegetable', [g('kale'), g('water_spinach'), g('cassava'), g('taro'), g('mustard_greens'), g('green_onion'), g('water_celery')])
-tag(f'{NS}/tags/item/herbs', [g(x) for x in ['coriander','perilla','vietnamese_coriander','mint','green_onion']])
+tag(f'{NS}/tags/item/herbs', [g(x) for x in ['culantro','coriander','perilla','vietnamese_coriander','mint','green_onion']])
 tag('c/tags/item/foods/fruit', [g('pineapple_slice'), g('strawberry'), g('banana')])
 tag('c/tags/item/foods/berry', [g('strawberry')])
 tag('c/tags/item/foods', ["#c:foods/fruit"])
 tag('c/tags/item/seeds', [g('kale_seeds'), g('strawberry_seeds'), g('water_spinach_seeds'), g('pineapple_crown'), g('banana_shoot'),
-    g('coriander_seeds'), g('mustard_seeds'), g('perilla_seeds'), g('sesame_seeds')])
+    g('coriander_seeds'), g('mustard_seeds'), g('perilla_seeds'), g('sesame_seeds'), g('culantro_seeds')])
 tag('c/tags/item/storage_blocks', [g(b) for b in CRATES])
 tag('farmersdelight/tags/item/wild_crops', [g(b) for b in WILD])
 tag('farmersdelight/tags/block/wild_crops', [g(b) for b in WILD])
 tag('farmersdelight/tags/item/meals', [g(x) for x in ['kale_salad','stir_fried_water_spinach','taro_soup','sticky_rice_with_mung_beans','pineapple_fried_rice',
-    'mustard_greens_soup','beef_pho','chicken_herb_salad','stir_fried_water_celery']])
+    'mustard_greens_soup','beef_pho','chicken_herb_salad','stir_fried_water_celery','canh_chua']])
 tag('farmersdelight/tags/item/sweets', [g(x) for x in ['cassava_cake','mung_bean_cake','fried_banana','banana_che','mung_bean_che','strawberry_jam','sesame_candy']])
 tag('farmersdelight/tags/item/drinks', [g('fruit_smoothie'), g('pineapple_juice')])
 tag('farmersdelight/tags/item/snacks', [g('kale_chips'), g('boiled_cassava'), g('fresh_spring_rolls'), g('green_onion_omelette')])
@@ -187,7 +191,7 @@ tag('minecraft/tags/block/bee_attractive', [g(x) for x in ['strawberry_crop','mu
 tag('minecraft/tags/block/sword_efficient', [g(b) for b in WILD])
 tag('minecraft/tags/block/mineable/axe', [g(b) for b in CRATES if b.endswith('crate')])
 tag('minecraft/tags/item/villager_plantable_seeds', [g(x) for x in ['kale_seeds','strawberry_seeds','water_spinach_seeds','cassava','taro','mung_beans',
-    'coriander_seeds','mustard_seeds','perilla_seeds','green_onion','water_celery','vietnamese_coriander','mint','sesame_seeds']])
+    'coriander_seeds','mustard_seeds','perilla_seeds','green_onion','water_celery','vietnamese_coriander','mint','sesame_seeds','culantro_seeds']])
 
 # ---------------- worldgen ----------------
 def patch(block, secondary, ground_tag):
@@ -216,6 +220,7 @@ GEN = {  # placed id: (block, cây đi kèm, đất, độ hiếm)
   'wild_perilla': ('wild_perilla','minecraft:fern','minecraft:substrate_overworld',70),
   'wild_vietnamese_coriander': ('wild_vietnamese_coriander','minecraft:fern','minecraft:substrate_overworld',50),
   'wild_mint': ('wild_mint','minecraft:short_grass','minecraft:substrate_overworld',35),
+  'wild_culantro': ('wild_culantro','minecraft:fern','minecraft:substrate_overworld',50),
   'wild_sesame': ('wild_sesame','minecraft:short_grass','minecraft:substrate_overworld',60),
 }
 for pid,(block,sec,ground,chance) in GEN.items():

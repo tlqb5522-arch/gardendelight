@@ -44,6 +44,7 @@ public final class GDBlocks {
     public static final Block PERILLA_CROP = herb("perilla_crop", () -> GDItems.PERILLA_SEEDS, () -> GDItems.PERILLA);
     public static final Block VIETNAMESE_CORIANDER_CROP = herb("vietnamese_coriander_crop", () -> GDItems.VIETNAMESE_CORIANDER, () -> GDItems.VIETNAMESE_CORIANDER);
     public static final Block MINT_CROP = herb("mint_crop", () -> GDItems.MINT, () -> GDItems.MINT);
+    public static final Block CULANTRO_CROP = herb("culantro_crop", () -> GDItems.CULANTRO_SEEDS, () -> GDItems.CULANTRO);
     public static final Block SESAME_CROP = crop("sesame_crop", () -> GDItems.SESAME_SEEDS);
     public static final Block BANANA_STALK = register("banana_stalk", BananaStalkBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT).sound(SoundType.GRASS));
@@ -66,6 +67,7 @@ public final class GDBlocks {
     public static final Block WILD_PERILLA = wild("wild_perilla", MobEffects.REGENERATION, 6);
     public static final Block WILD_VIETNAMESE_CORIANDER = wild("wild_vietnamese_coriander", MobEffects.FIRE_RESISTANCE, 6);
     public static final Block WILD_MINT = wild("wild_mint", MobEffects.SPEED, 6);
+    public static final Block WILD_CULANTRO = wild("wild_culantro", MobEffects.HASTE, 6);
     public static final Block WILD_SESAME = wild("wild_sesame", MobEffects.SATURATION, 6);
 
     // Thùng và bao

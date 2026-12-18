@@ -58,6 +58,7 @@ public class GardenDelight implements ModInitializer {
         wild("wild_perilla", 0.5F, 1.0F, BiomeTags.IS_FOREST);
         wild("wild_vietnamese_coriander", 0.8F, 2.0F, BiomeTags.IS_JUNGLE);
         wild("wild_mint", 0.5F, 1.0F, BiomeTags.IS_RIVER);
+        wild("wild_culantro", 0.8F, 2.0F, BiomeTags.IS_JUNGLE);
         wild("wild_sesame", 1.0F, 2.0F, BiomeTags.IS_SAVANNA);
     }
 

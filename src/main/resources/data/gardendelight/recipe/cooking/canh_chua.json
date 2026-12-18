@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "#c:foods/raw_fish",
+    "#c:crops/tomato",
+    "gardendelight:pineapple_slice",
+    "gardendelight:culantro",
+    "gardendelight:vietnamese_coriander"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:canh_chua",
+    "count": 1
+  }
+}

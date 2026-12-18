@@ -48,6 +48,8 @@ public final class GDFoods {
     public static final FoodProperties GREEN_ONION_OMELETTE = food(6, 0.6F);
     public static final FoodProperties CHICKEN_HERB_SALAD = food(8, 0.7F);
     public static final FoodProperties STIR_FRIED_WATER_CELERY = food(7, 0.6F);
+    public static final FoodProperties CULANTRO = food(1, 0.2F);
+    public static final FoodProperties CANH_CHUA = food(12, 0.8F);
     public static final FoodProperties SESAME_CANDY = food(4, 0.4F);
 
     // Chè ngọt ấm bụng: hiệu ứng Dễ chịu (Comfort) của Farmer's Delight

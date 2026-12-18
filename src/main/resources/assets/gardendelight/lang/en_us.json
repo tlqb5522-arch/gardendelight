@@ -40,6 +40,8 @@
   "block.gardendelight.wild_vietnamese_coriander": "Wild Vietnamese Coriander",
   "block.gardendelight.wild_mint": "Wild Mint",
   "block.gardendelight.wild_sesame": "Wild Sesame",
+  "block.gardendelight.culantro_crop": "Culantro",
+  "block.gardendelight.wild_culantro": "Wild Culantro",
   "block.gardendelight.green_onion_crate": "Green Onion Crate",
   "block.gardendelight.mustard_greens_crate": "Mustard Greens Crate",
   "block.gardendelight.water_celery_crate": "Water Celery Crate",
@@ -90,5 +92,8 @@
   "item.gardendelight.stir_fried_water_celery": "Stir-Fried Water Celery",
   "item.gardendelight.fresh_spring_rolls": "Fresh Spring Rolls",
   "item.gardendelight.green_onion_omelette": "Green Onion Omelette",
-  "item.gardendelight.sesame_candy": "Sesame Candy"
+  "item.gardendelight.sesame_candy": "Sesame Candy",
+  "item.gardendelight.culantro": "Culantro",
+  "item.gardendelight.culantro_seeds": "Culantro Seeds",
+  "item.gardendelight.canh_chua": "Vietnamese Sour Soup"
 }

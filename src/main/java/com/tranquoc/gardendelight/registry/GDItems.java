@@ -44,6 +44,7 @@ public final class GDItems {
     public static final Item WILD_PERILLA = blockItem(GDBlocks.WILD_PERILLA, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
     public static final Item WILD_VIETNAMESE_CORIANDER = blockItem(GDBlocks.WILD_VIETNAMESE_CORIANDER, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
     public static final Item WILD_MINT = blockItem(GDBlocks.WILD_MINT, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item WILD_CULANTRO = blockItem(GDBlocks.WILD_CULANTRO, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
     public static final Item WILD_SESAME = blockItem(GDBlocks.WILD_SESAME, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
 
     // Thùng và bao
@@ -94,6 +95,9 @@ public final class GDItems {
     public static final Item PERILLA_SEEDS = seed("perilla_seeds", GDBlocks.PERILLA_CROP, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
     public static final Item VIETNAMESE_CORIANDER = seed("vietnamese_coriander", GDBlocks.VIETNAMESE_CORIANDER_CROP, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)));
     public static final Item MINT = seed("mint", GDBlocks.MINT_CROP, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)));
+    public static final Item CULANTRO = register("culantro", Item::new,
+            villager(food(GDFoods.CULANTRO, FoodValues.ConsumableValues.FAST_FOOD).compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)));
+    public static final Item CULANTRO_SEEDS = seed("culantro_seeds", GDBlocks.CULANTRO_CROP, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
     public static final Item SESAME_SEEDS = seed("sesame_seeds", GDBlocks.SESAME_CROP, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW)));
 
     // Món ăn
@@ -130,6 +134,8 @@ public final class GDItems {
             bowl(GDFoods.CHICKEN_HERB_SALAD, FoodValues.ConsumableValues.MIXED_SALAD));
     public static final Item STIR_FRIED_WATER_CELERY = register("stir_fried_water_celery", props -> new ConsumableItem(props, true),
             bowl(GDFoods.STIR_FRIED_WATER_CELERY, FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION));
+    public static final Item CANH_CHUA = register("canh_chua", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.CANH_CHUA, FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION));
     public static final Item FRESH_SPRING_ROLLS = register("fresh_spring_rolls", Item::new, food(GDFoods.FRESH_SPRING_ROLLS, null));
     public static final Item GREEN_ONION_OMELETTE = register("green_onion_omelette", Item::new, food(GDFoods.GREEN_ONION_OMELETTE, null));
     public static final Item SESAME_CANDY = register("sesame_candy", Item::new, food(GDFoods.SESAME_CANDY, FoodValues.ConsumableValues.FAST_FOOD));
