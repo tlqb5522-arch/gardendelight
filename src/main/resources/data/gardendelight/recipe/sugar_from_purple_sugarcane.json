@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:purple_sugarcane"
+  ],
+  "result": {
+    "id": "minecraft:sugar",
+    "count": 2
+  }
+}

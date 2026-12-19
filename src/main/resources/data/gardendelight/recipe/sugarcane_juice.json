@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:purple_sugarcane",
+    "gardendelight:purple_sugarcane",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "gardendelight:sugarcane_juice",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:tea_leaf_bag"
+  ],
+  "result": {
+    "id": "gardendelight:tea_leaves",
+    "count": 9
+  }
+}

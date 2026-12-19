@@ -49,6 +49,12 @@
   "block.gardendelight.wild_luffa": "Mướp dại",
   "block.gardendelight.wild_bottle_gourd": "Bầu dại",
   "block.gardendelight.wild_yardlong_beans": "Đậu đũa dại",
+  "block.gardendelight.purple_sugarcane_crop": "Mía tím",
+  "block.gardendelight.tea_crop": "Cây chè",
+  "block.gardendelight.wild_purple_sugarcane": "Mía tím dại",
+  "block.gardendelight.wild_tea": "Chè dại",
+  "block.gardendelight.purple_sugarcane_crate": "Thùng mía tím",
+  "block.gardendelight.tea_leaf_bag": "Bao lá chè",
   "block.gardendelight.luffa_crate": "Thùng mướp",
   "block.gardendelight.bottle_gourd_crate": "Thùng bầu",
   "block.gardendelight.yardlong_bean_crate": "Thùng đậu đũa",
@@ -115,5 +121,11 @@
   "item.gardendelight.luffa_soup": "Canh mướp",
   "item.gardendelight.bottle_gourd_soup": "Canh bầu",
   "item.gardendelight.stir_fried_bottle_gourd": "Bầu xào trứng",
-  "item.gardendelight.stir_fried_yardlong_beans": "Đậu đũa xào thịt bò"
+  "item.gardendelight.stir_fried_yardlong_beans": "Đậu đũa xào thịt bò",
+  "item.gardendelight.purple_sugarcane": "Mía tím",
+  "item.gardendelight.tea_leaves": "Lá chè",
+  "item.gardendelight.tea_seeds": "Hạt chè",
+  "item.gardendelight.sugarcane_juice": "Nước mía",
+  "item.gardendelight.green_tea": "Trà xanh",
+  "item.gardendelight.iced_tea": "Trà đá"
 }

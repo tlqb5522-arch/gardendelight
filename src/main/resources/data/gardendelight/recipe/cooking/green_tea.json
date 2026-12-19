@@ -1,0 +1,14 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "gardendelight:tea_leaves",
+    "gardendelight:tea_leaves"
+  ],
+  "recipe_book_tab": "drinks",
+  "result": {
+    "id": "gardendelight:green_tea",
+    "count": 1
+  }
+}

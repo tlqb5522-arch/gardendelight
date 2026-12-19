@@ -49,6 +49,12 @@
   "block.gardendelight.wild_luffa": "Wild Luffa",
   "block.gardendelight.wild_bottle_gourd": "Wild Bottle Gourd",
   "block.gardendelight.wild_yardlong_beans": "Wild Yardlong Beans",
+  "block.gardendelight.purple_sugarcane_crop": "Purple Sugarcane",
+  "block.gardendelight.tea_crop": "Tea Bush",
+  "block.gardendelight.wild_purple_sugarcane": "Wild Purple Sugarcane",
+  "block.gardendelight.wild_tea": "Wild Tea Bush",
+  "block.gardendelight.purple_sugarcane_crate": "Purple Sugarcane Crate",
+  "block.gardendelight.tea_leaf_bag": "Bag of Tea Leaves",
   "block.gardendelight.luffa_crate": "Luffa Crate",
   "block.gardendelight.bottle_gourd_crate": "Bottle Gourd Crate",
   "block.gardendelight.yardlong_bean_crate": "Yardlong Bean Crate",
@@ -115,5 +121,11 @@
   "item.gardendelight.luffa_soup": "Luffa Soup",
   "item.gardendelight.bottle_gourd_soup": "Bottle Gourd Soup",
   "item.gardendelight.stir_fried_bottle_gourd": "Stir-Fried Bottle Gourd with Egg",
-  "item.gardendelight.stir_fried_yardlong_beans": "Stir-Fried Yardlong Beans with Beef"
+  "item.gardendelight.stir_fried_yardlong_beans": "Stir-Fried Yardlong Beans with Beef",
+  "item.gardendelight.purple_sugarcane": "Purple Sugarcane",
+  "item.gardendelight.tea_leaves": "Tea Leaves",
+  "item.gardendelight.tea_seeds": "Tea Seeds",
+  "item.gardendelight.sugarcane_juice": "Sugarcane Juice",
+  "item.gardendelight.green_tea": "Green Tea",
+  "item.gardendelight.iced_tea": "Iced Tea"
 }

@@ -1,6 +1,9 @@
 {
   "values": [
     "gardendelight:fruit_smoothie",
-    "gardendelight:pineapple_juice"
+    "gardendelight:pineapple_juice",
+    "gardendelight:sugarcane_juice",
+    "gardendelight:green_tea",
+    "gardendelight:iced_tea"
   ]
 }

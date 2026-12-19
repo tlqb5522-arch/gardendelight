@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:green_tea",
+    "minecraft:ice"
+  ],
+  "result": {
+    "id": "gardendelight:iced_tea",
+    "count": 1
+  }
+}

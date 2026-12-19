@@ -18,7 +18,9 @@
     "#c:crops/luffa",
     "#c:crops/bottle_gourd",
     "#c:crops/yardlong_beans",
+    "#c:crops/tea",
     "#c:crops/mung_bean",
-    "#c:crops/sesame"
+    "#c:crops/sesame",
+    "#c:crops/sugar_cane"
   ]
 }
