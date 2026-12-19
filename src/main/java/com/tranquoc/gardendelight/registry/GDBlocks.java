@@ -7,6 +7,8 @@ import com.tranquoc.gardendelight.block.BananaStalkBlock;
 import com.tranquoc.gardendelight.block.GardenCropBlock;
 import com.tranquoc.gardendelight.block.HerbCropBlock;
 import com.tranquoc.gardendelight.block.TallCaneCropBlock;
+import com.tranquoc.gardendelight.block.TeaDryingTrayBlock;
+import com.tranquoc.gardendelight.block.TeapotBlock;
 import com.tranquoc.gardendelight.block.TrellisBlock;
 import com.tranquoc.gardendelight.block.TrellisCropBlock;
 import com.tranquoc.gardendelight.block.WaterSpinachCropBlock;
@@ -59,6 +61,10 @@ public final class GDBlocks {
     public static final Block PURPLE_SUGARCANE_CROP = register("purple_sugarcane_crop", props -> new TallCaneCropBlock(() -> GDItems.PURPLE_SUGARCANE, props),
             BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT));
     public static final Block TEA_CROP = herb("tea_crop", () -> GDItems.TEA_SEEDS, () -> GDItems.TEA_LEAVES);
+    public static final Block TEA_DRYING_TRAY = register("tea_drying_tray", TeaDryingTrayBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.5F).sound(SoundType.BAMBOO).noOcclusion().ignitedByLava());
+    public static final Block TEAPOT = register("teapot", TeapotBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).strength(0.8F).sound(SoundType.DECORATED_POT).noOcclusion());
     public static final Block BANANA_STALK = register("banana_stalk", BananaStalkBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT).sound(SoundType.GRASS));
     public static final Block BANANA_CANOPY = register("banana_canopy", BananaCanopyBlock::new,

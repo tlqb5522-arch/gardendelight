@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "gardendelight:withered_tea_leaves",
+  "result": {
+    "id": "gardendelight:oolong_tea_leaves"
+  }
+}

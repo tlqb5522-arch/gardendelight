@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "gardendelight:block/teapot"
+    },
+    "facing=east": {
+      "model": "gardendelight:block/teapot",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "gardendelight:block/teapot",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "gardendelight:block/teapot",
+      "y": 270
+    }
+  }
+}

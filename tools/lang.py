@@ -20,7 +20,7 @@ B=[('pineapple_crop','Pineapples','Dứa'),('cassava_crop','Cassava','Sắn'),('
  ('bamboo_trellis','Bamboo Trellis','Giàn tre'),('luffa_crop','Luffa','Mướp'),('bottle_gourd_crop','Bottle Gourd','Bầu'),('yardlong_bean_crop','Yardlong Beans','Đậu đũa'),
  ('wild_luffa','Wild Luffa','Mướp dại'),('wild_bottle_gourd','Wild Bottle Gourd','Bầu dại'),('wild_yardlong_beans','Wild Yardlong Beans','Đậu đũa dại'),
  ('purple_sugarcane_crop','Purple Sugarcane','Mía tím'),('tea_crop','Tea Bush','Cây chè'),('wild_purple_sugarcane','Wild Purple Sugarcane','Mía tím dại'),('wild_tea','Wild Tea Bush','Chè dại'),
- ('purple_sugarcane_crate','Purple Sugarcane Crate','Thùng mía tím'),('tea_leaf_bag','Bag of Tea Leaves','Bao lá chè'),
+ ('purple_sugarcane_crate','Purple Sugarcane Crate','Thùng mía tím'),('tea_drying_tray','Tea Drying Tray','Nia phơi chè'),('teapot','Teapot','Ấm trà'),('tea_leaf_bag','Bag of Tea Leaves','Bao lá chè'),
  ('luffa_crate','Luffa Crate','Thùng mướp'),('bottle_gourd_crate','Bottle Gourd Crate','Thùng bầu'),('yardlong_bean_crate','Yardlong Bean Crate','Thùng đậu đũa'),
  ('green_onion_crate','Green Onion Crate','Thùng hành lá'),('mustard_greens_crate','Mustard Greens Crate','Thùng cải xanh'),
  ('water_celery_crate','Water Celery Crate','Thùng rau cần'),('sesame_bag','Bag of Sesame Seeds','Bao vừng')]
@@ -46,7 +46,10 @@ I=[('pineapple','Pineapple','Quả dứa'),('pineapple_slice','Pineapple Slice',
  ('luffa_soup','Luffa Soup','Canh mướp'),('bottle_gourd_soup','Bottle Gourd Soup','Canh bầu'),('stir_fried_bottle_gourd','Stir-Fried Bottle Gourd with Egg','Bầu xào trứng'),
  ('stir_fried_yardlong_beans','Stir-Fried Yardlong Beans with Beef','Đậu đũa xào thịt bò'),
  ('purple_sugarcane','Purple Sugarcane','Mía tím'),('tea_leaves','Tea Leaves','Lá chè'),('tea_seeds','Tea Seeds','Hạt chè'),
- ('sugarcane_juice','Sugarcane Juice','Nước mía'),('green_tea','Green Tea','Trà xanh'),('iced_tea','Iced Tea','Trà đá')]
+ ('sugarcane_juice','Sugarcane Juice','Nước mía'),('green_tea','Green Tea','Trà xanh'),('iced_tea','Iced Tea','Trà đá'),
+ ('withered_tea_leaves','Withered Tea Leaves','Chè héo'),('dried_green_tea','Dried Green Tea','Chè xanh khô'),('oolong_tea_leaves','Oolong Tea Leaves','Chè ô long'),
+ ('black_tea_leaves','Black Tea Leaves','Hồng trà'),('tea_cup','Tea Cup','Chén trà'),('cup_of_green_tea','Cup of Green Tea','Chén trà xanh'),
+ ('cup_of_oolong_tea','Cup of Oolong Tea','Chén trà ô long'),('cup_of_black_tea','Cup of Black Tea','Chén hồng trà')]
 en={'itemGroup.gardendelight':'Garden Delight'}; vi={'itemGroup.gardendelight':'Garden Delight'}
 for k,e,v in B: en[f'block.gardendelight.{k}']=e; vi[f'block.gardendelight.{k}']=v
 for k,e,v in I: en[f'item.gardendelight.{k}']=e; vi[f'item.gardendelight.{k}']=v

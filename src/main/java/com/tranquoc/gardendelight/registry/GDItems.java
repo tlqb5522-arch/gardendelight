@@ -123,6 +123,13 @@ public final class GDItems {
     // Đợt 3: mía tím (trồng bằng khúc mía), chè
     public static final Item PURPLE_SUGARCANE = seed("purple_sugarcane", GDBlocks.PURPLE_SUGARCANE_CROP, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)));
     public static final Item TEA_LEAVES = register("tea_leaves", Item::new, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)));
+    public static final Item WITHERED_TEA_LEAVES = register("withered_tea_leaves", Item::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item DRIED_GREEN_TEA = register("dried_green_tea", Item::new, villager(new Item.Properties()));
+    public static final Item OOLONG_TEA_LEAVES = register("oolong_tea_leaves", Item::new, villager(new Item.Properties()));
+    public static final Item BLACK_TEA_LEAVES = register("black_tea_leaves", Item::new, villager(new Item.Properties()));
+    public static final Item TEA_DRYING_TRAY = blockItem(GDBlocks.TEA_DRYING_TRAY, new Item.Properties());
+    public static final Item TEAPOT = blockItem(GDBlocks.TEAPOT, new Item.Properties().stacksTo(16));
+    public static final Item TEA_CUP = register("tea_cup", Item::new, new Item.Properties());
     public static final Item TEA_SEEDS = seed("tea_seeds", GDBlocks.TEA_CROP, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
 
     // Món ăn
@@ -175,6 +182,9 @@ public final class GDItems {
             drink(GDFoods.GREEN_TEA, GDFoods.GREEN_TEA_DRINK));
     public static final Item ICED_TEA = register("iced_tea", props -> new ConsumableItem(props, true),
             drink(GDFoods.ICED_TEA, GDFoods.ICED_TEA_DRINK));
+    public static final Item CUP_OF_GREEN_TEA = register("cup_of_green_tea", props -> new ConsumableItem(props, true), cup(GDFoods.CUP_OF_GREEN_TEA_DRINK));
+    public static final Item CUP_OF_OOLONG_TEA = register("cup_of_oolong_tea", props -> new ConsumableItem(props, true), cup(GDFoods.CUP_OF_OOLONG_TEA_DRINK));
+    public static final Item CUP_OF_BLACK_TEA = register("cup_of_black_tea", props -> new ConsumableItem(props, true), cup(GDFoods.CUP_OF_BLACK_TEA_DRINK));
     public static final Item FRESH_SPRING_ROLLS = register("fresh_spring_rolls", Item::new, food(GDFoods.FRESH_SPRING_ROLLS, null));
     public static final Item GREEN_ONION_OMELETTE = register("green_onion_omelette", Item::new, food(GDFoods.GREEN_ONION_OMELETTE, null));
     public static final Item SESAME_CANDY = register("sesame_candy", Item::new, food(GDFoods.SESAME_CANDY, FoodValues.ConsumableValues.FAST_FOOD));
@@ -194,6 +204,10 @@ public final class GDItems {
 
     private static Item.Properties drink(FoodProperties food, Consumable consumable) {
         return food(food, consumable).craftRemainder(Items.GLASS_BOTTLE).stacksTo(16);
+    }
+
+    private static Item.Properties cup(Consumable consumable) {
+        return food(GDFoods.CUP_OF_TEA, consumable).craftRemainder(TEA_CUP).stacksTo(16);
     }
 
     private static Item seed(String name, Block crop, Item.Properties properties) {

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:brick"
+  },
+  "pattern": [
+    " B ",
+    "BBB",
+    "BB "
+  ],
+  "result": {
+    "id": "gardendelight:teapot",
+    "count": 1
+  }
+}

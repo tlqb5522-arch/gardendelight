@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "stage=empty": {
+      "model": "gardendelight:block/tea_drying_tray"
+    },
+    "stage=fresh": {
+      "model": "gardendelight:block/tea_drying_tray_fresh"
+    },
+    "stage=withered": {
+      "model": "gardendelight:block/tea_drying_tray_withered"
+    },
+    "stage=black": {
+      "model": "gardendelight:block/tea_drying_tray_black"
+    }
+  }
+}

@@ -60,6 +60,7 @@ public final class GDFoods {
     public static final FoodProperties SUGARCANE_JUICE = food(3, 0.3F);
     public static final FoodProperties GREEN_TEA = new FoodProperties.Builder().nutrition(1).saturationModifier(0.2F).alwaysEdible().build();
     public static final FoodProperties ICED_TEA = new FoodProperties.Builder().nutrition(1).saturationModifier(0.2F).alwaysEdible().build();
+    public static final FoodProperties CUP_OF_TEA = new FoodProperties.Builder().nutrition(1).saturationModifier(0.3F).alwaysEdible().build();
     public static final FoodProperties SESAME_CANDY = food(4, 0.4F);
 
     // Chè ngọt ấm bụng: hiệu ứng Dễ chịu (Comfort) của Farmer's Delight
@@ -82,6 +83,17 @@ public final class GDFoods {
     public static final Consumable ICED_TEA_DRINK = Consumables.defaultDrink()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HASTE, 1200, 0)))
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 600, 0)))
+            .build();
+    public static final Consumable CUP_OF_GREEN_TEA_DRINK = Consumables.defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HASTE, 3600, 0)))
+            .build();
+    public static final Consumable CUP_OF_OOLONG_TEA_DRINK = Consumables.defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HASTE, 2400, 0)))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0)))
+            .build();
+    public static final Consumable CUP_OF_BLACK_TEA_DRINK = Consumables.defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.COMFORT, 2400, 0, false, false)))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HASTE, 1200, 0)))
             .build();
 
     private static FoodProperties food(int nutrition, float saturation) {

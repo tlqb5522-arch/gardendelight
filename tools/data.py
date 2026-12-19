@@ -73,6 +73,7 @@ FLAT_ITEMS = ['pineapple','pineapple_slice','pineapple_crown','cassava','kale','
   'luffa','luffa_seeds','bottle_gourd','bottle_gourd_seeds','yardlong_beans','yardlong_bean_seeds',
   'luffa_soup','bottle_gourd_soup','stir_fried_bottle_gourd','stir_fried_yardlong_beans','bamboo_trellis',
   'purple_sugarcane','tea_leaves','tea_seeds','sugarcane_juice','green_tea','iced_tea',
+  'withered_tea_leaves','dried_green_tea','oolong_tea_leaves','black_tea_leaves','tea_cup','cup_of_green_tea','cup_of_oolong_tea','cup_of_black_tea',
   'mustard_greens_soup','beef_pho','chicken_herb_salad','stir_fried_water_celery','fresh_spring_rolls','green_onion_omelette','sesame_candy']
 
 # ---------------- loot ----------------
@@ -175,6 +176,11 @@ shapeless('sugar_from_purple_sugarcane', [g('purple_sugarcane')], "minecraft:sug
 shapeless('sugarcane_juice', [g('purple_sugarcane'), g('purple_sugarcane'), "minecraft:glass_bottle"], g('sugarcane_juice'))
 shapeless('tea_seeds', [g('tea_leaves'), g('tea_leaves')], g('tea_seeds'))
 cooking('green_tea', [g('tea_leaves'), g('tea_leaves')], g('green_tea'), 1, 'drinks')
+furnace('dried_green_tea', g('tea_leaves'), g('dried_green_tea'))
+furnace('oolong_tea_leaves', g('withered_tea_leaves'), g('oolong_tea_leaves'))
+shaped('tea_drying_tray', {"B": "minecraft:bamboo", "S": "minecraft:string"}, ["BSB", "BBB"], g('tea_drying_tray'), 1, 'building')
+shaped('teapot', {"B": "minecraft:brick"}, [" B ", "BBB", "BB "], g('teapot'))
+shaped('tea_cup', {"B": "minecraft:brick"}, ["B B", " B "], g('tea_cup'), 4)
 shapeless('iced_tea', [g('green_tea'), "minecraft:ice"], g('iced_tea'))
 shapeless('culantro_seeds', [g('culantro')], g('culantro_seeds'))
 cooking('canh_chua', ["#c:foods/raw_fish", "#c:crops/tomato", g('pineapple_slice'), g('culantro'), g('vietnamese_coriander')], g('canh_chua'))
@@ -214,12 +220,13 @@ tag('farmersdelight/tags/block/wild_crops', [g(b) for b in WILD])
 tag('farmersdelight/tags/item/meals', [g(x) for x in ['kale_salad','stir_fried_water_spinach','taro_soup','sticky_rice_with_mung_beans','pineapple_fried_rice',
     'mustard_greens_soup','beef_pho','chicken_herb_salad','stir_fried_water_celery','canh_chua','luffa_soup','bottle_gourd_soup','stir_fried_bottle_gourd','stir_fried_yardlong_beans']])
 tag('farmersdelight/tags/item/sweets', [g(x) for x in ['cassava_cake','mung_bean_cake','fried_banana','banana_che','mung_bean_che','strawberry_jam','sesame_candy']])
-tag('farmersdelight/tags/item/drinks', [g('fruit_smoothie'), g('pineapple_juice'), g('sugarcane_juice'), g('green_tea'), g('iced_tea')])
+tag('farmersdelight/tags/item/drinks', [g('fruit_smoothie'), g('pineapple_juice'), g('sugarcane_juice'), g('green_tea'), g('iced_tea'), g('cup_of_green_tea'), g('cup_of_oolong_tea'), g('cup_of_black_tea')])
 tag('farmersdelight/tags/item/snacks', [g('kale_chips'), g('boiled_cassava'), g('fresh_spring_rolls'), g('green_onion_omelette')])
 tag('minecraft/tags/block/crops', [g(b) for b in list(CROPS)+['banana_stalk','banana_canopy']])
 tag('minecraft/tags/block/maintains_farmland', [g(b) for b in list(CROPS)+['banana_stalk']])
 tag('minecraft/tags/block/climbable', [g('bamboo_trellis')])
-tag('minecraft/tags/block/mineable/axe', [g(b) for b in CRATES if b.endswith('crate')] + [g('bamboo_trellis')])
+tag('minecraft/tags/block/mineable/axe', [g(b) for b in CRATES if b.endswith('crate')] + [g('bamboo_trellis'), g('tea_drying_tray')])
+tag('minecraft/tags/block/mineable/pickaxe', [g('teapot')])
 tag('minecraft/tags/block/bee_attractive', [g(x) for x in ['luffa_crop','bottle_gourd_crop','yardlong_bean_crop','strawberry_crop','mung_bean_crop','coriander_crop','mustard_greens_crop','perilla_crop','mint_crop','sesame_crop']])
 tag('minecraft/tags/block/sword_efficient', [g(b) for b in WILD])
 tag('minecraft/tags/item/villager_plantable_seeds', [g(x) for x in ['kale_seeds','strawberry_seeds','water_spinach_seeds','cassava','taro','mung_beans',
@@ -309,6 +316,32 @@ model('block/template_trellis', {"ambientocclusion":False,"textures":{"particle"
 model('block/template_trellis_vine', {"ambientocclusion":False,"elements":LATTICE+CROSS})
 model('block/bamboo_trellis', {"parent":f"{NS}:block/template_trellis","render_type":"minecraft:cutout","textures":{"lattice":f"{NS}:block/bamboo_trellis"}})
 bstate('bamboo_trellis', {"": {"model": f"{NS}:block/bamboo_trellis"}})
+# nia phơi chè
+def box(f, t, tex, faces=('up','down','north','south','west','east'), uvs=None):
+    return {"from": f, "to": t, "faces": {k: ({"texture": tex} if not uvs or k not in uvs else {"texture": tex, "uv": uvs[k]}) for k in faces}}
+TRAY = [box([0,0,0],[16,1,16],"#tray"), box([0,1,0],[16,2,1],"#rim"), box([0,1,15],[16,2,16],"#rim"), box([0,1,1],[1,2,15],"#rim"), box([15,1,1],[16,2,15],"#rim")]
+model('block/tea_drying_tray', {"parent":"minecraft:block/block","textures":{"particle":f"{NS}:block/tea_drying_tray","tray":f"{NS}:block/tea_drying_tray","rim":f"{NS}:block/tea_drying_tray_rim"},"elements":TRAY})
+for st in ['fresh','withered','black']:
+    model(f'block/tea_drying_tray_{st}', {"parent":"minecraft:block/block","render_type":"minecraft:cutout",
+        "textures":{"particle":f"{NS}:block/tea_drying_tray","tray":f"{NS}:block/tea_drying_tray","rim":f"{NS}:block/tea_drying_tray_rim","leaves":f"{NS}:block/tea_drying_tray_{st}"},
+        "elements":TRAY+[{"from":[1,1.1,1],"to":[15,1.1,15],"faces":{"up":{"texture":"#leaves","uv":[1,1,15,15]}}}]})
+bstate('tea_drying_tray', {"stage=empty":{"model":f"{NS}:block/tea_drying_tray"}, **{f"stage={st}":{"model":f"{NS}:block/tea_drying_tray_{st}"} for st in ['fresh','withered','black']}})
+itemdef('tea_drying_tray', f"{NS}:block/tea_drying_tray")
+w(f'data/{NS}/loot_table/blocks/tea_drying_tray.json', survive_self('tea_drying_tray'))
+# ấm trà (vòi quay về hướng FACING; mô hình gốc quay về bắc)
+POT = [box([5,0,5],[11,6,11],"#pot",uvs={"up":[5,5,11,11],"down":[5,5,11,11],"north":[5,10,11,16],"south":[5,10,11,16],"west":[5,10,11,16],"east":[5,10,11,16]}),
+       box([6,6,6],[10,7,10],"#pot",uvs={"up":[0,0,4,4],"north":[0,4,4,5],"south":[0,4,4,5],"west":[0,4,4,5],"east":[0,4,4,5]}),
+       box([7.5,7,7.5],[8.5,8,8.5],"#pot",uvs={k:[12,0,13,1] for k in ['up','north','south','west','east']}),
+       box([7,2,3],[9,4,5],"#pot",uvs={k:[12,4,14,6] for k in ['up','down','north','south','west','east']}),
+       box([7.25,4,2],[8.75,5.5,3.5],"#pot",uvs={k:[12,4,14,6] for k in ['up','down','north','south','west','east']}),
+       box([7.5,2,11],[8.5,5,12.5],"#pot",uvs={k:[14,0,16,3] for k in ['up','down','north','south','west','east']})]
+model('block/teapot', {"parent":"minecraft:block/block","textures":{"particle":f"{NS}:block/teapot","pot":f"{NS}:block/teapot"},"elements":POT,
+    "display":{"gui":{"rotation":[30,225,0],"translation":[0,2,0],"scale":[1.2,1.2,1.2]},"ground":{"translation":[0,3,0],"scale":[0.5,0.5,0.5]},
+               "fixed":{"scale":[1,1,1]},"thirdperson_righthand":{"rotation":[75,45,0],"translation":[0,2.5,0],"scale":[0.6,0.6,0.6]},
+               "firstperson_righthand":{"rotation":[0,45,0],"translation":[0,2,0],"scale":[0.7,0.7,0.7]}}})
+bstate('teapot', {f"facing={f}": ({"model":f"{NS}:block/teapot","y":r} if r else {"model":f"{NS}:block/teapot"}) for f,r in [('north',0),('east',90),('south',180),('west',270)]})
+itemdef('teapot', f"{NS}:block/teapot")
+w(f'data/{NS}/loot_table/blocks/teapot.json', survive_self('teapot'))
 w(f'data/{NS}/loot_table/blocks/bamboo_trellis.json', survive_self('bamboo_trellis'))
 for b in WILD:
     if b != 'wild_water_spinach': model(f'block/{b}', {"parent":"minecraft:block/cross","render_type":"minecraft:cutout","textures":{"cross":f"{NS}:block/{b}"}})

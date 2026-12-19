@@ -4,6 +4,9 @@
     "gardendelight:pineapple_juice",
     "gardendelight:sugarcane_juice",
     "gardendelight:green_tea",
-    "gardendelight:iced_tea"
+    "gardendelight:iced_tea",
+    "gardendelight:cup_of_green_tea",
+    "gardendelight:cup_of_oolong_tea",
+    "gardendelight:cup_of_black_tea"
   ]
 }

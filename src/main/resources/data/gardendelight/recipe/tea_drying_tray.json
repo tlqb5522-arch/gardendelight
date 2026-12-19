@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": "minecraft:bamboo",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    "BSB",
+    "BBB"
+  ],
+  "result": {
+    "id": "gardendelight:tea_drying_tray",
+    "count": 1
+  }
+}
