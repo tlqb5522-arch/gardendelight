@@ -1,0 +1,15 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    "gardendelight:lotus_seed_pod"
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 3,
+        "id": "gardendelight:lotus_seeds"
+      }
+    }
+  ],
+  "tool": "#c:tools/knife"
+}

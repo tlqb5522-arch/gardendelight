@@ -7,6 +7,7 @@ import com.tranquoc.gardendelight.block.BananaStalkBlock;
 import com.tranquoc.gardendelight.block.FruitLeavesBlock;
 import com.tranquoc.gardendelight.block.GardenCropBlock;
 import com.tranquoc.gardendelight.block.HangingFruitBlock;
+import com.tranquoc.gardendelight.block.LotusBlock;
 import com.tranquoc.gardendelight.block.HerbCropBlock;
 import com.tranquoc.gardendelight.block.TallCaneCropBlock;
 import com.tranquoc.gardendelight.block.TeaCupBlock;
@@ -96,6 +97,10 @@ public final class GDBlocks {
     public static final Block LONGAN_CRATE = crate("longan_crate");
     public static final Block ORANGE_CRATE = crate("orange_crate");
     public static final Block TANGERINE_CRATE = crate("tangerine_crate");
+    // Đợt 4b: thanh long leo giàn, sen
+    public static final Block DRAGON_FRUIT_CROP = vine("dragon_fruit_crop", () -> GDItems.DRAGON_FRUIT_CUTTING, () -> GDItems.DRAGON_FRUIT);
+    public static final Block LOTUS = register("lotus", LotusBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instabreak().sound(SoundType.LILY_PAD).noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
     public static final Block BANANA_STALK = register("banana_stalk", BananaStalkBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT).sound(SoundType.GRASS));
     public static final Block BANANA_CANOPY = register("banana_canopy", BananaCanopyBlock::new,
@@ -123,6 +128,7 @@ public final class GDBlocks {
     public static final Block WILD_YARDLONG_BEANS = wild("wild_yardlong_beans", MobEffects.SPEED, 6);
     public static final Block WILD_PURPLE_SUGARCANE = wild("wild_purple_sugarcane", MobEffects.SPEED, 6);
     public static final Block WILD_TEA = wild("wild_tea", MobEffects.HASTE, 6);
+    public static final Block WILD_DRAGON_FRUIT = wild("wild_dragon_fruit", MobEffects.FIRE_RESISTANCE, 6);
     public static final Block WILD_SESAME = wild("wild_sesame", MobEffects.SATURATION, 6);
 
     // Thùng và bao

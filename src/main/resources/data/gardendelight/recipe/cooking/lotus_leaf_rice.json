@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "#c:crops/rice",
+    "gardendelight:lotus_leaf",
+    "gardendelight:lotus_seeds",
+    "gardendelight:mung_beans",
+    "#c:foods/raw_pork"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:lotus_leaf_rice",
+    "count": 1
+  }
+}

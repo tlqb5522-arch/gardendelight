@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:dried_green_tea",
+    "gardendelight:lotus_flower"
+  ],
+  "result": {
+    "id": "gardendelight:lotus_tea",
+    "count": 1
+  }
+}

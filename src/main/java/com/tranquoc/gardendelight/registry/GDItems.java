@@ -13,6 +13,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.food.VillagerFood;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.PlaceOnWaterBlockItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
@@ -52,6 +53,7 @@ public final class GDItems {
     public static final Item WILD_YARDLONG_BEANS = blockItem(GDBlocks.WILD_YARDLONG_BEANS, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
     public static final Item WILD_PURPLE_SUGARCANE = blockItem(GDBlocks.WILD_PURPLE_SUGARCANE, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
     public static final Item WILD_TEA = blockItem(GDBlocks.WILD_TEA, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item WILD_DRAGON_FRUIT = blockItem(GDBlocks.WILD_DRAGON_FRUIT, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
     public static final Item WILD_SESAME = blockItem(GDBlocks.WILD_SESAME, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
 
     // Thùng và bao
@@ -160,6 +162,17 @@ public final class GDItems {
     public static final Item JACKFRUIT = register("jackfruit", Item::new, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH)));
     public static final Item JACKFRUIT_PODS = register("jackfruit_pods", Item::new, food(GDFoods.JACKFRUIT_PODS, FoodValues.ConsumableValues.FAST_FOOD));
 
+    // Đợt 4b: thanh long (trồng bằng hom), sen (gieo hạt trên mặt nước)
+    public static final Item DRAGON_FRUIT = register("dragon_fruit", Item::new, villager(food(GDFoods.DRAGON_FRUIT, null).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item DRAGON_FRUIT_CUTTING = seed("dragon_fruit_cutting", GDBlocks.DRAGON_FRUIT_CROP, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item LOTUS_SEEDS = register("lotus_seeds", props -> new PlaceOnWaterBlockItem(GDBlocks.LOTUS, props),
+            villager(food(GDFoods.LOTUS_SEEDS, FoodValues.ConsumableValues.FAST_FOOD).useItemDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW)));
+    public static final Item LOTUS_FLOWER = register("lotus_flower", Item::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item LOTUS_SEED_POD = register("lotus_seed_pod", Item::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item LOTUS_LEAF = register("lotus_leaf", Item::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item LOTUS_ROOT = register("lotus_root", Item::new, villager(food(GDFoods.LOTUS_ROOT, null).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item LOTUS_TEA = register("lotus_tea", Item::new, villager(new Item.Properties()));
+
     // Món ăn
     public static final Item BOILED_CASSAVA = register("boiled_cassava", Item::new, food(GDFoods.BOILED_CASSAVA, null));
     public static final Item CASSAVA_CAKE = register("cassava_cake", Item::new, food(GDFoods.CASSAVA_CAKE, null));
@@ -221,6 +234,15 @@ public final class GDItems {
             bowl(GDFoods.LONGAN_SWEET_SOUP, FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION));
     public static final Item POMELO_SALAD = register("pomelo_salad", props -> new ConsumableItem(props, true),
             bowl(GDFoods.POMELO_SALAD, FoodValues.ConsumableValues.MIXED_SALAD));
+    public static final Item CUP_OF_LOTUS_TEA = register("cup_of_lotus_tea", props -> new PlaceableCupItem(props, () -> GDBlocks.TEA_CUP, TeapotBlock.Tea.LOTUS), cup(GDFoods.CUP_OF_LOTUS_TEA_DRINK));
+    public static final Item DRAGON_FRUIT_SMOOTHIE = register("dragon_fruit_smoothie", props -> new ConsumableItem(props, true),
+            drink(GDFoods.DRAGON_FRUIT_SMOOTHIE, GDFoods.DRAGON_FRUIT_SMOOTHIE_DRINK));
+    public static final Item LOTUS_SEED_SWEET_SOUP = register("lotus_seed_sweet_soup", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.LOTUS_SEED_SWEET_SOUP, FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION));
+    public static final Item STIR_FRIED_LOTUS_ROOT = register("stir_fried_lotus_root", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.STIR_FRIED_LOTUS_ROOT, FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION));
+    public static final Item LOTUS_LEAF_RICE = register("lotus_leaf_rice", props -> new ConsumableItem(props, true),
+            food(GDFoods.LOTUS_LEAF_RICE, FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION));
     public static final Item FRESH_SPRING_ROLLS = register("fresh_spring_rolls", Item::new, food(GDFoods.FRESH_SPRING_ROLLS, null));
     public static final Item GREEN_ONION_OMELETTE = register("green_onion_omelette", Item::new, food(GDFoods.GREEN_ONION_OMELETTE, null));
     public static final Item SESAME_CANDY = register("sesame_candy", Item::new, food(GDFoods.SESAME_CANDY, FoodValues.ConsumableValues.FAST_FOOD));

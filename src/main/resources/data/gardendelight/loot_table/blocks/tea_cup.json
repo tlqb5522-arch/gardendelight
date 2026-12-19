@@ -42,6 +42,17 @@
             },
             {
               "type": "minecraft:item",
+              "name": "gardendelight:cup_of_lotus_tea",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "gardendelight:tea_cup",
+                "state": {
+                  "tea": "lotus"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
               "name": "gardendelight:tea_cup"
             }
           ]

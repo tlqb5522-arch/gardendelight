@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:dragon_fruit",
+    "gardendelight:dragon_fruit",
+    "minecraft:sugar",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "gardendelight:dragon_fruit_smoothie",
+    "count": 1
+  }
+}

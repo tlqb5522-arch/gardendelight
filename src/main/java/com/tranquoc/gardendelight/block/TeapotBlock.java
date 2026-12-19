@@ -40,7 +40,7 @@ import vectorwing.farmersdelight.common.tag.ModTags;
  */
 public class TeapotBlock extends Block {
     public enum Tea implements StringRepresentable {
-        NONE, GREEN, OOLONG, BLACK;
+        NONE, GREEN, OOLONG, BLACK, LOTUS;
         @Override public String getSerializedName() { return name().toLowerCase(java.util.Locale.ROOT); }
     }
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -76,6 +76,7 @@ public class TeapotBlock extends Block {
         if (stack.is(GDItems.DRIED_GREEN_TEA)) return Tea.GREEN;
         if (stack.is(GDItems.OOLONG_TEA_LEAVES)) return Tea.OOLONG;
         if (stack.is(GDItems.BLACK_TEA_LEAVES)) return Tea.BLACK;
+        if (stack.is(GDItems.LOTUS_TEA)) return Tea.LOTUS;
         return Tea.NONE;
     }
 
@@ -84,6 +85,7 @@ public class TeapotBlock extends Block {
             case GREEN -> GDItems.CUP_OF_GREEN_TEA;
             case OOLONG -> GDItems.CUP_OF_OOLONG_TEA;
             case BLACK -> GDItems.CUP_OF_BLACK_TEA;
+            case LOTUS -> GDItems.CUP_OF_LOTUS_TEA;
             case NONE -> null;
         };
     }

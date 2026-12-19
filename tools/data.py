@@ -32,8 +32,9 @@ CROPS = {
   'yardlong_bean_crop': ('yardlong_beans', 'yardlong_bean_seeds'),
   'purple_sugarcane_crop': ('purple_sugarcane', None),
   'tea_crop': ('tea_leaves', 'tea_seeds'),
+  'dragon_fruit_crop': ('dragon_fruit', 'dragon_fruit_cutting'),
 }
-VINES = ['luffa_crop', 'bottle_gourd_crop', 'yardlong_bean_crop']
+VINES = ['luffa_crop', 'bottle_gourd_crop', 'yardlong_bean_crop', 'dragon_fruit_crop']
 WILD = {  # cây dại: nông sản, hạt (None = nông sản tự trồng)
   'wild_pineapple': ('pineapple', 'pineapple_crown'),
   'wild_cassava': ('cassava', None),
@@ -57,6 +58,7 @@ WILD = {  # cây dại: nông sản, hạt (None = nông sản tự trồng)
   'wild_yardlong_beans': ('yardlong_beans', 'yardlong_bean_seeds'),
   'wild_purple_sugarcane': ('purple_sugarcane', None),
   'wild_tea': ('tea_leaves', 'tea_seeds'),
+  'wild_dragon_fruit': ('dragon_fruit', 'dragon_fruit_cutting'),
 }
 CRATES = {'pineapple_crate': 'pineapple', 'cassava_crate': 'cassava', 'kale_crate': 'kale',
           'strawberry_crate': 'strawberry', 'banana_crate': 'banana', 'taro_crate': 'taro', 'mung_bean_bag': 'mung_beans',
@@ -75,6 +77,8 @@ FLAT_ITEMS = ['pineapple','pineapple_slice','pineapple_crown','cassava','kale','
   'luffa_soup','bottle_gourd_soup','stir_fried_bottle_gourd','stir_fried_yardlong_beans','bamboo_trellis',
   'purple_sugarcane','tea_leaves','tea_seeds','sugarcane_juice','green_tea','iced_tea',
   'lychee','longan','orange','tangerine','pomelo','pomelo_segment','jackfruit','jackfruit_pods',
+  'dragon_fruit','dragon_fruit_cutting','lotus_seeds','lotus_flower','lotus_seed_pod','lotus_leaf','lotus_root','lotus_tea',
+  'cup_of_lotus_tea','dragon_fruit_smoothie','lotus_seed_sweet_soup','stir_fried_lotus_root','lotus_leaf_rice',
   'orange_juice','dried_lychee','dried_jackfruit','longan_sweet_soup','pomelo_salad',
   'withered_tea_leaves','dried_green_tea','oolong_tea_leaves','black_tea_leaves','tea_cup','cup_of_green_tea','cup_of_oolong_tea','cup_of_black_tea',
   'mustard_greens_soup','beef_pho','chicken_herb_salad','stir_fried_water_celery','fresh_spring_rolls','green_onion_omelette','sesame_candy']
@@ -191,6 +195,12 @@ furnace('dried_lychee', g('lychee'), g('dried_lychee'))
 furnace('dried_jackfruit', g('jackfruit_pods'), g('dried_jackfruit'))
 cooking('longan_sweet_soup', [g('longan'), g('longan'), "minecraft:sugar", g('mung_beans')], g('longan_sweet_soup'))
 shapeless('pomelo_salad', [g('pomelo_segment'), g('pomelo_segment'), "#c:foods/cooked_pork", g('vietnamese_coriander'), "minecraft:bowl"], g('pomelo_salad'))
+shapeless('dragon_fruit_smoothie', [g('dragon_fruit'), g('dragon_fruit'), "minecraft:sugar", "minecraft:glass_bottle"], g('dragon_fruit_smoothie'))
+cutting('lotus_seed_pod', g('lotus_seed_pod'), [(g('lotus_seeds'),3,None)])
+shapeless('lotus_tea', [g('dried_green_tea'), g('lotus_flower')], g('lotus_tea'))
+cooking('lotus_seed_sweet_soup', [g('lotus_seeds'), g('lotus_seeds'), g('longan'), "minecraft:sugar"], g('lotus_seed_sweet_soup'))
+cooking('stir_fried_lotus_root', [g('lotus_root'), g('lotus_root'), "#c:foods/raw_pork", f"#{NS}:garlic_or_onion"], g('stir_fried_lotus_root'))
+cooking('lotus_leaf_rice', ["#c:crops/rice", g('lotus_leaf'), g('lotus_seeds'), g('mung_beans'), "#c:foods/raw_pork"], g('lotus_leaf_rice'), 1, 'meals')
 shapeless('iced_tea', [g('green_tea'), "minecraft:ice"], g('iced_tea'))
 shapeless('culantro_seeds', [g('culantro')], g('culantro_seeds'))
 cooking('canh_chua', ["#c:foods/raw_fish", "#c:crops/tomato", g('pineapple_slice'), g('culantro'), g('vietnamese_coriander')], g('canh_chua'))
@@ -229,7 +239,7 @@ tag('farmersdelight/tags/block/wild_crops', [g(b) for b in WILD])
 tag('farmersdelight/tags/item/meals', [g(x) for x in ['kale_salad','stir_fried_water_spinach','taro_soup','sticky_rice_with_mung_beans','pineapple_fried_rice',
     'mustard_greens_soup','beef_pho','chicken_herb_salad','stir_fried_water_celery','canh_chua','luffa_soup','bottle_gourd_soup','stir_fried_bottle_gourd','stir_fried_yardlong_beans']])
 tag('farmersdelight/tags/item/sweets', [g(x) for x in ['cassava_cake','mung_bean_cake','fried_banana','banana_che','mung_bean_che','strawberry_jam','sesame_candy']])
-tag('farmersdelight/tags/item/drinks', [g('fruit_smoothie'), g('pineapple_juice'), g('sugarcane_juice'), g('green_tea'), g('iced_tea'), g('cup_of_green_tea'), g('cup_of_oolong_tea'), g('cup_of_black_tea')])
+tag('farmersdelight/tags/item/drinks', [g('fruit_smoothie'), g('pineapple_juice'), g('sugarcane_juice'), g('green_tea'), g('iced_tea'), g('cup_of_green_tea'), g('cup_of_oolong_tea'), g('cup_of_black_tea'), g('cup_of_lotus_tea'), g('dragon_fruit_smoothie')])
 tag('farmersdelight/tags/item/snacks', [g('kale_chips'), g('boiled_cassava'), g('fresh_spring_rolls'), g('green_onion_omelette')])
 tag('minecraft/tags/block/crops', [g(b) for b in list(CROPS)+['banana_stalk','banana_canopy']])
 tag('minecraft/tags/block/maintains_farmland', [g(b) for b in list(CROPS)+['banana_stalk']])
@@ -273,6 +283,7 @@ GEN = {  # placed id: (block, cây đi kèm, đất, độ hiếm)
   'wild_yardlong_beans': ('wild_yardlong_beans','minecraft:short_grass','minecraft:substrate_overworld',70),
   'wild_purple_sugarcane': ('wild_purple_sugarcane','minecraft:short_grass','minecraft:substrate_overworld',50),
   'wild_tea': ('wild_tea','minecraft:fern','minecraft:substrate_overworld',60),
+  'wild_dragon_fruit': ('wild_dragon_fruit','minecraft:short_grass','minecraft:substrate_overworld',40),
   'wild_sesame': ('wild_sesame','minecraft:short_grass','minecraft:substrate_overworld',60),
 }
 for pid,(block,sec,ground,chance) in GEN.items():
@@ -350,13 +361,13 @@ model('block/teapot', {"parent":"minecraft:block/block","textures":{"particle":f
 bstate('teapot', {f"facing={f}": ({"model":f"{NS}:block/teapot","y":r} if r else {"model":f"{NS}:block/teapot"}) for f,r in [('north',0),('east',90),('south',180),('west',270)]})
 itemdef('teapot', f"{NS}:block/teapot")
 # chén trà đặt xuống
-for tea in ['none','green','oolong','black']:
+for tea in ['none','green','oolong','black','lotus']:
     model(f'block/tea_cup_{tea}', {"parent":"minecraft:block/block","textures":{"particle":f"{NS}:block/tea_cup","side":f"{NS}:block/tea_cup","top":f"{NS}:block/tea_cup_top_{tea}"},
         "elements":[box([5,0,5],[11,4,11],"#side",uvs={k:[5,12,11,16] for k in ['north','south','west','east']} | {"down":[5,5,11,11]}),
                     {"from":[5,4,5],"to":[11,4,11],"faces":{"up":{"texture":"#top","uv":[5,5,11,11]}}}]})
-bstate('tea_cup', {f"tea={t}": {"model": f"{NS}:block/tea_cup_{t}"} for t in ['none','green','oolong','black']})
+bstate('tea_cup', {f"tea={t}": {"model": f"{NS}:block/tea_cup_{t}"} for t in ['none','green','oolong','black','lotus']})
 w(f'data/{NS}/loot_table/blocks/tea_cup.json', {"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:alternatives","children":[
-    {"type":"minecraft:item","name":g(f'cup_of_{t}_tea'),"condition":{"type":"minecraft:match_block","blocks":g('tea_cup'),"state":{"tea":t}}} for t in ['green','oolong','black']]
+    {"type":"minecraft:item","name":g(f'cup_of_{t}_tea'),"condition":{"type":"minecraft:match_block","blocks":g('tea_cup'),"state":{"tea":t}}} for t in ['green','oolong','black','lotus']]
     +[{"type":"minecraft:item","name":g('tea_cup')}]}],"condition":{"type":"minecraft:survives_explosion"}}],"random_sequence":f"{NS}:blocks/tea_cup"})
 tag('minecraft/tags/block/mineable/pickaxe', [g('teapot'), g('tea_cup')])
 w(f'data/{NS}/loot_table/blocks/teapot.json', survive_self('teapot'))
@@ -444,6 +455,30 @@ tag('minecraft/tags/block/mineable/hoe', [g(x) for x in LEAVES])
 for p in ['minecraft/tags/block/saplings','minecraft/tags/item/saplings']: tag(p, [g(x) for x in SAPS])
 for fr in ['lychee','longan','orange','tangerine','pomelo','jackfruit']: tag(f'c/tags/item/crops/{fr}', [g(fr)])
 tag('c/tags/item/foods/fruit', [g(x) for x in ['pineapple_slice','strawberry','banana','lychee','longan','orange','tangerine','pomelo_segment','jackfruit_pods']])
+
+# ---------------- sen ----------------
+PAD = {"from":[0,0.25,0],"to":[16,0.25,16],"faces":{"up":{"uv":[0,0,16,16],"texture":"#pad"},"down":{"uv":[0,16,16,0],"texture":"#pad"}}}
+for a in range(4):
+    els = [PAD] + (CROSS if a else [])
+    tex = {"particle":f"{NS}:block/lotus_pad","pad":f"{NS}:block/lotus_pad"}
+    if a: tex["cross"] = f"{NS}:block/lotus_stage{a}"
+    model(f'block/lotus_age{a}', {"ambientocclusion":False,"render_type":CUTOUT,"textures":tex,"elements":els})
+bstate('lotus', {f"age={a}": {"model": f"{NS}:block/lotus_age{a}"} for a in range(4)})
+w(f'data/{NS}/loot_table/blocks/lotus.json', {"type":"minecraft:block","pools":[
+    {"entries":[{"type":"minecraft:item","name":g('lotus_leaf')}],"rolls":1},
+    {"entries":[{"type":"minecraft:item","name":g('lotus_seeds')}],"rolls":1},
+    {"condition":{"type":"minecraft:any_of","terms":[{"type":"minecraft:match_block","blocks":g('lotus'),"state":{"age":"2"}},{"type":"minecraft:match_block","blocks":g('lotus'),"state":{"age":"3"}}]},
+     "entries":[{"type":"minecraft:item","name":g('lotus_root'),"modifier":[{"type":"minecraft:set_count","count":{"type":"minecraft:uniform","min":1,"max":2}}]}],"rolls":1}]})
+# sen mọc tự nhiên trên mặt nước đầm lầy, sông
+w(f'data/{NS}/worldgen/feature/patch_lotus.json', {"type":"minecraft:simple_block","to_place":{"id":g('lotus'),"properties":{"age":"2"}}})
+tz=lambda m:{"type":"minecraft:trapezoid","max":m,"min":-m,"plateau":0}
+for pid,rar in [('patch_lotus',4),('patch_lotus_river',8)]:
+    w(f'data/{NS}/worldgen/placed_feature/{pid}.json', {"feature":f"{NS}:patch_lotus","placement":[
+        {"type":"minecraft:rarity_filter","chance":rar},{"type":"minecraft:in_square"},{"type":"minecraft:heightmap","heightmap":"WORLD_SURFACE_WG"},
+        {"type":"minecraft:biome"},{"type":"minecraft:count","count":8},{"type":"minecraft:offset","x":tz(6),"y":tz(2),"z":tz(6)},
+        {"type":"minecraft:block_predicate_filter","predicate":{"type":"minecraft:all_of","predicates":[
+            {"type":"minecraft:matching_blocks","blocks":"minecraft:air"},
+            {"type":"minecraft:matching_fluids","offset":[0,-1,0],"fluids":"minecraft:water"}]}}]})
 
 for it in FLAT_ITEMS:
     model(f'item/{it}', {"parent":"minecraft:item/generated","textures":{"layer0":f"{NS}:item/{it}"}})

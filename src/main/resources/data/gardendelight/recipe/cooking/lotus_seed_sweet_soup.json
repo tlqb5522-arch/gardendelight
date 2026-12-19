@@ -1,0 +1,16 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "gardendelight:lotus_seeds",
+    "gardendelight:lotus_seeds",
+    "gardendelight:longan",
+    "minecraft:sugar"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:lotus_seed_sweet_soup",
+    "count": 1
+  }
+}

@@ -70,6 +70,9 @@ public class GardenDelight implements ModInitializer {
         tree("pomelo", 0.6F, 1.0F, BiomeTags.IS_FOREST);
         tree("orange", 1.0F, 2.0F, ConventionalBiomeTags.IS_SAVANNA);
         tree("tangerine", 0.7F, 1.0F, ConventionalBiomeTags.IS_PLAINS);
+        wild("lotus", 0.5F, 2.0F, ConventionalBiomeTags.IS_SWAMP);
+        wild("lotus_river", 0.7F, 2.0F, BiomeTags.IS_RIVER);
+        wild("wild_dragon_fruit", 1.0F, 2.0F, ConventionalBiomeTags.IS_SAVANNA);
         wild("wild_sesame", 1.0F, 2.0F, BiomeTags.IS_SAVANNA);
     }
 

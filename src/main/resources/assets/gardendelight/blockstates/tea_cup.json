@@ -11,6 +11,9 @@
     },
     "tea=black": {
       "model": "gardendelight:block/tea_cup_black"
+    },
+    "tea=lotus": {
+      "model": "gardendelight:block/tea_cup_lotus"
     }
   }
 }
