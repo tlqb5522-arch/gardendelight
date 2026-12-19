@@ -62,7 +62,8 @@ CRATES = {'pineapple_crate': 'pineapple', 'cassava_crate': 'cassava', 'kale_crat
           'strawberry_crate': 'strawberry', 'banana_crate': 'banana', 'taro_crate': 'taro', 'mung_bean_bag': 'mung_beans',
           'green_onion_crate': 'green_onion', 'mustard_greens_crate': 'mustard_greens', 'water_celery_crate': 'water_celery', 'sesame_bag': 'sesame_seeds',
           'luffa_crate': 'luffa', 'bottle_gourd_crate': 'bottle_gourd', 'yardlong_bean_crate': 'yardlong_beans',
-          'purple_sugarcane_crate': 'purple_sugarcane', 'tea_leaf_bag': 'tea_leaves'}
+          'purple_sugarcane_crate': 'purple_sugarcane', 'tea_leaf_bag': 'tea_leaves',
+          'lychee_crate': 'lychee', 'longan_crate': 'longan', 'orange_crate': 'orange', 'tangerine_crate': 'tangerine'}
 FLAT_ITEMS = ['pineapple','pineapple_slice','pineapple_crown','cassava','kale','kale_seeds','strawberry','strawberry_seeds',
   'banana','banana_shoot','water_spinach','water_spinach_seeds','taro','mung_beans',
   'boiled_cassava','cassava_cake','kale_chips','mung_bean_cake','fried_banana','strawberry_jam','fruit_smoothie',
@@ -73,6 +74,8 @@ FLAT_ITEMS = ['pineapple','pineapple_slice','pineapple_crown','cassava','kale','
   'luffa','luffa_seeds','bottle_gourd','bottle_gourd_seeds','yardlong_beans','yardlong_bean_seeds',
   'luffa_soup','bottle_gourd_soup','stir_fried_bottle_gourd','stir_fried_yardlong_beans','bamboo_trellis',
   'purple_sugarcane','tea_leaves','tea_seeds','sugarcane_juice','green_tea','iced_tea',
+  'lychee','longan','orange','tangerine','pomelo','pomelo_segment','jackfruit','jackfruit_pods',
+  'orange_juice','dried_lychee','dried_jackfruit','longan_sweet_soup','pomelo_salad',
   'withered_tea_leaves','dried_green_tea','oolong_tea_leaves','black_tea_leaves','tea_cup','cup_of_green_tea','cup_of_oolong_tea','cup_of_black_tea',
   'mustard_greens_soup','beef_pho','chicken_herb_salad','stir_fried_water_celery','fresh_spring_rolls','green_onion_omelette','sesame_candy']
 
@@ -181,6 +184,13 @@ furnace('oolong_tea_leaves', g('withered_tea_leaves'), g('oolong_tea_leaves'))
 shaped('tea_drying_tray', {"B": "minecraft:bamboo", "S": "minecraft:string"}, ["BSB", "BBB"], g('tea_drying_tray'), 1, 'building')
 shaped('teapot', {"B": "minecraft:brick"}, [" B ", "BBB", "BB "], g('teapot'))
 shaped('tea_cup', {"B": "minecraft:brick"}, ["B B", " B "], g('tea_cup'), 4)
+cutting('pomelo', g('pomelo'), [(g('pomelo_segment'),4,None)])
+cutting('jackfruit', g('jackfruit'), [(g('jackfruit_pods'),4,None)])
+shapeless('orange_juice', [g('orange'), g('orange'), "minecraft:glass_bottle"], g('orange_juice'))
+furnace('dried_lychee', g('lychee'), g('dried_lychee'))
+furnace('dried_jackfruit', g('jackfruit_pods'), g('dried_jackfruit'))
+cooking('longan_sweet_soup', [g('longan'), g('longan'), "minecraft:sugar", g('mung_beans')], g('longan_sweet_soup'))
+shapeless('pomelo_salad', [g('pomelo_segment'), g('pomelo_segment'), "#c:foods/cooked_pork", g('vietnamese_coriander'), "minecraft:bowl"], g('pomelo_salad'))
 shapeless('iced_tea', [g('green_tea'), "minecraft:ice"], g('iced_tea'))
 shapeless('culantro_seeds', [g('culantro')], g('culantro_seeds'))
 cooking('canh_chua', ["#c:foods/raw_fish", "#c:crops/tomato", g('pineapple_slice'), g('culantro'), g('vietnamese_coriander')], g('canh_chua'))
@@ -209,7 +219,6 @@ tag('c/tags/item/crops', ["#c:crops/" + x for x in CTAG + ['mung_bean','sesame',
 tag('c/tags/item/foods/leafy_green', [g('kale'), g('water_spinach'), g('mustard_greens')])
 tag('c/tags/item/foods/vegetable', [g('luffa'), g('bottle_gourd'), g('yardlong_beans'), g('kale'), g('water_spinach'), g('cassava'), g('taro'), g('mustard_greens'), g('green_onion'), g('water_celery')])
 tag(f'{NS}/tags/item/herbs', [g(x) for x in ['culantro','coriander','perilla','vietnamese_coriander','mint','green_onion']])
-tag('c/tags/item/foods/fruit', [g('pineapple_slice'), g('strawberry'), g('banana')])
 tag('c/tags/item/foods/berry', [g('strawberry')])
 tag('c/tags/item/foods', ["#c:foods/fruit"])
 tag('c/tags/item/seeds', [g('kale_seeds'), g('strawberry_seeds'), g('water_spinach_seeds'), g('pineapple_crown'), g('banana_shoot'),
@@ -367,6 +376,75 @@ for b in CRATES:
             "side":f"{NS}:block/{b}_side","top":f"{NS}:block/{b}_top"}})
     bstate(b, {"": {"model": f"{NS}:block/{b}"}})
     itemdef(b, f"{NS}:block/{b}")
+# ---------------- cây ăn quả ----------------
+FRUIT_TREES = {  # loại: (gỗ thân, quả, kiểu quả, thân cao, ngẫu nhiên, bán kính tán, cao tán, tán ngẫu nhiên tag sinh tự nhiên, độ hiếm)
+  'lychee':    ('minecraft:oak_log', 'lychee', 'none', 4, 2, 3, 3, 12),
+  'longan':    ('minecraft:oak_log', 'longan', 'none', 4, 2, 3, 3, 14),
+  'orange':    ('minecraft:oak_log', 'orange', 'none', 3, 1, 2, 3, 16),
+  'tangerine': ('minecraft:oak_log', 'tangerine', 'none', 2, 1, 2, 2, 20),
+  'pomelo':    ('minecraft:oak_log', 'pomelo', 'below', 4, 1, 2, 3, 16),
+  'jackfruit': ('minecraft:jungle_log', 'jackfruit', 'trunk', 5, 2, 2, 3, 12),
+}
+CUTOUT = "minecraft:cutout"
+for kind,(log,fruit,hang,bh,ra,rad,fh,rar) in FRUIT_TREES.items():
+    leaves = f'{kind}_leaves'; sap = f'{kind}_sapling'
+    deco = []
+    if hang == 'below':
+        deco = [{"type":"minecraft:attached_to_leaves","block_provider":{"id":g('hanging_pomelo'),"properties":{"age":"2"}},"directions":["down"],
+                 "exclusion_radius_xz":1,"exclusion_radius_y":0,"probability":0.12,"required_empty_blocks":1}]
+    elif hang == 'trunk':
+        deco = [{"type":"minecraft:attached_to_logs","block_provider":{"id":g('hanging_jackfruit'),"properties":{"age":"2"}},
+                 "directions":["north","south","east","west"],"probability":0.18}]
+    w(f'data/{NS}/worldgen/feature/{kind}_tree.json', {"type":"minecraft:tree","below_trunk_provider":"minecraft:soil_beneath_tree","decorators":deco,
+        "foliage_placer":{"type":"minecraft:blob_foliage_placer","height":fh,"offset":0,"radius":rad},
+        "foliage_provider":{"id":g(leaves),"properties":{"age":"0","distance":"7","persistent":"false","waterlogged":"false"}},
+        "ignore_vines":True,"minimum_size":{"type":"minecraft:two_layers_feature_size"},
+        "trunk_placer":{"type":"minecraft:straight_trunk_placer","base_height":bh,"height_rand_a":ra,"height_rand_b":0},
+        "trunk_provider":{"id":log,"properties":{"axis":"y"}}})
+    w(f'data/{NS}/worldgen/placed_feature/trees_{kind}.json', {"feature":f"{NS}:{kind}_tree","placement":[
+        {"type":"minecraft:rarity_filter","chance":rar},{"type":"minecraft:in_square"},
+        {"type":"minecraft:surface_water_depth_filter","max_water_depth":0},{"type":"minecraft:heightmap","heightmap":"OCEAN_FLOOR"},
+        {"type":"minecraft:biome"},{"type":"minecraft:block_predicate_filter","predicate":{"type":"minecraft:would_survive","state":g(sap)}}]})
+    # lá: 4 giai đoạn (quả to thì giai đoạn 2-3 dùng hình ra hoa)
+    for a in range(4):
+        st = a if hang == 'none' else min(a, 1)
+        model(f'block/{leaves}_age{a}', {"parent":"minecraft:block/leaves","render_type":CUTOUT,"textures":{"all":f"{NS}:block/{leaves}_stage{st}"}})
+    bstate(leaves, {f"age={a}": {"model": f"{NS}:block/{leaves}_age{a}"} for a in range(4)})
+    itemdef(leaves, f"{NS}:block/{leaves}_age0")
+    model(f'block/{sap}', {"parent":"minecraft:block/cross","render_type":CUTOUT,"textures":{"cross":f"{NS}:block/{sap}"}})
+    bstate(sap, {"stage=0": {"model": f"{NS}:block/{sap}"}, "stage=1": {"model": f"{NS}:block/{sap}"}})
+    model(f'item/{sap}', {"parent":"minecraft:item/generated","textures":{"layer0":f"{NS}:block/{sap}"}})
+    itemdef(sap, f"{NS}:item/{sap}")
+    w(f'data/{NS}/loot_table/blocks/{sap}.json', survive_self(sap))
+    shear = {"type":"minecraft:any_of","terms":["minecraft:tool/can_shear","minecraft:tool/can_silk_touch"]}
+    pools = [{"entries":[{"type":"minecraft:alternatives","children":[
+                {"type":"minecraft:item","condition":shear,"name":g(leaves)},
+                {"type":"minecraft:item","condition":{"type":"minecraft:all_of","terms":[{"type":"minecraft:survives_explosion"},
+                    {"type":"minecraft:table_bonus","chances":[0.05,0.0625,0.083333336,0.1],"enchantment":"minecraft:fortune"}]},"name":g(sap)}]}],"rolls":1},
+             {"condition":{"type":"minecraft:inverted","term":shear},"entries":[{"type":"minecraft:item","condition":{"type":"minecraft:table_bonus",
+                "chances":[0.02,0.022222223,0.025,0.033333335,0.1],"enchantment":"minecraft:fortune"},
+                "modifier":[{"type":"minecraft:set_count","count":{"type":"minecraft:uniform","max":2,"min":1}},{"type":"minecraft:explosion_decay"}],"name":"minecraft:stick"}],"rolls":1}]
+    if hang == 'none':
+        pools.append({"condition":{"type":"minecraft:match_block","blocks":g(leaves),"state":{"age":"3"}},"entries":[{"type":"minecraft:item","name":g(fruit),
+            "modifier":[{"type":"minecraft:set_count","count":{"type":"minecraft:uniform","max":2,"min":1}}]}],"rolls":1})
+    w(f'data/{NS}/loot_table/blocks/{leaves}.json', {"type":"minecraft:block","pools":pools})
+# quả to treo
+for hb,fruit,boxes in [('hanging_pomelo','pomelo',[([6,10,6],[10,16,10]),([5,7,5],[11,16,11]),([4,5,4],[12,16,12])]),
+                       ('hanging_jackfruit','jackfruit',[([5,6,5],[11,13,11]),([4,3,4],[12,14,12]),([3,1,3],[13,15,13])])]:
+    for a,(f,t) in enumerate(boxes):
+        model(f'block/{hb}_age{a}', {"parent":"minecraft:block/block","textures":{"particle":f"{NS}:block/{hb}_stage{a}","fruit":f"{NS}:block/{hb}_stage{a}"},
+            "elements":[box(f,t,"#fruit",uvs={"up":[f[0],f[2],t[0],t[2]],"down":[f[0],f[2],t[0],t[2]],
+                **{k:[f[0],16-t[1],t[0],16-f[1]] for k in ['north','south','west','east']}})]})
+    bstate(hb, {f"age={a}": {"model": f"{NS}:block/{hb}_age{a}"} for a in range(3)})
+    w(f'data/{NS}/loot_table/blocks/{hb}.json', {"type":"minecraft:block","pools":[{"condition":{"type":"minecraft:match_block","blocks":g(hb),"state":{"age":"2"}},
+        "entries":[{"type":"minecraft:item","name":g(fruit)}],"rolls":1}]})
+LEAVES = [f'{k}_leaves' for k in FRUIT_TREES]; SAPS = [f'{k}_sapling' for k in FRUIT_TREES]
+for p in ['minecraft/tags/block/leaves','minecraft/tags/item/leaves']: tag(p, [g(x) for x in LEAVES])
+tag('minecraft/tags/block/mineable/hoe', [g(x) for x in LEAVES])
+for p in ['minecraft/tags/block/saplings','minecraft/tags/item/saplings']: tag(p, [g(x) for x in SAPS])
+for fr in ['lychee','longan','orange','tangerine','pomelo','jackfruit']: tag(f'c/tags/item/crops/{fr}', [g(fr)])
+tag('c/tags/item/foods/fruit', [g(x) for x in ['pineapple_slice','strawberry','banana','lychee','longan','orange','tangerine','pomelo_segment','jackfruit_pods']])
+
 for it in FLAT_ITEMS:
     model(f'item/{it}', {"parent":"minecraft:item/generated","textures":{"layer0":f"{NS}:item/{it}"}})
     itemdef(it, f"{NS}:item/{it}")

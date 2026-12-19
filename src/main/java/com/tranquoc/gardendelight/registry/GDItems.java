@@ -70,6 +70,10 @@ public final class GDItems {
     public static final Item YARDLONG_BEAN_CRATE = blockItem(GDBlocks.YARDLONG_BEAN_CRATE, new Item.Properties());
     public static final Item PURPLE_SUGARCANE_CRATE = blockItem(GDBlocks.PURPLE_SUGARCANE_CRATE, new Item.Properties());
     public static final Item TEA_LEAF_BAG = blockItem(GDBlocks.TEA_LEAF_BAG, new Item.Properties());
+    public static final Item LYCHEE_CRATE = blockItem(GDBlocks.LYCHEE_CRATE, new Item.Properties());
+    public static final Item LONGAN_CRATE = blockItem(GDBlocks.LONGAN_CRATE, new Item.Properties());
+    public static final Item ORANGE_CRATE = blockItem(GDBlocks.ORANGE_CRATE, new Item.Properties());
+    public static final Item TANGERINE_CRATE = blockItem(GDBlocks.TANGERINE_CRATE, new Item.Properties());
     public static final Item SESAME_BAG = blockItem(GDBlocks.SESAME_BAG, new Item.Properties());
 
     // Nông sản và hạt giống (vật phẩm trồng được mang tên riêng, không lấy tên khối cây)
@@ -134,6 +138,28 @@ public final class GDItems {
     public static final Item TEA_CUP = blockItem(GDBlocks.TEA_CUP, new Item.Properties());
     public static final Item TEA_SEEDS = seed("tea_seeds", GDBlocks.TEA_CROP, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
 
+    // Đợt 4: cây ăn quả
+    public static final Item LYCHEE_SAPLING = blockItem(GDBlocks.LYCHEE_SAPLING, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item LONGAN_SAPLING = blockItem(GDBlocks.LONGAN_SAPLING, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item ORANGE_SAPLING = blockItem(GDBlocks.ORANGE_SAPLING, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item TANGERINE_SAPLING = blockItem(GDBlocks.TANGERINE_SAPLING, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item POMELO_SAPLING = blockItem(GDBlocks.POMELO_SAPLING, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item JACKFRUIT_SAPLING = blockItem(GDBlocks.JACKFRUIT_SAPLING, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item LYCHEE_LEAVES = blockItem(GDBlocks.LYCHEE_LEAVES, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item LONGAN_LEAVES = blockItem(GDBlocks.LONGAN_LEAVES, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item ORANGE_LEAVES = blockItem(GDBlocks.ORANGE_LEAVES, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item TANGERINE_LEAVES = blockItem(GDBlocks.TANGERINE_LEAVES, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item POMELO_LEAVES = blockItem(GDBlocks.POMELO_LEAVES, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item JACKFRUIT_LEAVES = blockItem(GDBlocks.JACKFRUIT_LEAVES, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item LYCHEE = register("lychee", Item::new, villager(food(GDFoods.LYCHEE, FoodValues.ConsumableValues.FAST_FOOD).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item LONGAN = register("longan", Item::new, villager(food(GDFoods.LONGAN, FoodValues.ConsumableValues.FAST_FOOD).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item ORANGE = register("orange", Item::new, villager(food(GDFoods.ORANGE, null).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item TANGERINE = register("tangerine", Item::new, villager(food(GDFoods.TANGERINE, FoodValues.ConsumableValues.FAST_FOOD).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item POMELO = register("pomelo", Item::new, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH)));
+    public static final Item POMELO_SEGMENT = register("pomelo_segment", Item::new, food(GDFoods.POMELO_SEGMENT, FoodValues.ConsumableValues.FAST_FOOD));
+    public static final Item JACKFRUIT = register("jackfruit", Item::new, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH)));
+    public static final Item JACKFRUIT_PODS = register("jackfruit_pods", Item::new, food(GDFoods.JACKFRUIT_PODS, FoodValues.ConsumableValues.FAST_FOOD));
+
     // Món ăn
     public static final Item BOILED_CASSAVA = register("boiled_cassava", Item::new, food(GDFoods.BOILED_CASSAVA, null));
     public static final Item CASSAVA_CAKE = register("cassava_cake", Item::new, food(GDFoods.CASSAVA_CAKE, null));
@@ -187,6 +213,14 @@ public final class GDItems {
     public static final Item CUP_OF_GREEN_TEA = register("cup_of_green_tea", props -> new PlaceableCupItem(props, () -> GDBlocks.TEA_CUP, TeapotBlock.Tea.GREEN), cup(GDFoods.CUP_OF_GREEN_TEA_DRINK));
     public static final Item CUP_OF_OOLONG_TEA = register("cup_of_oolong_tea", props -> new PlaceableCupItem(props, () -> GDBlocks.TEA_CUP, TeapotBlock.Tea.OOLONG), cup(GDFoods.CUP_OF_OOLONG_TEA_DRINK));
     public static final Item CUP_OF_BLACK_TEA = register("cup_of_black_tea", props -> new PlaceableCupItem(props, () -> GDBlocks.TEA_CUP, TeapotBlock.Tea.BLACK), cup(GDFoods.CUP_OF_BLACK_TEA_DRINK));
+    public static final Item ORANGE_JUICE = register("orange_juice", props -> new ConsumableItem(props, true),
+            drink(GDFoods.ORANGE_JUICE, GDFoods.ORANGE_JUICE_DRINK));
+    public static final Item DRIED_LYCHEE = register("dried_lychee", Item::new, food(GDFoods.DRIED_LYCHEE, FoodValues.ConsumableValues.FAST_FOOD));
+    public static final Item DRIED_JACKFRUIT = register("dried_jackfruit", Item::new, food(GDFoods.DRIED_JACKFRUIT, FoodValues.ConsumableValues.FAST_FOOD));
+    public static final Item LONGAN_SWEET_SOUP = register("longan_sweet_soup", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.LONGAN_SWEET_SOUP, FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION));
+    public static final Item POMELO_SALAD = register("pomelo_salad", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.POMELO_SALAD, FoodValues.ConsumableValues.MIXED_SALAD));
     public static final Item FRESH_SPRING_ROLLS = register("fresh_spring_rolls", Item::new, food(GDFoods.FRESH_SPRING_ROLLS, null));
     public static final Item GREEN_ONION_OMELETTE = register("green_onion_omelette", Item::new, food(GDFoods.GREEN_ONION_OMELETTE, null));
     public static final Item SESAME_CANDY = register("sesame_candy", Item::new, food(GDFoods.SESAME_CANDY, FoodValues.ConsumableValues.FAST_FOOD));

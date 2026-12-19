@@ -2,6 +2,12 @@
   "values": [
     "gardendelight:pineapple_slice",
     "gardendelight:strawberry",
-    "gardendelight:banana"
+    "gardendelight:banana",
+    "gardendelight:lychee",
+    "gardendelight:longan",
+    "gardendelight:orange",
+    "gardendelight:tangerine",
+    "gardendelight:pomelo_segment",
+    "gardendelight:jackfruit_pods"
   ]
 }

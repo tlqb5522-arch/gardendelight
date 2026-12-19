@@ -4,7 +4,9 @@ import net.minecraft.world.level.material.MapColor;
 import com.tranquoc.gardendelight.GardenDelight;
 import com.tranquoc.gardendelight.block.BananaCanopyBlock;
 import com.tranquoc.gardendelight.block.BananaStalkBlock;
+import com.tranquoc.gardendelight.block.FruitLeavesBlock;
 import com.tranquoc.gardendelight.block.GardenCropBlock;
+import com.tranquoc.gardendelight.block.HangingFruitBlock;
 import com.tranquoc.gardendelight.block.HerbCropBlock;
 import com.tranquoc.gardendelight.block.TallCaneCropBlock;
 import com.tranquoc.gardendelight.block.TeaCupBlock;
@@ -25,7 +27,11 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.grower.TreeGrower;
+import net.minecraft.util.random.WeightedList;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import vectorwing.farmersdelight.common.block.WildCropBlock;
 
@@ -69,6 +75,27 @@ public final class GDBlocks {
     public static final Block TEA_CUP = register("tea_cup", TeaCupBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).strength(0.3F).sound(SoundType.DECORATED_POT).noOcclusion()
                     .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
+    // Đợt 4: cây ăn quả
+    public static final Block HANGING_POMELO = register("hanging_pomelo", p -> new HangingFruitBlock(() -> GDItems.POMELO, FruitLeavesBlock.Hang.BELOW, p),
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.5F).sound(SoundType.WOOD).noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
+    public static final Block HANGING_JACKFRUIT = register("hanging_jackfruit", p -> new HangingFruitBlock(() -> GDItems.JACKFRUIT, FruitLeavesBlock.Hang.TRUNK, p),
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.8F).sound(SoundType.WOOD).noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
+    public static final Block LYCHEE_LEAVES = leaves("lychee_leaves", () -> GDItems.LYCHEE, FruitLeavesBlock.Hang.NONE, null);
+    public static final Block LONGAN_LEAVES = leaves("longan_leaves", () -> GDItems.LONGAN, FruitLeavesBlock.Hang.NONE, null);
+    public static final Block ORANGE_LEAVES = leaves("orange_leaves", () -> GDItems.ORANGE, FruitLeavesBlock.Hang.NONE, null);
+    public static final Block TANGERINE_LEAVES = leaves("tangerine_leaves", () -> GDItems.TANGERINE, FruitLeavesBlock.Hang.NONE, null);
+    public static final Block POMELO_LEAVES = leaves("pomelo_leaves", () -> GDItems.POMELO, FruitLeavesBlock.Hang.BELOW, () -> HANGING_POMELO);
+    public static final Block JACKFRUIT_LEAVES = leaves("jackfruit_leaves", () -> GDItems.JACKFRUIT, FruitLeavesBlock.Hang.TRUNK, () -> HANGING_JACKFRUIT);
+    public static final Block LYCHEE_SAPLING = sapling("lychee");
+    public static final Block LONGAN_SAPLING = sapling("longan");
+    public static final Block ORANGE_SAPLING = sapling("orange");
+    public static final Block TANGERINE_SAPLING = sapling("tangerine");
+    public static final Block POMELO_SAPLING = sapling("pomelo");
+    public static final Block JACKFRUIT_SAPLING = sapling("jackfruit");
+    public static final Block LYCHEE_CRATE = crate("lychee_crate");
+    public static final Block LONGAN_CRATE = crate("longan_crate");
+    public static final Block ORANGE_CRATE = crate("orange_crate");
+    public static final Block TANGERINE_CRATE = crate("tangerine_crate");
     public static final Block BANANA_STALK = register("banana_stalk", BananaStalkBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT).sound(SoundType.GRASS));
     public static final Block BANANA_CANOPY = register("banana_canopy", BananaCanopyBlock::new,
@@ -134,6 +161,19 @@ public final class GDBlocks {
 
     private static Block wild(String name, Holder<MobEffect> stewEffect, int stewSeconds) {
         return register(name, props -> new WildCropBlock(stewEffect, stewSeconds, props), BlockBehaviour.Properties.ofFullCopy(Blocks.TALL_GRASS));
+    }
+
+    private static Block leaves(String name, Supplier<ItemLike> fruit, FruitLeavesBlock.Hang hang, Supplier<Block> hanging) {
+        return register(name, p -> new FruitLeavesBlock(fruit, hang, hanging, p), Blocks.leavesProperties(SoundType.GRASS));
+    }
+
+    /** Cây non: mọc thành cây theo feature gardendelight:<loại>_tree. */
+    private static Block sapling(String kind) {
+        ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> tree =
+                ResourceKey.create(Registries.FEATURE, GardenDelight.id(kind + "_tree"));
+        TreeGrower grower = new TreeGrower("gardendelight_" + kind, WeightedList.of(tree), WeightedList.of(), WeightedList.of(), tree);
+        return register(kind + "_sapling", p -> new SaplingBlock(grower, p),
+                BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.POPPED));
     }
 
     private static Block crate(String name) {

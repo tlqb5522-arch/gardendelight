@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "gardendelight:block/hanging_jackfruit_stage2",
+    "fruit": "gardendelight:block/hanging_jackfruit_stage2"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        1,
+        3
+      ],
+      "to": [
+        13,
+        15,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#fruit",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#fruit",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        },
+        "north": {
+          "texture": "#fruit",
+          "uv": [
+            3,
+            1,
+            13,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#fruit",
+          "uv": [
+            3,
+            1,
+            13,
+            15
+          ]
+        },
+        "west": {
+          "texture": "#fruit",
+          "uv": [
+            3,
+            1,
+            13,
+            15
+          ]
+        },
+        "east": {
+          "texture": "#fruit",
+          "uv": [
+            3,
+            1,
+            13,
+            15
+          ]
+        }
+      }
+    }
+  ]
+}

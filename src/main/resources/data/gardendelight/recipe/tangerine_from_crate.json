@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:tangerine_crate"
+  ],
+  "result": {
+    "id": "gardendelight:tangerine",
+    "count": 9
+  }
+}

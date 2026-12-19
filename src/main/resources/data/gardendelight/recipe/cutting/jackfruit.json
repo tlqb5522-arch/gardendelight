@@ -1,0 +1,15 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    "gardendelight:jackfruit"
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 4,
+        "id": "gardendelight:jackfruit_pods"
+      }
+    }
+  ],
+  "tool": "#c:tools/knife"
+}

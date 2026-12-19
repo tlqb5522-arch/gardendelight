@@ -1,0 +1,16 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "gardendelight:longan",
+    "gardendelight:longan",
+    "minecraft:sugar",
+    "gardendelight:mung_beans"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:longan_sweet_soup",
+    "count": 1
+  }
+}

@@ -61,6 +61,18 @@ public final class GDFoods {
     public static final FoodProperties GREEN_TEA = new FoodProperties.Builder().nutrition(1).saturationModifier(0.2F).alwaysEdible().build();
     public static final FoodProperties ICED_TEA = new FoodProperties.Builder().nutrition(1).saturationModifier(0.2F).alwaysEdible().build();
     public static final FoodProperties CUP_OF_TEA = new FoodProperties.Builder().nutrition(1).saturationModifier(0.3F).alwaysEdible().build();
+    // Đợt 4
+    public static final FoodProperties LYCHEE = food(2, 0.3F);
+    public static final FoodProperties LONGAN = food(2, 0.3F);
+    public static final FoodProperties ORANGE = food(4, 0.4F);
+    public static final FoodProperties TANGERINE = food(3, 0.3F);
+    public static final FoodProperties POMELO_SEGMENT = food(2, 0.3F);
+    public static final FoodProperties JACKFRUIT_PODS = food(3, 0.4F);
+    public static final FoodProperties ORANGE_JUICE = food(3, 0.4F);
+    public static final FoodProperties DRIED_LYCHEE = food(3, 0.5F);
+    public static final FoodProperties DRIED_JACKFRUIT = food(4, 0.5F);
+    public static final FoodProperties LONGAN_SWEET_SOUP = food(8, 0.6F);
+    public static final FoodProperties POMELO_SALAD = food(9, 0.7F);
     public static final FoodProperties SESAME_CANDY = food(4, 0.4F);
 
     // Chè ngọt ấm bụng: hiệu ứng Dễ chịu (Comfort) của Farmer's Delight
@@ -94,6 +106,9 @@ public final class GDFoods {
     public static final Consumable CUP_OF_BLACK_TEA_DRINK = Consumables.defaultDrink()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.COMFORT, 2400, 0, false, false)))
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HASTE, 1200, 0)))
+            .build();
+    public static final Consumable ORANGE_JUICE_DRINK = Consumables.defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0)))
             .build();
 
     private static FoodProperties food(int nutrition, float saturation) {

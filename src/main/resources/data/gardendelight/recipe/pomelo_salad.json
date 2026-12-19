@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:pomelo_segment",
+    "gardendelight:pomelo_segment",
+    "#c:foods/cooked_pork",
+    "gardendelight:vietnamese_coriander",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "gardendelight:pomelo_salad",
+    "count": 1
+  }
+}

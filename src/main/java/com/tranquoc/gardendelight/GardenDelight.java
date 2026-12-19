@@ -64,7 +64,19 @@ public class GardenDelight implements ModInitializer {
         wild("wild_yardlong_beans", 0.7F, 2.0F, ConventionalBiomeTags.IS_PLAINS);
         wild("wild_purple_sugarcane", 0.8F, 2.0F, ConventionalBiomeTags.IS_SAVANNA);
         wild("wild_tea", 0.3F, 1.0F, ConventionalBiomeTags.IS_MOUNTAIN_SLOPE);
+        tree("lychee", 0.8F, 2.0F, BiomeTags.IS_JUNGLE);
+        tree("jackfruit", 0.8F, 2.0F, BiomeTags.IS_JUNGLE);
+        tree("longan", 0.6F, 1.0F, BiomeTags.IS_FOREST);
+        tree("pomelo", 0.6F, 1.0F, BiomeTags.IS_FOREST);
+        tree("orange", 1.0F, 2.0F, ConventionalBiomeTags.IS_SAVANNA);
+        tree("tangerine", 0.7F, 1.0F, ConventionalBiomeTags.IS_PLAINS);
         wild("wild_sesame", 1.0F, 2.0F, BiomeTags.IS_SAVANNA);
+    }
+
+    private static void tree(String kind, float minTemp, float maxTemp, TagKey<Biome> biomes) {
+        BiomeModifications.addFeature(new ModBiomeModifiers.FDBiomeSelector(minTemp, maxTemp, biomes, null),
+                GenerationStep.Decoration.VEGETAL_DECORATION,
+                ResourceKey.create(Registries.PLACED_FEATURE, id("trees_" + kind)));
     }
 
     private static void wild(String placed, float minTemp, float maxTemp, TagKey<Biome> biomes) {
