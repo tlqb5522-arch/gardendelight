@@ -3,7 +3,7 @@
   "placement": [
     {
       "type": "minecraft:rarity_filter",
-      "chance": 4
+      "chance": 2
     },
     {
       "type": "minecraft:in_square"
@@ -57,6 +57,24 @@
               0
             ],
             "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              0,
+              -2,
+              0
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_blocks",
+            "offset": [
+              0,
+              -3,
+              0
+            ],
+            "blocks": "minecraft:mud"
           }
         ]
       }

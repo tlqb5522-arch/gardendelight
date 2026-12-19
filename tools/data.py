@@ -466,19 +466,19 @@ for a in range(4):
 bstate('lotus', {f"age={a}": {"model": f"{NS}:block/lotus_age{a}"} for a in range(4)})
 w(f'data/{NS}/loot_table/blocks/lotus.json', {"type":"minecraft:block","pools":[
     {"entries":[{"type":"minecraft:item","name":g('lotus_leaf')}],"rolls":1},
-    {"entries":[{"type":"minecraft:item","name":g('lotus_seeds')}],"rolls":1},
-    {"condition":{"type":"minecraft:any_of","terms":[{"type":"minecraft:match_block","blocks":g('lotus'),"state":{"age":"2"}},{"type":"minecraft:match_block","blocks":g('lotus'),"state":{"age":"3"}}]},
-     "entries":[{"type":"minecraft:item","name":g('lotus_root'),"modifier":[{"type":"minecraft:set_count","count":{"type":"minecraft:uniform","min":1,"max":2}}]}],"rolls":1}]})
+    {"entries":[{"type":"minecraft:item","name":g('lotus_seeds')}],"rolls":1}]})
 # sen mọc tự nhiên trên mặt nước đầm lầy, sông
 w(f'data/{NS}/worldgen/feature/patch_lotus.json', {"type":"minecraft:simple_block","to_place":{"id":g('lotus'),"properties":{"age":"2"}}})
 tz=lambda m:{"type":"minecraft:trapezoid","max":m,"min":-m,"plateau":0}
-for pid,rar in [('patch_lotus',4),('patch_lotus_river',8)]:
+for pid,rar in [('patch_lotus',2)]:
     w(f'data/{NS}/worldgen/placed_feature/{pid}.json', {"feature":f"{NS}:patch_lotus","placement":[
         {"type":"minecraft:rarity_filter","chance":rar},{"type":"minecraft:in_square"},{"type":"minecraft:heightmap","heightmap":"WORLD_SURFACE_WG"},
         {"type":"minecraft:biome"},{"type":"minecraft:count","count":8},{"type":"minecraft:offset","x":tz(6),"y":tz(2),"z":tz(6)},
         {"type":"minecraft:block_predicate_filter","predicate":{"type":"minecraft:all_of","predicates":[
             {"type":"minecraft:matching_blocks","blocks":"minecraft:air"},
-            {"type":"minecraft:matching_fluids","offset":[0,-1,0],"fluids":"minecraft:water"}]}}]})
+            {"type":"minecraft:matching_fluids","offset":[0,-1,0],"fluids":"minecraft:water"},
+            {"type":"minecraft:matching_fluids","offset":[0,-2,0],"fluids":"minecraft:water"},
+            {"type":"minecraft:matching_blocks","offset":[0,-3,0],"blocks":"minecraft:mud"}]}}]})
 
 for it in FLAT_ITEMS:
     model(f'item/{it}', {"parent":"minecraft:item/generated","textures":{"layer0":f"{NS}:item/{it}"}})
