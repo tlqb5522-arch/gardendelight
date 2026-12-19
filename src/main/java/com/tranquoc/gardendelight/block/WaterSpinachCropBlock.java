@@ -18,17 +18,17 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Rau muống: bò sát mặt đất. Khi chín, cây mẹ bò lan sang tối đa 2 ô đất canh tác trống kề bên
+ * Rau muống: thân rỗng mọc vươn cao một khối. Khi chín, cây mẹ bò lan sang tối đa 2 ô đất canh tác trống kề bên
  * (ngang hàng), mỗi ô mọc một cây non. Cây con không lan tiếp.
  */
 public class WaterSpinachCropBlock extends GardenCropBlock {
     /** Số lần còn được lan. Cây trồng từ hạt: 2; cây con mọc ra: 0. */
     public static final IntegerProperty SPREAD = IntegerProperty.create("spread", 0, 2);
     private static final VoxelShape[] SHAPES = new VoxelShape[]{
-            Block.box(0, 0, 0, 16, 1, 16), Block.box(0, 0, 0, 16, 1, 16),
-            Block.box(0, 0, 0, 16, 2, 16), Block.box(0, 0, 0, 16, 2, 16),
-            Block.box(0, 0, 0, 16, 3, 16), Block.box(0, 0, 0, 16, 3, 16),
-            Block.box(0, 0, 0, 16, 3, 16), Block.box(0, 0, 0, 16, 4, 16)};
+            Block.box(2, 0, 2, 14, 4, 14), Block.box(2, 0, 2, 14, 5, 14),
+            Block.box(2, 0, 2, 14, 8, 14), Block.box(2, 0, 2, 14, 10, 14),
+            Block.box(2, 0, 2, 14, 12, 14), Block.box(2, 0, 2, 14, 13, 14),
+            Block.box(2, 0, 2, 14, 14, 14), Block.box(2, 0, 2, 14, 16, 14)};
 
     public WaterSpinachCropBlock(Supplier<ItemLike> seed, Properties properties) {
         super(seed, properties);

@@ -1,7 +1,7 @@
 {
-  "parent": "gardendelight:block/template_creeping",
+  "parent": "minecraft:block/cross",
   "render_type": "minecraft:cutout",
   "textures": {
-    "creep": "gardendelight:block/wild_water_spinach"
+    "cross": "gardendelight:block/wild_water_spinach"
   }
 }
