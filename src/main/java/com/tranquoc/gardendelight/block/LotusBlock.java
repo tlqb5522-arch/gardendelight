@@ -70,6 +70,7 @@ public class LotusBlock extends LilyPadBlock {
             serverLevel.playSound(null, mud, SoundEvents.MUD_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
             serverLevel.setBlock(lotusPos, lotus.setValue(AGE, 0), 2);
             tool.hurtAndBreak(1, player, hand);
+            com.tranquoc.gardendelight.advancement.GDTriggers.award(com.tranquoc.gardendelight.advancement.GDTriggers.LOTUS_ROOT, player);
         }
         return InteractionResult.SUCCESS;
     }

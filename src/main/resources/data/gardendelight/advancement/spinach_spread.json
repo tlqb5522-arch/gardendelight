@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:water_spinach"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.spinach_spread.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.spinach_spread.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "gardendelight:spinach_spread"
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "gardendelight:planted_five"
+}

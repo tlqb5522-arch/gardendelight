@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:bamboo_trellis"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.vine_climb.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.vine_climb.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "gardendelight:vine_climb"
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "gardendelight:planted_five"
+}

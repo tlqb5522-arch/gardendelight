@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:lychee"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.leaf_fruit.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.leaf_fruit.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "gardendelight:leaf_fruit"
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "gardendelight:plant_sapling"
+}

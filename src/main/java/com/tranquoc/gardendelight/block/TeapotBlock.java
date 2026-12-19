@@ -173,6 +173,7 @@ public class TeapotBlock extends Block {
         if (waitingToBrew(state) && isHeated(level, pos)) {
             level.setBlock(pos, state.setValue(BREWED, true).setValue(SERVINGS, 4), 3);
             level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.6F, 1.2F);
+            com.tranquoc.gardendelight.advancement.GDTriggers.awardNear(com.tranquoc.gardendelight.advancement.GDTriggers.TEA_BREWED, level, pos, 12);
         }
     }
 

@@ -1,0 +1,63 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:cup_of_lotus_tea"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.tea_tasting.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.tea_tasting.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "green": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "gardendelight:cup_of_green_tea"
+        }
+      }
+    },
+    "oolong": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "gardendelight:cup_of_oolong_tea"
+        }
+      }
+    },
+    "black": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "gardendelight:cup_of_black_tea"
+        }
+      }
+    },
+    "lotus": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "gardendelight:cup_of_lotus_tea"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "green"
+    ],
+    [
+      "oolong"
+    ],
+    [
+      "black"
+    ],
+    [
+      "lotus"
+    ]
+  ],
+  "parent": "gardendelight:tea_brewed"
+}

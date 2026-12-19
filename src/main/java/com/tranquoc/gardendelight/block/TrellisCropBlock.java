@@ -88,6 +88,7 @@ public class TrellisCropBlock extends GardenCropBlock {
         while (height <= MAX_HEIGHT && level.getBlockState(pos.below(height)).is(this)) height++;
         if (height >= MAX_HEIGHT) return false;
         level.setBlockAndUpdate(above, this.defaultBlockState().setValue(TRELLIS, true));
+        com.tranquoc.gardendelight.advancement.GDTriggers.awardNear(com.tranquoc.gardendelight.advancement.GDTriggers.VINE_CLIMB, level, pos, 24);
         return true;
     }
 

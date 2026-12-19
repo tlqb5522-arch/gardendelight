@@ -39,6 +39,7 @@ public class HerbCropBlock extends GardenCropBlock {
             BlockState newState = state.setValue(this.getAgeProperty(), REGROW_AGE);
             serverLevel.setBlock(pos, newState, 2);
             serverLevel.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, newState));
+            com.tranquoc.gardendelight.advancement.GDTriggers.award(com.tranquoc.gardendelight.advancement.GDTriggers.HERB_HARVEST, player);
         }
         return InteractionResult.SUCCESS;
     }

@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:purple_sugarcane"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.sugarcane.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.sugarcane.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gardendelight:purple_sugarcane"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "gardendelight:vine_climb"
+}

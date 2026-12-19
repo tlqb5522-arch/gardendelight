@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:beef_pho"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.beef_pho.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.beef_pho.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "gardendelight:beef_pho"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "gardendelight:root"
+}

@@ -102,6 +102,7 @@ public class FruitLeavesBlock extends LeavesBlock {
             Block.popResource(serverLevel, pos, new ItemStack(this.fruit.get(), 1 + serverLevel.getRandom().nextInt(2)));
             serverLevel.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + serverLevel.getRandom().nextFloat() * 0.4F);
             serverLevel.setBlock(pos, state.setValue(AGE, 0), 2);
+            com.tranquoc.gardendelight.advancement.GDTriggers.award(com.tranquoc.gardendelight.advancement.GDTriggers.LEAF_FRUIT, player);
         }
         return InteractionResult.SUCCESS;
     }

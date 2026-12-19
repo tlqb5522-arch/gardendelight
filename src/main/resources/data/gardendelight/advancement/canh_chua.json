@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:canh_chua"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.canh_chua.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.canh_chua.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "gardendelight:canh_chua"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "gardendelight:root"
+}

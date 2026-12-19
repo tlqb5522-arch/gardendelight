@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:fresh_spring_rolls"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.taste_ten.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.taste_ten.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "gardendelight:taste_ten"
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "gardendelight:beef_pho"
+}

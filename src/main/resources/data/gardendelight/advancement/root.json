@@ -1,0 +1,65 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:pineapple"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.root.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.root.description"
+    },
+    "frame": "task",
+    "background": "minecraft:block/rooted_dirt",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "produce": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "gardendelight:pineapple",
+              "gardendelight:cassava",
+              "gardendelight:kale",
+              "gardendelight:strawberry",
+              "gardendelight:banana",
+              "gardendelight:water_spinach",
+              "gardendelight:taro",
+              "gardendelight:mung_beans",
+              "gardendelight:coriander",
+              "gardendelight:green_onion",
+              "gardendelight:water_celery",
+              "gardendelight:mustard_greens",
+              "gardendelight:perilla",
+              "gardendelight:vietnamese_coriander",
+              "gardendelight:mint",
+              "gardendelight:sesame_seeds",
+              "gardendelight:culantro",
+              "gardendelight:luffa",
+              "gardendelight:bottle_gourd",
+              "gardendelight:yardlong_beans",
+              "gardendelight:purple_sugarcane",
+              "gardendelight:tea_leaves",
+              "gardendelight:lychee",
+              "gardendelight:longan",
+              "gardendelight:orange",
+              "gardendelight:tangerine",
+              "gardendelight:pomelo",
+              "gardendelight:jackfruit",
+              "gardendelight:dragon_fruit",
+              "gardendelight:lotus_flower"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "produce"
+    ]
+  ]
+}

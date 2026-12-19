@@ -75,6 +75,7 @@ public class WaterSpinachCropBlock extends GardenCropBlock {
             if (level.isEmptyBlock(target) && child.canSurvive(level, target)) {
                 level.setBlockAndUpdate(target, child);
                 level.setBlock(pos, state.setValue(SPREAD, state.getValue(SPREAD) - 1), 2);
+                com.tranquoc.gardendelight.advancement.GDTriggers.awardNear(com.tranquoc.gardendelight.advancement.GDTriggers.SPINACH_SPREAD, level, pos, 24);
                 return true;
             }
             dir = dir.getClockWise();

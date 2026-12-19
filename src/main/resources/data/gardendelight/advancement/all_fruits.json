@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:pomelo"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.all_fruits.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.all_fruits.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gardendelight:lychee"
+          },
+          {
+            "items": "gardendelight:longan"
+          },
+          {
+            "items": "gardendelight:orange"
+          },
+          {
+            "items": "gardendelight:tangerine"
+          },
+          {
+            "items": "gardendelight:pomelo"
+          },
+          {
+            "items": "gardendelight:jackfruit"
+          },
+          {
+            "items": "gardendelight:banana"
+          },
+          {
+            "items": "gardendelight:pineapple"
+          },
+          {
+            "items": "gardendelight:dragon_fruit"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "gardendelight:big_fruit",
+  "rewards": {
+    "experience": 100
+  }
+}

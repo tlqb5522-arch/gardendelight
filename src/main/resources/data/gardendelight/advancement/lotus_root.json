@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:lotus_root"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.lotus_root.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.lotus_root.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "gardendelight:lotus_root"
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "gardendelight:lotus_flower"
+}

@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:kale_seeds"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.planted_five.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.planted_five.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "gardendelight:planted_five"
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "gardendelight:root"
+}

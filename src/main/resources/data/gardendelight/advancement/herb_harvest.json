@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:mint"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.herb_harvest.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.herb_harvest.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "gardendelight:herb_harvest"
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "gardendelight:planted_five"
+}

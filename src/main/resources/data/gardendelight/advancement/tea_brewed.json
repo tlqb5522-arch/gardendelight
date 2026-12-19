@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:teapot"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.tea_brewed.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.tea_brewed.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "gardendelight:tea_brewed"
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "gardendelight:roasted_tea"
+}

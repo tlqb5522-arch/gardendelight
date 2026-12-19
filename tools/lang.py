@@ -67,6 +67,8 @@ I=[('pineapple','Pineapple','Quả dứa'),('pineapple_slice','Pineapple Slice',
 en={'itemGroup.gardendelight':'Garden Delight'}; vi={'itemGroup.gardendelight':'Garden Delight'}
 for k,e,v in B: en[f'block.gardendelight.{k}']=e; vi[f'block.gardendelight.{k}']=v
 for k,e,v in I: en[f'item.gardendelight.{k}']=e; vi[f'item.gardendelight.{k}']=v
+import sys; sys.path.insert(0,'/tmp/fd/gardendelight/tools'); import adv
+ae,av=adv.build(); en.update(ae); vi.update(av)
 json.dump(en,open(R+'en_us.json','w',encoding='utf-8'),indent=2,ensure_ascii=False)
 json.dump(vi,open(R+'vi_vn.json','w',encoding='utf-8'),indent=2,ensure_ascii=False)
 print(len(en))

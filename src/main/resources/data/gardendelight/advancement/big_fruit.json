@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:jackfruit"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.big_fruit.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.big_fruit.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "gardendelight:pomelo",
+              "gardendelight:jackfruit"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "gardendelight:leaf_fruit"
+}

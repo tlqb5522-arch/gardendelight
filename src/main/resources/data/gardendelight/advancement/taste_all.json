@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:lotus_leaf_rice"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.taste_all.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.taste_all.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "gardendelight:taste_all"
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "gardendelight:taste_ten",
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:withered_tea_leaves"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.withered_tea.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.withered_tea.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gardendelight:withered_tea_leaves"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "gardendelight:root"
+}
