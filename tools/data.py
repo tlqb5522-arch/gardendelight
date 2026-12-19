@@ -226,7 +226,6 @@ tag('minecraft/tags/block/crops', [g(b) for b in list(CROPS)+['banana_stalk','ba
 tag('minecraft/tags/block/maintains_farmland', [g(b) for b in list(CROPS)+['banana_stalk']])
 tag('minecraft/tags/block/climbable', [g('bamboo_trellis')])
 tag('minecraft/tags/block/mineable/axe', [g(b) for b in CRATES if b.endswith('crate')] + [g('bamboo_trellis'), g('tea_drying_tray')])
-tag('minecraft/tags/block/mineable/pickaxe', [g('teapot')])
 tag('minecraft/tags/block/bee_attractive', [g(x) for x in ['luffa_crop','bottle_gourd_crop','yardlong_bean_crop','strawberry_crop','mung_bean_crop','coriander_crop','mustard_greens_crop','perilla_crop','mint_crop','sesame_crop']])
 tag('minecraft/tags/block/sword_efficient', [g(b) for b in WILD])
 tag('minecraft/tags/item/villager_plantable_seeds', [g(x) for x in ['kale_seeds','strawberry_seeds','water_spinach_seeds','cassava','taro','mung_beans',
@@ -341,6 +340,16 @@ model('block/teapot', {"parent":"minecraft:block/block","textures":{"particle":f
                "firstperson_righthand":{"rotation":[0,45,0],"translation":[0,2,0],"scale":[0.7,0.7,0.7]}}})
 bstate('teapot', {f"facing={f}": ({"model":f"{NS}:block/teapot","y":r} if r else {"model":f"{NS}:block/teapot"}) for f,r in [('north',0),('east',90),('south',180),('west',270)]})
 itemdef('teapot', f"{NS}:block/teapot")
+# chén trà đặt xuống
+for tea in ['none','green','oolong','black']:
+    model(f'block/tea_cup_{tea}', {"parent":"minecraft:block/block","textures":{"particle":f"{NS}:block/tea_cup","side":f"{NS}:block/tea_cup","top":f"{NS}:block/tea_cup_top_{tea}"},
+        "elements":[box([5,0,5],[11,4,11],"#side",uvs={k:[5,12,11,16] for k in ['north','south','west','east']} | {"down":[5,5,11,11]}),
+                    {"from":[5,4,5],"to":[11,4,11],"faces":{"up":{"texture":"#top","uv":[5,5,11,11]}}}]})
+bstate('tea_cup', {f"tea={t}": {"model": f"{NS}:block/tea_cup_{t}"} for t in ['none','green','oolong','black']})
+w(f'data/{NS}/loot_table/blocks/tea_cup.json', {"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:alternatives","children":[
+    {"type":"minecraft:item","name":g(f'cup_of_{t}_tea'),"condition":{"type":"minecraft:match_block","blocks":g('tea_cup'),"state":{"tea":t}}} for t in ['green','oolong','black']]
+    +[{"type":"minecraft:item","name":g('tea_cup')}]}],"condition":{"type":"minecraft:survives_explosion"}}],"random_sequence":f"{NS}:blocks/tea_cup"})
+tag('minecraft/tags/block/mineable/pickaxe', [g('teapot'), g('tea_cup')])
 w(f'data/{NS}/loot_table/blocks/teapot.json', survive_self('teapot'))
 w(f'data/{NS}/loot_table/blocks/bamboo_trellis.json', survive_self('bamboo_trellis'))
 for b in WILD:

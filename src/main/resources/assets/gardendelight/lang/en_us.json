@@ -56,6 +56,7 @@
   "block.gardendelight.purple_sugarcane_crate": "Purple Sugarcane Crate",
   "block.gardendelight.tea_drying_tray": "Tea Drying Tray",
   "block.gardendelight.teapot": "Teapot",
+  "block.gardendelight.tea_cup": "Tea Cup",
   "block.gardendelight.tea_leaf_bag": "Bag of Tea Leaves",
   "block.gardendelight.luffa_crate": "Luffa Crate",
   "block.gardendelight.bottle_gourd_crate": "Bottle Gourd Crate",
@@ -134,7 +135,6 @@
   "item.gardendelight.dried_green_tea": "Dried Green Tea",
   "item.gardendelight.oolong_tea_leaves": "Oolong Tea Leaves",
   "item.gardendelight.black_tea_leaves": "Black Tea Leaves",
-  "item.gardendelight.tea_cup": "Tea Cup",
   "item.gardendelight.cup_of_green_tea": "Cup of Green Tea",
   "item.gardendelight.cup_of_oolong_tea": "Cup of Oolong Tea",
   "item.gardendelight.cup_of_black_tea": "Cup of Black Tea"

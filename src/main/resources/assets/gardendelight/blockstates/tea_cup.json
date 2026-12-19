@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "tea=none": {
+      "model": "gardendelight:block/tea_cup_none"
+    },
+    "tea=green": {
+      "model": "gardendelight:block/tea_cup_green"
+    },
+    "tea=oolong": {
+      "model": "gardendelight:block/tea_cup_oolong"
+    },
+    "tea=black": {
+      "model": "gardendelight:block/tea_cup_black"
+    }
+  }
+}

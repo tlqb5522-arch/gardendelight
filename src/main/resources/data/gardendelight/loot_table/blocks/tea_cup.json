@@ -1,0 +1,56 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "gardendelight:cup_of_green_tea",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "gardendelight:tea_cup",
+                "state": {
+                  "tea": "green"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "gardendelight:cup_of_oolong_tea",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "gardendelight:tea_cup",
+                "state": {
+                  "tea": "oolong"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "gardendelight:cup_of_black_tea",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "gardendelight:tea_cup",
+                "state": {
+                  "tea": "black"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "gardendelight:tea_cup"
+            }
+          ]
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    }
+  ],
+  "random_sequence": "gardendelight:blocks/tea_cup"
+}

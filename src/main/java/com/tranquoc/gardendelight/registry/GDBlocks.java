@@ -7,6 +7,7 @@ import com.tranquoc.gardendelight.block.BananaStalkBlock;
 import com.tranquoc.gardendelight.block.GardenCropBlock;
 import com.tranquoc.gardendelight.block.HerbCropBlock;
 import com.tranquoc.gardendelight.block.TallCaneCropBlock;
+import com.tranquoc.gardendelight.block.TeaCupBlock;
 import com.tranquoc.gardendelight.block.TeaDryingTrayBlock;
 import com.tranquoc.gardendelight.block.TeapotBlock;
 import com.tranquoc.gardendelight.block.TrellisBlock;
@@ -65,6 +66,9 @@ public final class GDBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.5F).sound(SoundType.BAMBOO).noOcclusion().ignitedByLava());
     public static final Block TEAPOT = register("teapot", TeapotBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).strength(0.8F).sound(SoundType.DECORATED_POT).noOcclusion());
+    public static final Block TEA_CUP = register("tea_cup", TeaCupBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).strength(0.3F).sound(SoundType.DECORATED_POT).noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
     public static final Block BANANA_STALK = register("banana_stalk", BananaStalkBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT).sound(SoundType.GRASS));
     public static final Block BANANA_CANOPY = register("banana_canopy", BananaCanopyBlock::new,
