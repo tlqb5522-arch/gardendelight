@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "gardendelight:pineapple"
+      "id": "gardendelight:dragon_fruit"
     },
     "title": {
       "translate": "advancements.gardendelight.root.title"
@@ -21,7 +21,6 @@
         "items": [
           {
             "items": [
-              "gardendelight:pineapple",
               "gardendelight:cassava",
               "gardendelight:kale",
               "gardendelight:strawberry",
@@ -43,9 +42,7 @@
               "gardendelight:yardlong_beans",
               "gardendelight:purple_sugarcane",
               "gardendelight:tea_leaves",
-              "gardendelight:lychee",
               "gardendelight:longan",
-              "gardendelight:orange",
               "gardendelight:tangerine",
               "gardendelight:pomelo",
               "gardendelight:jackfruit",

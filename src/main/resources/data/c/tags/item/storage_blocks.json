@@ -1,6 +1,5 @@
 {
   "values": [
-    "gardendelight:pineapple_crate",
     "gardendelight:cassava_crate",
     "gardendelight:kale_crate",
     "gardendelight:strawberry_crate",
@@ -16,9 +15,7 @@
     "gardendelight:yardlong_bean_crate",
     "gardendelight:purple_sugarcane_crate",
     "gardendelight:tea_leaf_bag",
-    "gardendelight:lychee_crate",
     "gardendelight:longan_crate",
-    "gardendelight:orange_crate",
     "gardendelight:tangerine_crate"
   ]
 }

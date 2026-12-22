@@ -5,7 +5,7 @@
   "ingredients": [
     "#c:foods/raw_fish",
     "#c:crops/tomato",
-    "gardendelight:pineapple_slice",
+    "#gardendelight:pineapple_slices",
     "gardendelight:culantro",
     "gardendelight:vietnamese_coriander"
   ],

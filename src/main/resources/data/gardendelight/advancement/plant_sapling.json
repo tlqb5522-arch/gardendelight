@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "gardendelight:orange_sapling"
+      "id": "gardendelight:pomelo_sapling"
     },
     "title": {
       "translate": "advancements.gardendelight.plant_sapling.title"
@@ -18,9 +18,7 @@
         "location": {
           "type": "minecraft:match_block",
           "blocks": [
-            "gardendelight:lychee_sapling",
             "gardendelight:longan_sapling",
-            "gardendelight:orange_sapling",
             "gardendelight:tangerine_sapling",
             "gardendelight:pomelo_sapling",
             "gardendelight:jackfruit_sapling"

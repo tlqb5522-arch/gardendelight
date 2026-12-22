@@ -3,7 +3,7 @@
   "category": "food",
   "cookingtime": 200,
   "experience": 0.35,
-  "ingredient": "gardendelight:lychee",
+  "ingredient": "#c:foods/fruits/lychee",
   "result": {
     "id": "gardendelight:dried_lychee"
   }

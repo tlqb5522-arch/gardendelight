@@ -1,5 +1,8 @@
 {
   "values": [
-    "gardendelight:orange"
+    {
+      "id": "fruitsdelight:orange",
+      "required": false
+    }
   ]
 }

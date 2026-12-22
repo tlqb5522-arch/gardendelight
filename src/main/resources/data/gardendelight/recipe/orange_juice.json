@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "gardendelight:orange",
-    "gardendelight:orange",
+    "#c:foods/fruits/orange",
+    "#c:foods/fruits/orange",
     "minecraft:glass_bottle"
   ],
   "result": {

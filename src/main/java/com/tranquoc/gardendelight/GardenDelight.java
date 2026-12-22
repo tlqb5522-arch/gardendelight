@@ -39,12 +39,11 @@ public class GardenDelight implements ModInitializer {
         net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register(com.tranquoc.gardendelight.block.LotusBlock::onUseBlock);
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, TAB, FabricCreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.gardendelight"))
-                .icon(() -> new ItemStack(GDItems.PINEAPPLE))
+                .icon(() -> new ItemStack(GDItems.DRAGON_FRUIT))
                 .displayItems((parameters, output) -> GDItems.ALL.forEach(output::accept))
                 .build());
 
         // Cây dại: nhiệt độ min/max theo nhiệt độ gốc của quần xã (đồng bằng 0,8; rừng rậm 0,95; xavan 2,0; taiga 0,25)
-        wild("wild_pineapple", 1.0F, 2.0F, BiomeTags.IS_SAVANNA);
         wild("wild_cassava", 0.9F, 2.0F, BiomeTags.IS_JUNGLE);
         wild("wild_banana", 0.9F, 2.0F, BiomeTags.IS_JUNGLE);
         wild("wild_kale", -0.5F, 0.4F, BiomeTags.IS_TAIGA);
@@ -67,11 +66,9 @@ public class GardenDelight implements ModInitializer {
         wild("wild_yardlong_beans", 0.7F, 2.0F, ConventionalBiomeTags.IS_PLAINS);
         wild("wild_purple_sugarcane", 0.8F, 2.0F, ConventionalBiomeTags.IS_SAVANNA);
         wild("wild_tea", 0.3F, 1.0F, ConventionalBiomeTags.IS_MOUNTAIN_SLOPE);
-        tree("lychee", 0.8F, 2.0F, BiomeTags.IS_JUNGLE);
         tree("jackfruit", 0.8F, 2.0F, BiomeTags.IS_JUNGLE);
         tree("longan", 0.6F, 1.0F, BiomeTags.IS_FOREST);
         tree("pomelo", 0.6F, 1.0F, BiomeTags.IS_FOREST);
-        tree("orange", 1.0F, 2.0F, ConventionalBiomeTags.IS_SAVANNA);
         tree("tangerine", 0.7F, 1.0F, ConventionalBiomeTags.IS_PLAINS);
         wild("lotus", 0.5F, 2.0F, ConventionalBiomeTags.IS_SWAMP);
         wild("wild_dragon_fruit", 1.0F, 2.0F, ConventionalBiomeTags.IS_SAVANNA);

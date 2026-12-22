@@ -41,7 +41,6 @@ public final class GDBlocks {
     }
 
     // Cây trồng
-    public static final Block PINEAPPLE_CROP = crop("pineapple_crop", () -> GDItems.PINEAPPLE_CROWN);
     public static final Block CASSAVA_CROP = crop("cassava_crop", () -> GDItems.CASSAVA);
     public static final Block KALE_CROP = crop("kale_crop", () -> GDItems.KALE_SEEDS);
     public static final Block STRAWBERRY_CROP = crop("strawberry_crop", () -> GDItems.STRAWBERRY_SEEDS);
@@ -81,21 +80,15 @@ public final class GDBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.5F).sound(SoundType.WOOD).noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
     public static final Block HANGING_JACKFRUIT = register("hanging_jackfruit", p -> new HangingFruitBlock(() -> GDItems.JACKFRUIT, FruitLeavesBlock.Hang.TRUNK, p),
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.8F).sound(SoundType.WOOD).noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
-    public static final Block LYCHEE_LEAVES = leaves("lychee_leaves", () -> GDItems.LYCHEE, FruitLeavesBlock.Hang.NONE, null);
     public static final Block LONGAN_LEAVES = leaves("longan_leaves", () -> GDItems.LONGAN, FruitLeavesBlock.Hang.NONE, null);
-    public static final Block ORANGE_LEAVES = leaves("orange_leaves", () -> GDItems.ORANGE, FruitLeavesBlock.Hang.NONE, null);
     public static final Block TANGERINE_LEAVES = leaves("tangerine_leaves", () -> GDItems.TANGERINE, FruitLeavesBlock.Hang.NONE, null);
     public static final Block POMELO_LEAVES = leaves("pomelo_leaves", () -> GDItems.POMELO, FruitLeavesBlock.Hang.BELOW, () -> HANGING_POMELO);
     public static final Block JACKFRUIT_LEAVES = leaves("jackfruit_leaves", () -> GDItems.JACKFRUIT, FruitLeavesBlock.Hang.TRUNK, () -> HANGING_JACKFRUIT);
-    public static final Block LYCHEE_SAPLING = sapling("lychee");
     public static final Block LONGAN_SAPLING = sapling("longan");
-    public static final Block ORANGE_SAPLING = sapling("orange");
     public static final Block TANGERINE_SAPLING = sapling("tangerine");
     public static final Block POMELO_SAPLING = sapling("pomelo");
     public static final Block JACKFRUIT_SAPLING = sapling("jackfruit");
-    public static final Block LYCHEE_CRATE = crate("lychee_crate");
     public static final Block LONGAN_CRATE = crate("longan_crate");
-    public static final Block ORANGE_CRATE = crate("orange_crate");
     public static final Block TANGERINE_CRATE = crate("tangerine_crate");
     // Đợt 4b: thanh long leo giàn, sen
     public static final Block DRAGON_FRUIT_CROP = vine("dragon_fruit_crop", () -> GDItems.DRAGON_FRUIT_CUTTING, () -> GDItems.DRAGON_FRUIT);
@@ -107,7 +100,6 @@ public final class GDBlocks {
             BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT).sound(SoundType.GRASS));
 
     // Cây dại
-    public static final Block WILD_PINEAPPLE = wild("wild_pineapple", MobEffects.SPEED, 6);
     public static final Block WILD_CASSAVA = wild("wild_cassava", MobEffects.RESISTANCE, 6);
     public static final Block WILD_KALE = wild("wild_kale", MobEffects.REGENERATION, 6);
     public static final Block WILD_STRAWBERRIES = wild("wild_strawberries", MobEffects.SATURATION, 6);
@@ -132,7 +124,6 @@ public final class GDBlocks {
     public static final Block WILD_SESAME = wild("wild_sesame", MobEffects.SATURATION, 6);
 
     // Thùng và bao
-    public static final Block PINEAPPLE_CRATE = crate("pineapple_crate");
     public static final Block CASSAVA_CRATE = crate("cassava_crate");
     public static final Block KALE_CRATE = crate("kale_crate");
     public static final Block STRAWBERRY_CRATE = crate("strawberry_crate");

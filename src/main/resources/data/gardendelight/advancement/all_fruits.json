@@ -17,13 +17,13 @@
       "conditions": {
         "items": [
           {
-            "items": "gardendelight:lychee"
+            "items": "#c:foods/fruits/lychee"
           },
           {
             "items": "gardendelight:longan"
           },
           {
-            "items": "gardendelight:orange"
+            "items": "#c:foods/fruits/orange"
           },
           {
             "items": "gardendelight:tangerine"
@@ -38,7 +38,7 @@
             "items": "gardendelight:banana"
           },
           {
-            "items": "gardendelight:pineapple"
+            "items": "#c:foods/fruits/pineapple"
           },
           {
             "items": "gardendelight:dragon_fruit"

@@ -3,8 +3,8 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    "gardendelight:pineapple_slice",
-    "gardendelight:pineapple_slice",
+    "#gardendelight:pineapple_slices",
+    "#gardendelight:pineapple_slices",
     "#c:crops/rice",
     "#minecraft:eggs",
     "#c:crops/onion"
