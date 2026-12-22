@@ -35,7 +35,6 @@ public final class GDFoods {
     public static final FoodProperties MUNG_BEAN_CHE = food(8, 0.7F);
     public static final FoodProperties STICKY_RICE_WITH_MUNG_BEANS = food(10, 0.8F);
     public static final FoodProperties MUNG_BEAN_CAKE = food(4, 0.5F);
-    public static final FoodProperties PINEAPPLE_FRIED_RICE = food(12, 0.8F);
     public static final FoodProperties PINEAPPLE_JUICE = food(2, 0.2F);
 
     // Đợt 1

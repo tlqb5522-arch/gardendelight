@@ -179,8 +179,6 @@ public final class GDItems {
             bowl(GDFoods.TARO_SOUP, FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION));
     public static final Item STICKY_RICE_WITH_MUNG_BEANS = register("sticky_rice_with_mung_beans", props -> new ConsumableItem(props, true),
             bowl(GDFoods.STICKY_RICE_WITH_MUNG_BEANS, FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION));
-    public static final Item PINEAPPLE_FRIED_RICE = register("pineapple_fried_rice", props -> new ConsumableItem(props, true),
-            bowl(GDFoods.PINEAPPLE_FRIED_RICE, FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION));
     public static final Item BANANA_CHE = register("banana_che", props -> new ConsumableItem(props, true),
             bowl(GDFoods.BANANA_CHE, GDFoods.COMFORT_MEDIUM));
     public static final Item MUNG_BEAN_CHE = register("mung_bean_che", props -> new ConsumableItem(props, true),
