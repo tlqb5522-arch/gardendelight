@@ -167,10 +167,10 @@ public final class GDBlocks {
         return register(name, p -> new FruitLeavesBlock(fruit, hang, hanging, p), Blocks.leavesProperties(SoundType.GRASS));
     }
 
-    /** Cây non: mọc thành cây theo feature gardendelight:<loại>_tree. */
+    /** Cây non: mọc thành cây theo feature gardendelight:sapling/<loại>_tree (thấp hơn cây mọc tự nhiên một chút, với tới quả). */
     private static Block sapling(String kind) {
         ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> tree =
-                ResourceKey.create(Registries.FEATURE, GardenDelight.id(kind + "_tree"));
+                ResourceKey.create(Registries.FEATURE, GardenDelight.id("sapling/" + kind + "_tree"));
         TreeGrower grower = new TreeGrower("gardendelight_" + kind, WeightedList.of(tree), WeightedList.of(), WeightedList.of(), tree);
         return register(kind + "_sapling", p -> new SaplingBlock(grower, p),
                 BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.POPPED));
