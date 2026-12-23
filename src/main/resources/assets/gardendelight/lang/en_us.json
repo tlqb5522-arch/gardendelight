@@ -232,5 +232,8 @@
   "advancements.gardendelight.taste_ten.title": "Taste of Home",
   "advancements.gardendelight.taste_ten.description": "Eat 10 different Garden Delight dishes",
   "advancements.gardendelight.taste_all.title": "Southern Feast",
-  "advancements.gardendelight.taste_all.description": "Eat every Garden Delight dish"
+  "advancements.gardendelight.taste_all.description": "Eat every Garden Delight dish",
+  "item.gardendelight.bitter_melon_slices": "Bitter Melon Slices",
+  "item.gardendelight.dried_bitter_melon": "Dried Bitter Melon",
+  "item.gardendelight.cup_of_bitter_melon_tea": "Cup of Bitter Melon Tea"
 }

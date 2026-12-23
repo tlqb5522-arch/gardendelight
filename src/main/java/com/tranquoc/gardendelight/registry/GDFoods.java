@@ -118,6 +118,12 @@ public final class GDFoods {
     public static final Consumable ORANGE_JUICE_DRINK = Consumables.defaultDrink()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0)))
             .build();
+    // Trà khổ qua: "mát gan, giải độc" — gỡ các hiệu ứng xấu thường gặp, thêm Dễ chịu.
+    public static final Consumable CUP_OF_BITTER_MELON_TEA_DRINK = Consumables.defaultDrink()
+            .onConsume(new net.minecraft.world.item.consume_effects.RemoveStatusEffectsConsumeEffect(net.minecraft.core.HolderSet.direct(
+                    MobEffects.POISON, MobEffects.HUNGER, MobEffects.NAUSEA, MobEffects.WEAKNESS, MobEffects.SLOWNESS, MobEffects.MINING_FATIGUE)))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.COMFORT, 1200, 0, false, false)))
+            .build();
     public static final Consumable CUP_OF_LOTUS_TEA_DRINK = Consumables.defaultDrink()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.COMFORT, 3600, 0, false, false)))
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0)))

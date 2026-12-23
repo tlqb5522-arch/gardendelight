@@ -117,6 +117,8 @@ public final class GDItems {
     public static final Item LUFFA = register("luffa", Item::new, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
     public static final Item LUFFA_SEEDS = seed("luffa_seeds", GDBlocks.LUFFA_CROP, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
     public static final Item BITTER_MELON = register("bitter_melon", Item::new, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item BITTER_MELON_SLICES = register("bitter_melon_slices", Item::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item DRIED_BITTER_MELON = register("dried_bitter_melon", Item::new, villager(new Item.Properties()));
     public static final Item BITTER_MELON_SEEDS = seed("bitter_melon_seeds", GDBlocks.BITTER_MELON_CROP, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
     public static final Item BOTTLE_GOURD = register("bottle_gourd", Item::new, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH)));
     public static final Item BOTTLE_GOURD_SEEDS = seed("bottle_gourd_seeds", GDBlocks.BOTTLE_GOURD_CROP, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
@@ -224,6 +226,7 @@ public final class GDItems {
             bowl(GDFoods.LONGAN_SWEET_SOUP, FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION));
     public static final Item POMELO_SALAD = register("pomelo_salad", props -> new ConsumableItem(props, true),
             bowl(GDFoods.POMELO_SALAD, FoodValues.ConsumableValues.MIXED_SALAD));
+    public static final Item CUP_OF_BITTER_MELON_TEA = register("cup_of_bitter_melon_tea", props -> new PlaceableCupItem(props, () -> GDBlocks.TEA_CUP, TeapotBlock.Tea.BITTER_MELON), cup(GDFoods.CUP_OF_BITTER_MELON_TEA_DRINK));
     public static final Item CUP_OF_LOTUS_TEA = register("cup_of_lotus_tea", props -> new PlaceableCupItem(props, () -> GDBlocks.TEA_CUP, TeapotBlock.Tea.LOTUS), cup(GDFoods.CUP_OF_LOTUS_TEA_DRINK));
     public static final Item DRAGON_FRUIT_SMOOTHIE = register("dragon_fruit_smoothie", props -> new ConsumableItem(props, true),
             drink(GDFoods.DRAGON_FRUIT_SMOOTHIE, GDFoods.DRAGON_FRUIT_SMOOTHIE_DRINK));

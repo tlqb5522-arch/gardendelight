@@ -232,5 +232,8 @@
   "advancements.gardendelight.taste_ten.title": "Hương vị quê nhà",
   "advancements.gardendelight.taste_ten.description": "Ăn 10 món khác nhau của Garden Delight",
   "advancements.gardendelight.taste_all.title": "Nam thực",
-  "advancements.gardendelight.taste_all.description": "Ăn hết mọi món của Garden Delight"
+  "advancements.gardendelight.taste_all.description": "Ăn hết mọi món của Garden Delight",
+  "item.gardendelight.bitter_melon_slices": "Lát khổ qua",
+  "item.gardendelight.dried_bitter_melon": "Khổ qua phơi khô",
+  "item.gardendelight.cup_of_bitter_melon_tea": "Chén trà khổ qua"
 }

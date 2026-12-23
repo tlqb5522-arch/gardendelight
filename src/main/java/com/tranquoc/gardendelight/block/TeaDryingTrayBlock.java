@@ -27,11 +27,12 @@ import org.jspecify.annotations.Nullable;
 /**
  * Nia phơi chè: rải tối đa 4 lá chè tươi, để ngoài trời nắng (thấy trời, ban ngày, không mưa).
  * Lá tươi phơi thành chè héo; chè héo phơi tiếp thành hồng trà (lá chè đen).
+ * Lát khổ qua phơi thành khổ qua khô (pha trà khổ qua).
  * Nhấn chuột phải tay không để thu lại.
  */
 public class TeaDryingTrayBlock extends Block {
     public enum Stage implements StringRepresentable {
-        EMPTY, FRESH, WITHERED, BLACK;
+        EMPTY, FRESH, WITHERED, BLACK, BITTER_MELON_FRESH, BITTER_MELON_DRIED;
         @Override public String getSerializedName() { return name().toLowerCase(java.util.Locale.ROOT); }
     }
     public static final EnumProperty<Stage> STAGE = EnumProperty.create("stage", Stage.class);
@@ -56,6 +57,7 @@ public class TeaDryingTrayBlock extends Block {
     private static @Nullable Stage stageOf(ItemStack stack) {
         if (stack.is(GDItems.TEA_LEAVES)) return Stage.FRESH;
         if (stack.is(GDItems.WITHERED_TEA_LEAVES)) return Stage.WITHERED;
+        if (stack.is(GDItems.BITTER_MELON_SLICES)) return Stage.BITTER_MELON_FRESH;
         return null;
     }
 
@@ -64,6 +66,8 @@ public class TeaDryingTrayBlock extends Block {
             case FRESH -> GDItems.TEA_LEAVES;
             case WITHERED -> GDItems.WITHERED_TEA_LEAVES;
             case BLACK -> GDItems.BLACK_TEA_LEAVES;
+            case BITTER_MELON_FRESH -> GDItems.BITTER_MELON_SLICES;
+            case BITTER_MELON_DRIED -> GDItems.DRIED_BITTER_MELON;
             case EMPTY -> null;
         };
     }
@@ -99,7 +103,7 @@ public class TeaDryingTrayBlock extends Block {
     @Override
     protected boolean isRandomlyTicking(BlockState state) {
         Stage s = state.getValue(STAGE);
-        return s == Stage.FRESH || s == Stage.WITHERED;
+        return s == Stage.FRESH || s == Stage.WITHERED || s == Stage.BITTER_MELON_FRESH;
     }
 
     @Override
@@ -107,7 +111,8 @@ public class TeaDryingTrayBlock extends Block {
         BlockPos above = pos.above();
         if (!level.canSeeSky(above) || !level.isBrightOutside() || level.isRainingAt(above)) return;
         if (random.nextInt(3) != 0) return;
-        Stage next = state.getValue(STAGE) == Stage.FRESH ? Stage.WITHERED : Stage.BLACK;
+        Stage now = state.getValue(STAGE);
+        Stage next = now == Stage.FRESH ? Stage.WITHERED : now == Stage.BITTER_MELON_FRESH ? Stage.BITTER_MELON_DRIED : Stage.BLACK;
         level.setBlock(pos, state.setValue(STAGE, next), 3);
     }
 

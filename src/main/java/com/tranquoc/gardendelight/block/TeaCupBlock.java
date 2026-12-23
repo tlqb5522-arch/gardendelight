@@ -72,6 +72,7 @@ public class TeaCupBlock extends Block {
             case OOLONG -> GDItems.CUP_OF_OOLONG_TEA;
             case BLACK -> GDItems.CUP_OF_BLACK_TEA;
             case LOTUS -> GDItems.CUP_OF_LOTUS_TEA;
+            case BITTER_MELON -> GDItems.CUP_OF_BITTER_MELON_TEA;
             case NONE -> null;
         };
     }

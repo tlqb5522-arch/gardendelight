@@ -1,0 +1,22 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    "gardendelight:bitter_melon"
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 3,
+        "id": "gardendelight:bitter_melon_slices"
+      }
+    },
+    {
+      "item": {
+        "count": 1,
+        "id": "gardendelight:bitter_melon_seeds"
+      },
+      "chance": 0.5
+    }
+  ],
+  "tool": "#c:tools/knife"
+}

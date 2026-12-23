@@ -11,6 +11,12 @@
     },
     "stage=black": {
       "model": "gardendelight:block/tea_drying_tray_black"
+    },
+    "stage=bitter_melon_fresh": {
+      "model": "gardendelight:block/tea_drying_tray_bitter_melon_fresh"
+    },
+    "stage=bitter_melon_dried": {
+      "model": "gardendelight:block/tea_drying_tray_bitter_melon_dried"
     }
   }
 }

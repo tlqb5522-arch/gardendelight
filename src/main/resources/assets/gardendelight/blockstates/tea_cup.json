@@ -14,6 +14,9 @@
     },
     "tea=lotus": {
       "model": "gardendelight:block/tea_cup_lotus"
+    },
+    "tea=bitter_melon": {
+      "model": "gardendelight:block/tea_cup_bitter_melon"
     }
   }
 }
