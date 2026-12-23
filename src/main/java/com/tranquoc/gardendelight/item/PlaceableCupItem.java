@@ -42,8 +42,9 @@ public class PlaceableCupItem extends ConsumableItem {
         if (!state.canSurvive(level, pos)) return InteractionResult.FAIL;
         if (!level.isClientSide()) {
             level.setBlock(pos, state, 11);
-            SoundType sound = state.getSoundType();
-            level.playSound(null, pos, sound.getPlaceSound(), SoundSource.BLOCKS, (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
+            net.minecraft.world.level.block.sounds.BlockSoundSet sound = state.getSounds(level);
+            sound.placeSound().ifPresent(place -> level.playSound(null, pos, place.value(), SoundSource.BLOCKS,
+                    (sound.volume() + 1.0F) / 2.0F, sound.pitch() * 0.8F));
             level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, state));
             ItemStack stack = ctx.getItemInHand();
             stack.consume(1, player);

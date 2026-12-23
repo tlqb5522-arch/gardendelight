@@ -67,7 +67,7 @@ public class LotusBlock extends LilyPadBlock {
         if (lotus.getValue(AGE) < 2) return InteractionResult.PASS;
         if (level instanceof ServerLevel serverLevel) {
             Block.popResource(serverLevel, mud.above(), new ItemStack(GDItems.LOTUS_ROOT, 1 + serverLevel.getRandom().nextInt(2)));
-            serverLevel.playSound(null, mud, SoundEvents.MUD_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
+            serverLevel.playSound(null, mud, SoundEvents.MUD.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
             serverLevel.setBlock(lotusPos, lotus.setValue(AGE, 0), 2);
             tool.hurtAndBreak(1, player, hand);
             com.tranquoc.gardendelight.advancement.GDTriggers.award(com.tranquoc.gardendelight.advancement.GDTriggers.LOTUS_ROOT, player);

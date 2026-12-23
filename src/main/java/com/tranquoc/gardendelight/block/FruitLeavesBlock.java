@@ -35,7 +35,7 @@ public class FruitLeavesBlock extends LeavesBlock {
     private final @Nullable Supplier<Block> hangingFruit;
 
     public FruitLeavesBlock(Supplier<ItemLike> fruit, Hang hang, @Nullable Supplier<Block> hangingFruit, Properties properties) {
-        super(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties);
+        super(java.util.Optional.empty(), properties);
         this.fruit = fruit;
         this.hang = hang;
         this.hangingFruit = hangingFruit;

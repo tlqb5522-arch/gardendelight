@@ -128,7 +128,7 @@ public class TeapotBlock extends Block {
             if (!level.isClientSide()) {
                 stack.consume(1, player);
                 level.setBlock(pos, state.setValue(TEA, tea), 3);
-                level.playSound(null, pos, SoundEvents.AZALEA_LEAVES_PLACE, SoundSource.BLOCKS, 0.8F, 1.2F);
+                level.playSound(null, pos, SoundEvents.AZALEA_LEAVES.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 0.8F, 1.2F);
                 if (isHeated(level, pos)) level.scheduleTick(pos, this, BREW_TICKS);
             }
             return InteractionResult.SUCCESS;

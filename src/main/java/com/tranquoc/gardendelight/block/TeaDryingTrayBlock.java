@@ -82,7 +82,7 @@ public class TeaDryingTrayBlock extends Block {
         if (!level.isClientSide()) {
             level.setBlock(pos, state.setValue(STAGE, incoming).setValue(LEAVES, leaves + 1), 3);
             stack.consume(1, player);
-            level.playSound(null, pos, SoundEvents.AZALEA_LEAVES_PLACE, SoundSource.BLOCKS, 0.8F, 1.0F);
+            level.playSound(null, pos, SoundEvents.AZALEA_LEAVES.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 0.8F, 1.0F);
         }
         return InteractionResult.SUCCESS;
     }
@@ -95,7 +95,7 @@ public class TeaDryingTrayBlock extends Block {
             ItemStack out = new ItemStack(item, state.getValue(LEAVES));
             if (!player.getInventory().add(out)) Block.popResource(level, pos.above(), out);
             level.setBlock(pos, this.defaultBlockState(), 3);
-            level.playSound(null, pos, SoundEvents.AZALEA_LEAVES_BREAK, SoundSource.BLOCKS, 0.8F, 1.0F);
+            level.playSound(null, pos, SoundEvents.AZALEA_LEAVES.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 0.8F, 1.0F);
         }
         return InteractionResult.SUCCESS;
     }
