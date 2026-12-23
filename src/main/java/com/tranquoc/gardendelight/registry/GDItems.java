@@ -48,6 +48,7 @@ public final class GDItems {
     public static final Item WILD_MINT = blockItem(GDBlocks.WILD_MINT, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
     public static final Item WILD_CULANTRO = blockItem(GDBlocks.WILD_CULANTRO, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
     public static final Item WILD_LUFFA = blockItem(GDBlocks.WILD_LUFFA, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item WILD_BITTER_MELON = blockItem(GDBlocks.WILD_BITTER_MELON, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
     public static final Item WILD_BOTTLE_GOURD = blockItem(GDBlocks.WILD_BOTTLE_GOURD, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
     public static final Item WILD_YARDLONG_BEANS = blockItem(GDBlocks.WILD_YARDLONG_BEANS, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
     public static final Item WILD_PURPLE_SUGARCANE = blockItem(GDBlocks.WILD_PURPLE_SUGARCANE, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
@@ -66,6 +67,7 @@ public final class GDItems {
     public static final Item MUSTARD_GREENS_CRATE = blockItem(GDBlocks.MUSTARD_GREENS_CRATE, new Item.Properties());
     public static final Item WATER_CELERY_CRATE = blockItem(GDBlocks.WATER_CELERY_CRATE, new Item.Properties());
     public static final Item LUFFA_CRATE = blockItem(GDBlocks.LUFFA_CRATE, new Item.Properties());
+    public static final Item BITTER_MELON_CRATE = blockItem(GDBlocks.BITTER_MELON_CRATE, new Item.Properties());
     public static final Item BOTTLE_GOURD_CRATE = blockItem(GDBlocks.BOTTLE_GOURD_CRATE, new Item.Properties());
     public static final Item YARDLONG_BEAN_CRATE = blockItem(GDBlocks.YARDLONG_BEAN_CRATE, new Item.Properties());
     public static final Item PURPLE_SUGARCANE_CRATE = blockItem(GDBlocks.PURPLE_SUGARCANE_CRATE, new Item.Properties());
@@ -114,6 +116,8 @@ public final class GDItems {
     public static final Item BAMBOO_TRELLIS = blockItem(GDBlocks.BAMBOO_TRELLIS, new Item.Properties());
     public static final Item LUFFA = register("luffa", Item::new, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
     public static final Item LUFFA_SEEDS = seed("luffa_seeds", GDBlocks.LUFFA_CROP, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+    public static final Item BITTER_MELON = register("bitter_melon", Item::new, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item BITTER_MELON_SEEDS = seed("bitter_melon_seeds", GDBlocks.BITTER_MELON_CROP, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
     public static final Item BOTTLE_GOURD = register("bottle_gourd", Item::new, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH)));
     public static final Item BOTTLE_GOURD_SEEDS = seed("bottle_gourd_seeds", GDBlocks.BOTTLE_GOURD_CROP, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
     public static final Item YARDLONG_BEANS = register("yardlong_beans", Item::new,
@@ -195,6 +199,8 @@ public final class GDItems {
             bowl(GDFoods.CANH_CHUA, FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION));
     public static final Item LUFFA_SOUP = register("luffa_soup", props -> new ConsumableItem(props, true),
             bowl(GDFoods.LUFFA_SOUP, FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION));
+    public static final Item BITTER_MELON_SOUP = register("bitter_melon_soup", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.BITTER_MELON_SOUP, FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION));
     public static final Item BOTTLE_GOURD_SOUP = register("bottle_gourd_soup", props -> new ConsumableItem(props, true),
             bowl(GDFoods.BOTTLE_GOURD_SOUP, FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION));
     public static final Item STIR_FRIED_BOTTLE_GOURD = register("stir_fried_bottle_gourd", props -> new ConsumableItem(props, true),

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:bitter_melon_crate"
+  ],
+  "result": {
+    "id": "gardendelight:bitter_melon",
+    "count": 9
+  }
+}

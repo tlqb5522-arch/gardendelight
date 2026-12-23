@@ -52,6 +52,7 @@ public final class GDFoods {
     // Đợt 2
     public static final FoodProperties YARDLONG_BEANS = food(2, 0.3F);
     public static final FoodProperties LUFFA_SOUP = food(8, 0.7F);
+    public static final FoodProperties BITTER_MELON_SOUP = food(10, 0.8F);
     public static final FoodProperties BOTTLE_GOURD_SOUP = food(9, 0.7F);
     public static final FoodProperties STIR_FRIED_BOTTLE_GOURD = food(8, 0.7F);
     public static final FoodProperties STIR_FRIED_YARDLONG_BEANS = food(10, 0.8F);

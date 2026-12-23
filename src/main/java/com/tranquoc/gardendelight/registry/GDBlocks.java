@@ -62,6 +62,7 @@ public final class GDBlocks {
     public static final Block BAMBOO_TRELLIS = register("bamboo_trellis", TrellisBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.5F).sound(SoundType.BAMBOO).noOcclusion().ignitedByLava());
     public static final Block LUFFA_CROP = vine("luffa_crop", () -> GDItems.LUFFA_SEEDS, () -> GDItems.LUFFA);
+    public static final Block BITTER_MELON_CROP = vine("bitter_melon_crop", () -> GDItems.BITTER_MELON_SEEDS, () -> GDItems.BITTER_MELON);
     public static final Block BOTTLE_GOURD_CROP = vine("bottle_gourd_crop", () -> GDItems.BOTTLE_GOURD_SEEDS, () -> GDItems.BOTTLE_GOURD);
     public static final Block YARDLONG_BEAN_CROP = vine("yardlong_bean_crop", () -> GDItems.YARDLONG_BEAN_SEEDS, () -> GDItems.YARDLONG_BEANS);
     // Đợt 3: mía tím, chè
@@ -116,6 +117,7 @@ public final class GDBlocks {
     public static final Block WILD_MINT = wild("wild_mint", MobEffects.SPEED, 6);
     public static final Block WILD_CULANTRO = wild("wild_culantro", MobEffects.HASTE, 6);
     public static final Block WILD_LUFFA = wild("wild_luffa", MobEffects.WATER_BREATHING, 6);
+    public static final Block WILD_BITTER_MELON = wild("wild_bitter_melon", MobEffects.HASTE, 6);
     public static final Block WILD_BOTTLE_GOURD = wild("wild_bottle_gourd", MobEffects.RESISTANCE, 6);
     public static final Block WILD_YARDLONG_BEANS = wild("wild_yardlong_beans", MobEffects.SPEED, 6);
     public static final Block WILD_PURPLE_SUGARCANE = wild("wild_purple_sugarcane", MobEffects.SPEED, 6);
@@ -135,6 +137,7 @@ public final class GDBlocks {
     public static final Block MUSTARD_GREENS_CRATE = crate("mustard_greens_crate");
     public static final Block WATER_CELERY_CRATE = crate("water_celery_crate");
     public static final Block LUFFA_CRATE = crate("luffa_crate");
+    public static final Block BITTER_MELON_CRATE = crate("bitter_melon_crate");
     public static final Block BOTTLE_GOURD_CRATE = crate("bottle_gourd_crate");
     public static final Block YARDLONG_BEAN_CRATE = crate("yardlong_bean_crate");
     public static final Block PURPLE_SUGARCANE_CRATE = crate("purple_sugarcane_crate");
