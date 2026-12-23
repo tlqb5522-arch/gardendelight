@@ -13,7 +13,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.food.VillagerFood;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.PlaceOnWaterBlockItem;
+import net.minecraft.world.item.PlaceOnFluidBlockItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
@@ -157,7 +157,7 @@ public final class GDItems {
     // Đợt 4b: thanh long (trồng bằng hom), sen (gieo hạt trên mặt nước)
     public static final Item DRAGON_FRUIT = register("dragon_fruit", Item::new, villager(food(GDFoods.DRAGON_FRUIT, null).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
     public static final Item DRAGON_FRUIT_CUTTING = seed("dragon_fruit_cutting", GDBlocks.DRAGON_FRUIT_CROP, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
-    public static final Item LOTUS_SEEDS = register("lotus_seeds", props -> new PlaceOnWaterBlockItem(GDBlocks.LOTUS, props),
+    public static final Item LOTUS_SEEDS = register("lotus_seeds", props -> new PlaceOnFluidBlockItem(GDBlocks.LOTUS, props),
             villager(food(GDFoods.LOTUS_SEEDS, FoodValues.ConsumableValues.FAST_FOOD).useItemDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW)));
     public static final Item LOTUS_FLOWER = register("lotus_flower", Item::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
     public static final Item LOTUS_SEED_POD = register("lotus_seed_pod", Item::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
