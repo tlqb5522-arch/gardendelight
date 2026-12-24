@@ -81,14 +81,15 @@ public final class GDBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).strength(0.3F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.DECORATED_POT).noOcclusion()
                     .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
     // Đợt 4: cây ăn quả
-    public static final Block HANGING_POMELO = register("hanging_pomelo", p -> new HangingFruitBlock(() -> GDItems.POMELO, FruitLeavesBlock.Hang.BELOW, p),
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.5F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
-    public static final Block HANGING_JACKFRUIT = register("hanging_jackfruit", p -> new HangingFruitBlock(() -> GDItems.JACKFRUIT, FruitLeavesBlock.Hang.TRUNK, p),
+    public static final Block HANGING_POMELO = hanging("pomelo", () -> GDItems.POMELO, 1, 1, MapColor.COLOR_LIGHT_GREEN);
+    public static final Block HANGING_LONGAN = hanging("longan", () -> GDItems.LONGAN, 2, 3, MapColor.COLOR_BROWN);
+    public static final Block HANGING_TANGERINE = hanging("tangerine", () -> GDItems.TANGERINE, 1, 2, MapColor.COLOR_ORANGE);
+    public static final Block HANGING_JACKFRUIT = register("hanging_jackfruit", p -> new HangingFruitBlock(() -> GDItems.JACKFRUIT, FruitLeavesBlock.Hang.TRUNK, 1, 1, p),
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.8F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD).noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
-    public static final Block LONGAN_LEAVES = leaves("longan_leaves", () -> GDItems.LONGAN, FruitLeavesBlock.Hang.NONE, null);
-    public static final Block TANGERINE_LEAVES = leaves("tangerine_leaves", () -> GDItems.TANGERINE, FruitLeavesBlock.Hang.NONE, null);
-    public static final Block POMELO_LEAVES = leaves("pomelo_leaves", () -> GDItems.POMELO, FruitLeavesBlock.Hang.BELOW, () -> HANGING_POMELO);
-    public static final Block JACKFRUIT_LEAVES = leaves("jackfruit_leaves", () -> GDItems.JACKFRUIT, FruitLeavesBlock.Hang.TRUNK, () -> HANGING_JACKFRUIT);
+    public static final Block LONGAN_LEAVES = leaves("longan_leaves", FruitLeavesBlock.Hang.BELOW, () -> HANGING_LONGAN);
+    public static final Block TANGERINE_LEAVES = leaves("tangerine_leaves", FruitLeavesBlock.Hang.BELOW, () -> HANGING_TANGERINE);
+    public static final Block POMELO_LEAVES = leaves("pomelo_leaves", FruitLeavesBlock.Hang.BELOW, () -> HANGING_POMELO);
+    public static final Block JACKFRUIT_LEAVES = leaves("jackfruit_leaves", FruitLeavesBlock.Hang.TRUNK, () -> HANGING_JACKFRUIT);
     public static final Block LONGAN_SAPLING = sapling("longan");
     public static final Block TANGERINE_SAPLING = sapling("tangerine");
     public static final Block POMELO_SAPLING = sapling("pomelo");
@@ -100,7 +101,8 @@ public final class GDBlocks {
     public static final Block LOTUS = register("lotus", LotusBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instabreak().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.LILY_PAD).noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
     // Đợt 5 (Overworld): ổi, hồ tiêu, nghệ, lá lốt
-    public static final Block GUAVA_LEAVES = leaves("guava_leaves", () -> GDItems.GUAVA, FruitLeavesBlock.Hang.NONE, null);
+    public static final Block HANGING_GUAVA = hanging("guava", () -> GDItems.GUAVA, 1, 2, MapColor.COLOR_LIGHT_GREEN);
+    public static final Block GUAVA_LEAVES = leaves("guava_leaves", FruitLeavesBlock.Hang.BELOW, () -> HANGING_GUAVA);
     public static final Block GUAVA_SAPLING = sapling("guava");
     public static final Block GUAVA_CRATE = crate("guava_crate");
     public static final Block PEPPER_VINE = register("pepper_vine", p -> new PepperVineBlock(() -> GDItems.FRESH_PEPPERCORNS, p),
@@ -113,7 +115,8 @@ public final class GDBlocks {
             BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT));
     public static final Block LOLOT_CRATE = crate("lolot_crate");
     // Đợt 5 (Nether): lựu, linh chi, hoa tiêu
-    public static final Block POMEGRANATE_LEAVES = register("pomegranate_leaves", p -> new FruitLeavesBlock(() -> GDItems.POMEGRANATE, FruitLeavesBlock.Hang.NONE, null, p),
+    public static final Block HANGING_POMEGRANATE = hanging("pomegranate", () -> GDItems.POMEGRANATE, 1, 2, MapColor.COLOR_PINK);
+    public static final Block POMEGRANATE_LEAVES = register("pomegranate_leaves", p -> new FruitLeavesBlock(FruitLeavesBlock.Hang.BELOW, () -> HANGING_POMEGRANATE, p),
             BlockBehaviour.Properties.of().mapColor(MapColor.WARPED_NYLIUM).strength(0.2F).randomTicks().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS).noOcclusion()
                     .isSuffocating((state, level, pos) -> false).isRedstoneConductor((state, level, pos) -> false).pushReaction(PushReaction.POPPED));
     public static final Block POMEGRANATE_SAPLING = register("pomegranate_sapling", p -> new NetherSaplingBlock(grower("pomegranate"), p), saplingProperties());
@@ -196,8 +199,14 @@ public final class GDBlocks {
         return register(name, props -> new WildCropBlock(stewEffect, stewSeconds, props), BlockBehaviour.Properties.ofFullCopy(Blocks.TALL_GRASS));
     }
 
-    private static Block leaves(String name, Supplier<ItemLike> fruit, FruitLeavesBlock.Hang hang, Supplier<Block> hanging) {
-        return register(name, p -> new FruitLeavesBlock(fruit, hang, hanging, p), Blocks.leavesProperties(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS));
+    /** Quả treo dưới tán, đi xuyên qua được như chồi cây đước. */
+    private static Block hanging(String kind, Supplier<ItemLike> fruit, int min, int max, MapColor color) {
+        return register("hanging_" + kind, p -> new HangingFruitBlock(fruit, FruitLeavesBlock.Hang.BELOW, min, max, p),
+                BlockBehaviour.Properties.of().mapColor(color).strength(0.2F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.SWEET_BERRY_BUSH).noCollision().noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
+    }
+
+    private static Block leaves(String name, FruitLeavesBlock.Hang hang, Supplier<Block> hanging) {
+        return register(name, p -> new FruitLeavesBlock(hang, hanging, p), Blocks.leavesProperties(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS));
     }
 
     /** Cây non: mọc thành cây theo feature gardendelight:sapling/<loại>_tree (thấp hơn cây mọc tự nhiên một chút, với tới quả). */

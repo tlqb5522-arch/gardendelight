@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "gardendelight:block/hanging_pomegranate_age0"
+    },
+    "age=1": {
+      "model": "gardendelight:block/hanging_pomegranate_age1"
+    },
+    "age=2": {
+      "model": "gardendelight:block/hanging_pomegranate_age2"
+    }
+  }
+}

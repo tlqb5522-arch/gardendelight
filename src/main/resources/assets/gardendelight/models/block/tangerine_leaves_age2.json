@@ -1,7 +1,13 @@
 {
-  "parent": "minecraft:block/leaves",
+  "parent": "minecraft:block/cube",
   "render_type": "minecraft:cutout",
   "textures": {
-    "all": "gardendelight:block/tangerine_leaves_stage2"
+    "particle": "gardendelight:block/tangerine_leaves_stage0",
+    "down": "gardendelight:block/tangerine_leaves_stage1",
+    "up": "gardendelight:block/tangerine_leaves_stage0",
+    "north": "gardendelight:block/tangerine_leaves_stage0",
+    "south": "gardendelight:block/tangerine_leaves_stage0",
+    "east": "gardendelight:block/tangerine_leaves_stage0",
+    "west": "gardendelight:block/tangerine_leaves_stage0"
   }
 }

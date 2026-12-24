@@ -4,39 +4,31 @@ import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BonemealSource;
+import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.LeavesBlock;
-import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.phys.BlockHitResult;
-import org.jspecify.annotations.Nullable;
 
 /**
- * Lá cây ăn quả. age: 0 lá, 1 ra hoa, 2 quả xanh, 3 quả chín (hái bằng chuột phải).
- * Với bưởi và mít, quả to mọc thành khối riêng: khi ra hoa, lá đậu một quả treo dưới tán (bưởi)
- * hoặc bám thân cây gần đó (mít), rồi trở lại lá thường.
+ * Lá cây ăn quả. age: 0 lá, từ 1 trở lên là ra hoa (2 và 3 chỉ còn ở thế giới cũ, coi như ra hoa).
+ * BELOW: như cây đước, chỉ mặt lá quay xuống đất ra hoa rồi đậu một quả treo ngay bên dưới.
+ * TRUNK (mít): quả bám thân cây gần đó. Đậu quả xong lá trở lại bình thường.
  */
-public class FruitLeavesBlock extends LeavesBlock {
-    public enum Hang { NONE, BELOW, TRUNK }
+public class FruitLeavesBlock extends LeavesBlock implements BonemealableBlock {
+    public enum Hang { BELOW, TRUNK }
     public static final IntegerProperty AGE = IntegerProperty.create("age", 0, 3);
-    private final Supplier<ItemLike> fruit;
     private final Hang hang;
-    private final @Nullable Supplier<Block> hangingFruit;
+    private final Supplier<Block> hangingFruit;
 
-    public FruitLeavesBlock(Supplier<ItemLike> fruit, Hang hang, @Nullable Supplier<Block> hangingFruit, Properties properties) {
+    public FruitLeavesBlock(Hang hang, Supplier<Block> hangingFruit, Properties properties) {
         super(java.util.Optional.empty(), properties);
-        this.fruit = fruit;
         this.hang = hang;
         this.hangingFruit = hangingFruit;
         this.registerDefaultState(this.defaultBlockState().setValue(AGE, 0));
@@ -60,18 +52,31 @@ public class FruitLeavesBlock extends LeavesBlock {
             return;
         }
         if (random.nextInt(6) != 0) return;
-        int age = state.getValue(AGE);
-        if (this.hang == Hang.NONE) {
-            if (age < 3) level.setBlock(pos, state.setValue(AGE, age + 1), 2);
-        } else if (age == 0) {
+        this.advance(state, level, pos, random);
+    }
+
+    private void advance(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        boolean flowering = state.getValue(AGE) > 0;
+        if (this.hang == Hang.BELOW && !this.hasRoomBelow(level, pos)) {
+            if (flowering) level.setBlock(pos, state.setValue(AGE, 0), 2);
+        } else if (!flowering) {
             level.setBlock(pos, state.setValue(AGE, 1), 2);
         } else if (this.trySpawnHanging(level, pos, random)) {
             level.setBlock(pos, state.setValue(AGE, 0), 2);
         }
     }
 
+    /** Dưới lá là ô trống và bốn ô cạnh ô đó chưa có quả, để quả không mọc san sát. */
+    private boolean hasRoomBelow(LevelReader level, BlockPos pos) {
+        BlockPos below = pos.below();
+        if (!level.getBlockState(below).isAir()) return false;
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            if (level.getBlockState(below.relative(d)).is(this.hangingFruit.get())) return false;
+        }
+        return true;
+    }
+
     private boolean trySpawnHanging(ServerLevel level, BlockPos pos, RandomSource random) {
-        if (this.hangingFruit == null) return false;
         BlockState fruitState = this.hangingFruit.get().defaultBlockState();
         if (this.hang == Hang.BELOW) {
             BlockPos below = pos.below();
@@ -95,15 +100,19 @@ public class FruitLeavesBlock extends LeavesBlock {
         return false;
     }
 
+    // Bột xương lên lá như lá cây đước: ra hoa, thêm lần nữa thì đậu quả non.
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (this.hang != Hang.NONE || state.getValue(AGE) < 3) return InteractionResult.PASS;
-        if (level instanceof ServerLevel serverLevel) {
-            Block.popResource(serverLevel, pos, new ItemStack(this.fruit.get(), 1 + serverLevel.getRandom().nextInt(2)));
-            serverLevel.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + serverLevel.getRandom().nextFloat() * 0.4F);
-            serverLevel.setBlock(pos, state.setValue(AGE, 0), 2);
-            com.tranquoc.gardendelight.advancement.GDTriggers.award(com.tranquoc.gardendelight.advancement.GDTriggers.LEAF_FRUIT, player);
-        }
-        return InteractionResult.SUCCESS;
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
+        return this.hang == Hang.BELOW && this.hasRoomBelow(level, pos);
+    }
+
+    @Override
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
+        return true;
+    }
+
+    @Override
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
+        this.advance(state, level, pos, random);
     }
 }

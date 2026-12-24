@@ -206,7 +206,7 @@
   "advancements.gardendelight.plant_sapling.title": "Trồng cây gây rừng",
   "advancements.gardendelight.plant_sapling.description": "Trồng một cây non ăn quả",
   "advancements.gardendelight.leaf_fruit.title": "Ăn quả nhớ kẻ trồng cây",
-  "advancements.gardendelight.leaf_fruit.description": "Hái quả chín ngay trên cành lá",
+  "advancements.gardendelight.leaf_fruit.description": "Hái quả chín treo dưới tán lá",
   "advancements.gardendelight.big_fruit.title": "Quả to",
   "advancements.gardendelight.big_fruit.description": "Hái được quả bưởi hoặc quả mít",
   "advancements.gardendelight.all_fruits.title": "Đủ mâm ngũ quả",
@@ -309,5 +309,10 @@
   "advancements.gardendelight.nether_garden.title": "Vườn dưới địa ngục",
   "advancements.gardendelight.nether_garden.description": "Có cùng lúc lựu, linh chi và hoa tiêu",
   "advancements.gardendelight.lingzhi_tea.title": "Trường sinh",
-  "advancements.gardendelight.lingzhi_tea.description": "Nấu một chai trà linh chi"
+  "advancements.gardendelight.lingzhi_tea.description": "Nấu một chai trà linh chi",
+  "item.gardendelight.rotten_fruit": "Quả hỏng",
+  "block.gardendelight.hanging_longan": "Chùm nhãn",
+  "block.gardendelight.hanging_tangerine": "Quả quýt",
+  "block.gardendelight.hanging_guava": "Quả ổi",
+  "block.gardendelight.hanging_pomegranate": "Quả lựu"
 }

@@ -1,7 +1,13 @@
 {
-  "parent": "minecraft:block/leaves",
+  "parent": "minecraft:block/cube",
   "render_type": "minecraft:cutout",
   "textures": {
-    "all": "gardendelight:block/guava_leaves_stage1"
+    "particle": "gardendelight:block/guava_leaves_stage0",
+    "down": "gardendelight:block/guava_leaves_stage1",
+    "up": "gardendelight:block/guava_leaves_stage0",
+    "north": "gardendelight:block/guava_leaves_stage0",
+    "south": "gardendelight:block/guava_leaves_stage0",
+    "east": "gardendelight:block/guava_leaves_stage0",
+    "west": "gardendelight:block/guava_leaves_stage0"
   }
 }
