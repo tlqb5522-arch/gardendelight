@@ -21,6 +21,9 @@
     "gardendelight:guava_crate",
     "gardendelight:turmeric_crate",
     "gardendelight:lolot_crate",
-    "gardendelight:black_pepper_bag"
+    "gardendelight:black_pepper_bag",
+    "gardendelight:pomegranate_crate",
+    "gardendelight:lingzhi_crate",
+    "gardendelight:sichuan_pepper_bag"
   ]
 }

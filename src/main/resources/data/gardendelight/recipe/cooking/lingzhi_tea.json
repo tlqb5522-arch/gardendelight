@@ -1,0 +1,14 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "gardendelight:dried_lingzhi",
+    "gardendelight:dried_lingzhi"
+  ],
+  "recipe_book_tab": "drinks",
+  "result": {
+    "id": "gardendelight:lingzhi_tea",
+    "count": 1
+  }
+}

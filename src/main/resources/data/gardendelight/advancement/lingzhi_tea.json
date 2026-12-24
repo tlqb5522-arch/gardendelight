@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:lingzhi"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.lingzhi_tea.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.lingzhi_tea.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gardendelight:lingzhi_tea"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "gardendelight:nether_garden"
+}

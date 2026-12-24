@@ -4,6 +4,7 @@ import com.tranquoc.gardendelight.registry.GDBlocks;
 import com.tranquoc.gardendelight.registry.GDItems;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBiomeTags;
 import net.minecraft.core.Registry;
@@ -17,6 +18,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import vectorwing.farmersdelight.common.registry.ModBiomeModifiers;
@@ -72,6 +74,10 @@ public class GardenDelight implements ModInitializer {
         tree("longan", 0.6F, 1.0F, BiomeTags.IS_FOREST);
         tree("pomelo", 0.6F, 1.0F, BiomeTags.IS_FOREST);
         tree("tangerine", 0.7F, 1.0F, ConventionalBiomeTags.IS_PLAINS);
+        // Đợt 5 (Nether): lựu ở Rừng đỏ thẫm, linh chi ở Rừng kì dị, hoa tiêu ở Châu thổ đá bazan
+        nether("trees_pomegranate", Biomes.CRIMSON_FOREST);
+        nether("patch_lingzhi", Biomes.WARPED_FOREST);
+        nether("patch_sichuan_pepper", Biomes.BASALT_DELTAS);
         // Đợt 5: ổi ở xavan và rừng rậm, nghệ và hồ tiêu ở rừng rậm, lá lốt dưới tán rừng
         tree("guava", 0.9F, 2.0F, ConventionalBiomeTags.IS_SAVANNA);
         tree("guava", 0.8F, 2.0F, BiomeTags.IS_JUNGLE);
@@ -87,6 +93,11 @@ public class GardenDelight implements ModInitializer {
         BiomeModifications.addFeature(new ModBiomeModifiers.FDBiomeSelector(minTemp, maxTemp, biomes, null),
                 GenerationStep.Decoration.VEGETAL_DECORATION,
                 ResourceKey.create(Registries.PLACED_FEATURE, id("trees_" + kind)));
+    }
+
+    private static void nether(String placed, ResourceKey<Biome> biome) {
+        BiomeModifications.addFeature(BiomeSelectors.includeByKey(biome), GenerationStep.Decoration.VEGETAL_DECORATION,
+                ResourceKey.create(Registries.PLACED_FEATURE, id(placed)));
     }
 
     private static void wild(String placed, float minTemp, float maxTemp, TagKey<Biome> biomes) {

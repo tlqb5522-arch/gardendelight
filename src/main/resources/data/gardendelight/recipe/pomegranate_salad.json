@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:pomegranate_seeds",
+    "gardendelight:pomegranate_seeds",
+    "#c:foods/leafy_green",
+    "#c:crops/tomato",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "gardendelight:pomegranate_salad",
+    "count": 1
+  }
+}

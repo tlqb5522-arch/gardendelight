@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:sichuan_pepper_bag"
+  ],
+  "result": {
+    "id": "gardendelight:sichuan_peppercorns",
+    "count": 9
+  }
+}

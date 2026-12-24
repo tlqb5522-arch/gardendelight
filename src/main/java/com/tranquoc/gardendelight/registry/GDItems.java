@@ -185,6 +185,18 @@ public final class GDItems {
     public static final Item FRESH_PEPPERCORNS = seed("fresh_peppercorns", GDBlocks.PEPPER_VINE, hint("fresh_peppercorns", villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW))));
     public static final Item BLACK_PEPPER = register("black_pepper", Item::new, villager(new Item.Properties()));
 
+    // Đợt 5 (Nether): lựu, linh chi (bám cuống nấm khổng lồ), hoa tiêu (mọc trên đá bazan)
+    public static final Item POMEGRANATE_SAPLING = blockItem(GDBlocks.POMEGRANATE_SAPLING, hint("pomegranate_sapling", new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)));
+    public static final Item POMEGRANATE_LEAVES = blockItem(GDBlocks.POMEGRANATE_LEAVES, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item POMEGRANATE_CRATE = blockItem(GDBlocks.POMEGRANATE_CRATE, new Item.Properties());
+    public static final Item POMEGRANATE = register("pomegranate", Item::new, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item POMEGRANATE_SEEDS = register("pomegranate_seeds", Item::new, food(GDFoods.POMEGRANATE_SEEDS, FoodValues.ConsumableValues.FAST_FOOD).compostable(ContextIntProviders.COMPOSTABLE_LOW));
+    public static final Item LINGZHI_CRATE = blockItem(GDBlocks.LINGZHI_CRATE, new Item.Properties());
+    public static final Item LINGZHI = seed("lingzhi", GDBlocks.LINGZHI, hint("lingzhi", new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item DRIED_LINGZHI = register("dried_lingzhi", Item::new, new Item.Properties());
+    public static final Item SICHUAN_PEPPER_BAG = blockItem(GDBlocks.SICHUAN_PEPPER_BAG, new Item.Properties());
+    public static final Item SICHUAN_PEPPERCORNS = seed("sichuan_peppercorns", GDBlocks.SICHUAN_PEPPER_BUSH, hint("sichuan_peppercorns", villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW))));
+
     // Món ăn
     public static final Item BOILED_CASSAVA = register("boiled_cassava", Item::new, food(GDFoods.BOILED_CASSAVA, null));
     public static final Item CASSAVA_CAKE = register("cassava_cake", Item::new, food(GDFoods.CASSAVA_CAKE, null));
@@ -291,6 +303,28 @@ public final class GDItems {
     public static final Item LOLOT_SOUP = register("lolot_soup", props -> new ConsumableItem(props, true),
             bowl(GDFoods.LOLOT_SOUP, FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION));
     public static final Item LOLOT_OMELETTE = register("lolot_omelette", Item::new, food(GDFoods.LOLOT_OMELETTE, null));
+    public static final Item POMEGRANATE_JUICE = register("pomegranate_juice", props -> new ConsumableItem(props, true),
+            drink(GDFoods.POMEGRANATE_JUICE, GDFoods.POMEGRANATE_JUICE_DRINK));
+    public static final Item POMEGRANATE_JAM = register("pomegranate_jam", props -> new ConsumableItem(props, true),
+            food(GDFoods.POMEGRANATE_JAM, null).craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    public static final Item POMEGRANATE_CHE = register("pomegranate_che", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.POMEGRANATE_CHE, GDFoods.COMFORT_MEDIUM));
+    public static final Item POMEGRANATE_SALAD = register("pomegranate_salad", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.POMEGRANATE_SALAD, FoodValues.ConsumableValues.MIXED_SALAD));
+    public static final Item POMEGRANATE_GLAZED_PORK = register("pomegranate_glazed_pork", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.POMEGRANATE_GLAZED_PORK, FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION));
+    public static final Item LINGZHI_TEA = register("lingzhi_tea", props -> new ConsumableItem(props, true),
+            drink(GDFoods.LINGZHI_TEA, GDFoods.LINGZHI_TEA_DRINK));
+    public static final Item LINGZHI_CHICKEN_SOUP = register("lingzhi_chicken_soup", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.LINGZHI_CHICKEN_SOUP, GDFoods.LINGZHI_SOUP_EFFECT));
+    public static final Item DAN_DAN_NOODLES = register("dan_dan_noodles", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.DAN_DAN_NOODLES, FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION));
+    public static final Item SICHUAN_CHICKEN = register("sichuan_chicken", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.SICHUAN_CHICKEN, FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION));
+    public static final Item SICHUAN_HOTPOT = register("sichuan_hotpot", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.SICHUAN_HOTPOT, FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION));
+    public static final Item SICHUAN_SKEWER = register("sichuan_skewer", Item::new, food(GDFoods.SICHUAN_SKEWER, null).craftRemainder(Items.STICK));
+    public static final Item RAW_SICHUAN_SKEWER = register("raw_sichuan_skewer", Item::new, new Item.Properties());
 
     /** Dòng chú thích cách trồng dưới tên vật phẩm. */
     private static Item.Properties hint(String name, Item.Properties properties) {

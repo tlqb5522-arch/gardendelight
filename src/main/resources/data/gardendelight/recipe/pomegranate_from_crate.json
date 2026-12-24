@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:pomegranate_crate"
+  ],
+  "result": {
+    "id": "gardendelight:pomegranate",
+    "count": 9
+  }
+}

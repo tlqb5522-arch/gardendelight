@@ -4,9 +4,9 @@
   "decorators": [],
   "foliage_placer": {
     "type": "minecraft:blob_foliage_placer",
-    "height": 3,
+    "height": 2,
     "offset": 0,
-    "radius": 3
+    "radius": 2
   },
   "foliage_provider": {
     "id": "gardendelight:guava_leaves",

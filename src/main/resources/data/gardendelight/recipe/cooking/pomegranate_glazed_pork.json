@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "#c:foods/raw_pork",
+    "gardendelight:pomegranate_seeds",
+    "gardendelight:pomegranate_seeds",
+    "#c:crops/onion",
+    "gardendelight:black_pepper"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:pomegranate_glazed_pork",
+    "count": 1
+  }
+}

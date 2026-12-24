@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:lingzhi_crate"
+  ],
+  "result": {
+    "id": "gardendelight:lingzhi",
+    "count": 9
+  }
+}
