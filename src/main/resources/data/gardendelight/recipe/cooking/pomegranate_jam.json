@@ -1,0 +1,16 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "gardendelight:pomegranate_seeds",
+    "gardendelight:pomegranate_seeds",
+    "gardendelight:pomegranate_seeds",
+    "minecraft:sugar"
+  ],
+  "recipe_book_tab": "drinks",
+  "result": {
+    "id": "gardendelight:pomegranate_jam",
+    "count": 1
+  }
+}

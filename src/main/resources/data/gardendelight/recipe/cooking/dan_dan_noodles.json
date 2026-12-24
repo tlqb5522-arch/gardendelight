@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "#c:foods/pasta",
+    "#c:foods/raw_pork",
+    "gardendelight:sichuan_peppercorns",
+    "gardendelight:sesame_seeds",
+    "gardendelight:green_onion"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:dan_dan_noodles",
+    "count": 1
+  }
+}

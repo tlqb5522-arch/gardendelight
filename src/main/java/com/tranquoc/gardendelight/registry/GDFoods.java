@@ -126,6 +126,33 @@ public final class GDFoods {
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 300, 0)))
             .build();
 
+    // Đợt 5 (Nether)
+    public static final FoodProperties POMEGRANATE_SEEDS = food(2, 0.4F);
+    public static final FoodProperties POMEGRANATE_JUICE = food(3, 0.4F);
+    public static final FoodProperties POMEGRANATE_JAM = food(4, 0.4F);
+    public static final FoodProperties POMEGRANATE_CHE = food(8, 0.7F);
+    public static final FoodProperties POMEGRANATE_SALAD = food(8, 0.7F);
+    public static final FoodProperties POMEGRANATE_GLAZED_PORK = food(13, 0.8F);
+    public static final FoodProperties LINGZHI_CHICKEN_SOUP = food(12, 0.9F);
+    public static final FoodProperties DAN_DAN_NOODLES = food(14, 0.8F);
+    public static final FoodProperties SICHUAN_CHICKEN = food(12, 0.8F);
+    public static final FoodProperties SICHUAN_HOTPOT = food(16, 0.9F);
+    public static final FoodProperties SICHUAN_SKEWER = food(7, 0.7F);
+    public static final FoodProperties LINGZHI_TEA = new FoodProperties.Builder().nutrition(1).saturationModifier(0.3F).alwaysEdible().build();
+
+    public static final Consumable POMEGRANATE_JUICE_DRINK = Consumables.defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 1200, 0)))
+            .build();
+    // Linh chi: bồi bổ — thêm tim Hấp thụ và Hồi phục.
+    public static final Consumable LINGZHI_TEA_DRINK = Consumables.defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0)))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.ABSORPTION, 2400, 0)))
+            .build();
+    public static final Consumable LINGZHI_SOUP_EFFECT = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.LONG_DURATION, 0, false, false)))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.ABSORPTION, 3600, 1)))
+            .build();
+
     // Chè ngọt ấm bụng: hiệu ứng Dễ chịu (Comfort) của Farmer's Delight
     public static final Consumable COMFORT_MEDIUM = Consumables.defaultFood()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION, 0, false, false)))

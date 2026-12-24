@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "gardendelight:raw_sichuan_skewer",
+  "result": {
+    "id": "gardendelight:sichuan_skewer"
+  }
+}

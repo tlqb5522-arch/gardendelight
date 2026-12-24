@@ -1,0 +1,15 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    "gardendelight:pomegranate"
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 3,
+        "id": "gardendelight:pomegranate_seeds"
+      }
+    }
+  ],
+  "tool": "#c:tools/knife"
+}

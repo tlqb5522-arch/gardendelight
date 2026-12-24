@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:pomegranate_seeds",
+    "gardendelight:pomegranate_seeds",
+    "gardendelight:pomegranate_seeds",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "gardendelight:pomegranate_juice",
+    "count": 1
+  }
+}

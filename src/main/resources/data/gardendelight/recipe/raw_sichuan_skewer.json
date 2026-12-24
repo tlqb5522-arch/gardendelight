@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:foods/raw_pork",
+    "gardendelight:sichuan_peppercorns",
+    "#c:crops/onion",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "gardendelight:raw_sichuan_skewer",
+    "count": 2
+  }
+}

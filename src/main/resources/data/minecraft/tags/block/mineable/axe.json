@@ -20,6 +20,9 @@
     "gardendelight:guava_crate",
     "gardendelight:turmeric_crate",
     "gardendelight:lolot_crate",
-    "gardendelight:pepper_vine"
+    "gardendelight:pepper_vine",
+    "gardendelight:pomegranate_crate",
+    "gardendelight:lingzhi_crate",
+    "gardendelight:lingzhi"
   ]
 }

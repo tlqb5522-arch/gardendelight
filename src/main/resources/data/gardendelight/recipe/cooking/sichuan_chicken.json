@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "#c:foods/raw_chicken",
+    "gardendelight:sichuan_peppercorns",
+    "gardendelight:sichuan_peppercorns",
+    "#gardendelight:garlic_or_onion",
+    "gardendelight:green_onion"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:sichuan_chicken",
+    "count": 1
+  }
+}

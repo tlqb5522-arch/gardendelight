@@ -7,9 +7,12 @@ import com.tranquoc.gardendelight.block.BananaStalkBlock;
 import com.tranquoc.gardendelight.block.FruitLeavesBlock;
 import com.tranquoc.gardendelight.block.GardenCropBlock;
 import com.tranquoc.gardendelight.block.HangingFruitBlock;
+import com.tranquoc.gardendelight.block.LingzhiBlock;
 import com.tranquoc.gardendelight.block.LotusBlock;
+import com.tranquoc.gardendelight.block.NetherSaplingBlock;
 import com.tranquoc.gardendelight.block.PepperVineBlock;
 import com.tranquoc.gardendelight.block.ShadeCropBlock;
+import com.tranquoc.gardendelight.block.SichuanPepperBushBlock;
 import com.tranquoc.gardendelight.block.HerbCropBlock;
 import com.tranquoc.gardendelight.block.TallCaneCropBlock;
 import com.tranquoc.gardendelight.block.TeaCupBlock;
@@ -109,6 +112,19 @@ public final class GDBlocks {
     public static final Block LOLOT_CROP = register("lolot_crop", p -> new ShadeCropBlock(() -> GDItems.LOLOT_LEAF, () -> GDItems.LOLOT_LEAF, p),
             BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT));
     public static final Block LOLOT_CRATE = crate("lolot_crate");
+    // Đợt 5 (Nether): lựu, linh chi, hoa tiêu
+    public static final Block POMEGRANATE_LEAVES = register("pomegranate_leaves", p -> new FruitLeavesBlock(() -> GDItems.POMEGRANATE, FruitLeavesBlock.Hang.NONE, null, p),
+            BlockBehaviour.Properties.of().mapColor(MapColor.WARPED_NYLIUM).strength(0.2F).randomTicks().sound(net.minecraft.world.level.block.SoundType.GRASS).noOcclusion()
+                    .isSuffocating((state, level, pos) -> false).isRedstoneConductor((state, level, pos) -> false).pushReaction(PushReaction.POPPED));
+    public static final Block POMEGRANATE_SAPLING = register("pomegranate_sapling", p -> new NetherSaplingBlock(grower("pomegranate"), p), saplingProperties());
+    public static final Block POMEGRANATE_CRATE = crate("pomegranate_crate");
+    public static final Block LINGZHI = register("lingzhi", p -> new LingzhiBlock(() -> GDItems.LINGZHI, p),
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.3F).sound(net.minecraft.world.level.block.SoundType.FUNGUS).noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
+    public static final Block LINGZHI_CRATE = crate("lingzhi_crate");
+    public static final Block SICHUAN_PEPPER_BUSH = register("sichuan_pepper_bush", p -> new SichuanPepperBushBlock(() -> GDItems.SICHUAN_PEPPERCORNS, p),
+            BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).sound(net.minecraft.world.level.block.SoundType.SWEET_BERRY_BUSH).noCollision().noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
+    public static final Block SICHUAN_PEPPER_BAG = register("sichuan_pepper_bag", Block::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.white()));
     public static final Block BANANA_STALK = register("banana_stalk", BananaStalkBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT).sound(net.minecraft.world.level.block.SoundType.GRASS));
     public static final Block BANANA_CANOPY = register("banana_canopy", BananaCanopyBlock::new,
@@ -186,11 +202,17 @@ public final class GDBlocks {
 
     /** Cây non: mọc thành cây theo feature gardendelight:sapling/<loại>_tree (thấp hơn cây mọc tự nhiên một chút, với tới quả). */
     private static Block sapling(String kind) {
+        return register(kind + "_sapling", p -> new SaplingBlock(grower(kind), p), saplingProperties());
+    }
+
+    private static TreeGrower grower(String kind) {
         ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> tree =
                 ResourceKey.create(Registries.FEATURE, GardenDelight.id("sapling/" + kind + "_tree"));
-        TreeGrower grower = new TreeGrower("gardendelight_" + kind, WeightedList.of(tree), WeightedList.of(), WeightedList.of(), tree);
-        return register(kind + "_sapling", p -> new SaplingBlock(grower, p),
-                BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(net.minecraft.world.level.block.SoundType.GRASS).pushReaction(PushReaction.POPPED));
+        return new TreeGrower("gardendelight_" + kind, WeightedList.of(tree), WeightedList.of(), WeightedList.of(), tree);
+    }
+
+    private static BlockBehaviour.Properties saplingProperties() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(net.minecraft.world.level.block.SoundType.GRASS).pushReaction(PushReaction.POPPED);
     }
 
     private static Block crate(String name) {
