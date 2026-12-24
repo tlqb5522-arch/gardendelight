@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:guava",
+    "gardendelight:guava",
+    "minecraft:ice",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "gardendelight:guava_popsicle",
+    "count": 1
+  }
+}

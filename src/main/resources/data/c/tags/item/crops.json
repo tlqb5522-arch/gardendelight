@@ -22,6 +22,9 @@
     "#c:crops/tea",
     "#c:crops/mung_bean",
     "#c:crops/sesame",
-    "#c:crops/sugar_cane"
+    "#c:crops/sugar_cane",
+    "#c:crops/turmeric",
+    "#c:crops/lolot",
+    "#c:crops/black_pepper"
   ]
 }

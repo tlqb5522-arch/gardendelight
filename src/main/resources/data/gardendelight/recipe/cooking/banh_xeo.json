@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "farmersdelight:rice",
+    "gardendelight:turmeric_powder",
+    "#c:foods/raw_pork",
+    "#minecraft:eggs",
+    "gardendelight:mung_beans"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:banh_xeo",
+    "count": 1
+  }
+}

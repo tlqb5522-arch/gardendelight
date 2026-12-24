@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:guava"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.guava_feast.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.guava_feast.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gardendelight:guava_with_pepper_salt"
+          },
+          {
+            "items": "gardendelight:guava_tart"
+          },
+          {
+            "items": "gardendelight:guava_salad"
+          },
+          {
+            "items": "gardendelight:guava_glazed_chicken"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "gardendelight:leaf_fruit"
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:black_pepper_bag"
+  ],
+  "result": {
+    "id": "gardendelight:black_pepper",
+    "count": 9
+  }
+}

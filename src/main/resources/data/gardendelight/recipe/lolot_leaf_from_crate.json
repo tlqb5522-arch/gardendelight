@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:lolot_crate"
+  ],
+  "result": {
+    "id": "gardendelight:lolot_leaf",
+    "count": 9
+  }
+}

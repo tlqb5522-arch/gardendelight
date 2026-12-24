@@ -42,6 +42,9 @@
           },
           {
             "items": "gardendelight:dragon_fruit"
+          },
+          {
+            "items": "gardendelight:guava"
           }
         ]
       }

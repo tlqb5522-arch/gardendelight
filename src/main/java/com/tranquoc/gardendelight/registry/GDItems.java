@@ -4,10 +4,12 @@ import com.tranquoc.gardendelight.GardenDelight;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.food.VillagerFood;
@@ -17,6 +19,7 @@ import net.minecraft.world.item.PlaceOnFluidBlockItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import vectorwing.farmersdelight.common.FoodValues;
@@ -165,6 +168,23 @@ public final class GDItems {
     public static final Item LOTUS_ROOT = register("lotus_root", Item::new, villager(food(GDFoods.LOTUS_ROOT, null).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
     public static final Item LOTUS_TEA = register("lotus_tea", Item::new, villager(new Item.Properties()));
 
+    // Đợt 5 (Overworld): ổi, hồ tiêu (trồng vào thân cây), nghệ, lá lốt (ưa râm)
+    public static final Item GUAVA_SAPLING = blockItem(GDBlocks.GUAVA_SAPLING, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item GUAVA_LEAVES = blockItem(GDBlocks.GUAVA_LEAVES, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item GUAVA_CRATE = blockItem(GDBlocks.GUAVA_CRATE, new Item.Properties());
+    public static final Item GUAVA = register("guava", Item::new, villager(food(GDFoods.GUAVA, null).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item GUAVA_SLICES = register("guava_slices", Item::new, food(GDFoods.GUAVA_SLICES, FoodValues.ConsumableValues.FAST_FOOD).compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item WILD_TURMERIC = blockItem(GDBlocks.WILD_TURMERIC, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item TURMERIC_CRATE = blockItem(GDBlocks.TURMERIC_CRATE, new Item.Properties());
+    public static final Item TURMERIC = seed("turmeric", GDBlocks.TURMERIC_CROP, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item TURMERIC_POWDER = register("turmeric_powder", Item::new, new Item.Properties());
+    public static final Item WILD_LOLOT = blockItem(GDBlocks.WILD_LOLOT, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item LOLOT_CRATE = blockItem(GDBlocks.LOLOT_CRATE, new Item.Properties());
+    public static final Item LOLOT_LEAF = seed("lolot_leaf", GDBlocks.LOLOT_CROP, hint("lolot_leaf", villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM))));
+    public static final Item BLACK_PEPPER_BAG = blockItem(GDBlocks.BLACK_PEPPER_BAG, new Item.Properties());
+    public static final Item FRESH_PEPPERCORNS = seed("fresh_peppercorns", GDBlocks.PEPPER_VINE, hint("fresh_peppercorns", villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW))));
+    public static final Item BLACK_PEPPER = register("black_pepper", Item::new, villager(new Item.Properties()));
+
     // Món ăn
     public static final Item BOILED_CASSAVA = register("boiled_cassava", Item::new, food(GDFoods.BOILED_CASSAVA, null));
     public static final Item CASSAVA_CAKE = register("cassava_cake", Item::new, food(GDFoods.CASSAVA_CAKE, null));
@@ -239,6 +259,44 @@ public final class GDItems {
     public static final Item FRESH_SPRING_ROLLS = register("fresh_spring_rolls", Item::new, food(GDFoods.FRESH_SPRING_ROLLS, null));
     public static final Item GREEN_ONION_OMELETTE = register("green_onion_omelette", Item::new, food(GDFoods.GREEN_ONION_OMELETTE, null));
     public static final Item SESAME_CANDY = register("sesame_candy", Item::new, food(GDFoods.SESAME_CANDY, FoodValues.ConsumableValues.FAST_FOOD));
+
+    // Đợt 5
+    public static final Item GUAVA_WITH_PEPPER_SALT = register("guava_with_pepper_salt", Item::new, food(GDFoods.GUAVA_WITH_PEPPER_SALT, FoodValues.ConsumableValues.FAST_FOOD));
+    public static final Item DRIED_GUAVA = register("dried_guava", Item::new, food(GDFoods.DRIED_GUAVA, FoodValues.ConsumableValues.FAST_FOOD));
+    public static final Item GUAVA_TART = register("guava_tart", Item::new, food(GDFoods.GUAVA_TART, null));
+    public static final Item GUAVA_POPSICLE = register("guava_popsicle", Item::new, food(GDFoods.GUAVA_POPSICLE, GDFoods.GUAVA_POPSICLE_COLD).craftRemainder(Items.STICK));
+    public static final Item GUAVA_JAM = register("guava_jam", props -> new ConsumableItem(props, true),
+            food(GDFoods.GUAVA_JAM, null).craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    public static final Item GUAVA_JUICE = register("guava_juice", props -> new ConsumableItem(props, true),
+            drink(GDFoods.GUAVA_JUICE, GDFoods.GUAVA_JUICE_DRINK));
+    public static final Item GUAVA_SMOOTHIE = register("guava_smoothie", props -> new ConsumableItem(props, true),
+            drink(GDFoods.GUAVA_SMOOTHIE, GDFoods.GUAVA_SMOOTHIE_DRINK));
+    public static final Item GUAVA_LEAF_TEA = register("guava_leaf_tea", props -> new ConsumableItem(props, true),
+            drink(GDFoods.GUAVA_LEAF_TEA, GDFoods.GUAVA_LEAF_TEA_DRINK));
+    public static final Item GUAVA_SALAD = register("guava_salad", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.GUAVA_SALAD, FoodValues.ConsumableValues.MIXED_SALAD));
+    public static final Item GUAVA_GLAZED_CHICKEN = register("guava_glazed_chicken", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.GUAVA_GLAZED_CHICKEN, FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION));
+    public static final Item BLACK_PEPPER_BEEF = register("black_pepper_beef", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.BLACK_PEPPER_BEEF, FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION));
+    public static final Item BRAISED_PEPPER_FISH = register("braised_pepper_fish", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.BRAISED_PEPPER_FISH, FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION));
+    public static final Item TURMERIC_CHICKEN_CURRY = register("turmeric_chicken_curry", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.TURMERIC_CHICKEN_CURRY, FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION));
+    public static final Item BANH_XEO = register("banh_xeo", Item::new, food(GDFoods.BANH_XEO, null));
+    public static final Item GOLDEN_MILK = register("golden_milk", props -> new ConsumableItem(props, true),
+            drink(GDFoods.GOLDEN_MILK, GDFoods.GOLDEN_MILK_DRINK));
+    public static final Item RAW_BEEF_IN_LOLOT = register("raw_beef_in_lolot", Item::new, new Item.Properties());
+    public static final Item BEEF_IN_LOLOT = register("beef_in_lolot", Item::new, food(GDFoods.BEEF_IN_LOLOT, null));
+    public static final Item LOLOT_SOUP = register("lolot_soup", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.LOLOT_SOUP, FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION));
+    public static final Item LOLOT_OMELETTE = register("lolot_omelette", Item::new, food(GDFoods.LOLOT_OMELETTE, null));
+
+    /** Dòng chú thích cách trồng dưới tên vật phẩm. */
+    private static Item.Properties hint(String name, Item.Properties properties) {
+        return properties.component(DataComponents.LORE, new ItemLore(List.of(
+                Component.translatable("tooltip.gardendelight." + name).withStyle(style -> style.withItalic(false).withColor(ChatFormatting.GRAY)))));
+    }
 
     private static Item.Properties villager(Item.Properties properties) {
         return properties.component(DataComponents.VILLAGER_FOOD, new VillagerFood(1));

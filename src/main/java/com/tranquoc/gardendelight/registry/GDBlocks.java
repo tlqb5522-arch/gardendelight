@@ -8,6 +8,8 @@ import com.tranquoc.gardendelight.block.FruitLeavesBlock;
 import com.tranquoc.gardendelight.block.GardenCropBlock;
 import com.tranquoc.gardendelight.block.HangingFruitBlock;
 import com.tranquoc.gardendelight.block.LotusBlock;
+import com.tranquoc.gardendelight.block.PepperVineBlock;
+import com.tranquoc.gardendelight.block.ShadeCropBlock;
 import com.tranquoc.gardendelight.block.HerbCropBlock;
 import com.tranquoc.gardendelight.block.TallCaneCropBlock;
 import com.tranquoc.gardendelight.block.TeaCupBlock;
@@ -94,6 +96,19 @@ public final class GDBlocks {
     public static final Block DRAGON_FRUIT_CROP = vine("dragon_fruit_crop", () -> GDItems.DRAGON_FRUIT_CUTTING, () -> GDItems.DRAGON_FRUIT);
     public static final Block LOTUS = register("lotus", LotusBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instabreak().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.LILY_PAD).noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
+    // Đợt 5 (Overworld): ổi, hồ tiêu, nghệ, lá lốt
+    public static final Block GUAVA_LEAVES = leaves("guava_leaves", () -> GDItems.GUAVA, FruitLeavesBlock.Hang.NONE, null);
+    public static final Block GUAVA_SAPLING = sapling("guava");
+    public static final Block GUAVA_CRATE = crate("guava_crate");
+    public static final Block PEPPER_VINE = register("pepper_vine", p -> new PepperVineBlock(() -> GDItems.FRESH_PEPPERCORNS, p),
+            BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.VINE).noCollision().noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
+    public static final Block BLACK_PEPPER_BAG = register("black_pepper_bag", Block::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.white()));
+    public static final Block TURMERIC_CROP = crop("turmeric_crop", () -> GDItems.TURMERIC);
+    public static final Block TURMERIC_CRATE = crate("turmeric_crate");
+    public static final Block LOLOT_CROP = register("lolot_crop", p -> new ShadeCropBlock(() -> GDItems.LOLOT_LEAF, () -> GDItems.LOLOT_LEAF, p),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT));
+    public static final Block LOLOT_CRATE = crate("lolot_crate");
     public static final Block BANANA_STALK = register("banana_stalk", BananaStalkBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS));
     public static final Block BANANA_CANOPY = register("banana_canopy", BananaCanopyBlock::new,
@@ -123,6 +138,9 @@ public final class GDBlocks {
     public static final Block WILD_TEA = wild("wild_tea", MobEffects.HASTE, 6);
     public static final Block WILD_DRAGON_FRUIT = wild("wild_dragon_fruit", MobEffects.FIRE_RESISTANCE, 6);
     public static final Block WILD_SESAME = wild("wild_sesame", MobEffects.SATURATION, 6);
+
+    public static final Block WILD_TURMERIC = wild("wild_turmeric", MobEffects.REGENERATION, 6);
+    public static final Block WILD_LOLOT = wild("wild_lolot", MobEffects.NIGHT_VISION, 6);
 
     // Thùng và bao
     public static final Block CASSAVA_CRATE = crate("cassava_crate");

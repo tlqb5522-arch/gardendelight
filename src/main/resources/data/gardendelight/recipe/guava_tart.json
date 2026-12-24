@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "farmersdelight:pie_crust",
+    "gardendelight:guava",
+    "gardendelight:guava",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "gardendelight:guava_tart",
+    "count": 1
+  }
+}

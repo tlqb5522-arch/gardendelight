@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "#c:foods/raw_chicken",
+    "gardendelight:guava",
+    "gardendelight:guava",
+    "#c:crops/onion",
+    "gardendelight:black_pepper"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:guava_glazed_chicken",
+    "count": 1
+  }
+}

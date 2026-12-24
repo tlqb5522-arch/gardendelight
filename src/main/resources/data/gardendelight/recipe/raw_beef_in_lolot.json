@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "farmersdelight:minced_beef",
+    "gardendelight:lolot_leaf",
+    "gardendelight:lolot_leaf",
+    "gardendelight:black_pepper"
+  ],
+  "result": {
+    "id": "gardendelight:raw_beef_in_lolot",
+    "count": 2
+  }
+}

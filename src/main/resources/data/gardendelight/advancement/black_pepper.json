@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:black_pepper"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.black_pepper.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.black_pepper.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gardendelight:black_pepper"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "gardendelight:planted_five"
+}

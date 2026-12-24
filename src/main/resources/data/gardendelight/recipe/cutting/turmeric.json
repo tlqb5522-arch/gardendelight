@@ -1,0 +1,15 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    "gardendelight:turmeric"
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 2,
+        "id": "gardendelight:turmeric_powder"
+      }
+    }
+  ],
+  "tool": "#c:tools/knife"
+}
