@@ -1,0 +1,145 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "gardendelight:block/hanging_guava_stage1",
+    "fruit": "gardendelight:block/hanging_guava_stage1"
+  },
+  "elements": [
+    {
+      "from": [
+        6.0,
+        9,
+        6.0
+      ],
+      "to": [
+        10.0,
+        14,
+        10.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            7,
+            0,
+            11,
+            4
+          ],
+          "texture": "#fruit"
+        },
+        "down": {
+          "uv": [
+            7,
+            6,
+            11,
+            10
+          ],
+          "texture": "#fruit"
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            4,
+            5
+          ],
+          "texture": "#fruit"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            4,
+            5
+          ],
+          "texture": "#fruit"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            4,
+            5
+          ],
+          "texture": "#fruit"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            4,
+            5
+          ],
+          "texture": "#fruit"
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        14,
+        7.5
+      ],
+      "to": [
+        8.5,
+        16,
+        8.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            14,
+            0,
+            15,
+            1
+          ],
+          "texture": "#fruit"
+        },
+        "down": {
+          "uv": [
+            14,
+            0,
+            15,
+            1
+          ],
+          "texture": "#fruit"
+        },
+        "north": {
+          "uv": [
+            14,
+            0,
+            15,
+            2
+          ],
+          "texture": "#fruit"
+        },
+        "south": {
+          "uv": [
+            14,
+            0,
+            15,
+            2
+          ],
+          "texture": "#fruit"
+        },
+        "east": {
+          "uv": [
+            14,
+            0,
+            15,
+            2
+          ],
+          "texture": "#fruit"
+        },
+        "west": {
+          "uv": [
+            14,
+            0,
+            15,
+            2
+          ],
+          "texture": "#fruit"
+        }
+      }
+    }
+  ]
+}

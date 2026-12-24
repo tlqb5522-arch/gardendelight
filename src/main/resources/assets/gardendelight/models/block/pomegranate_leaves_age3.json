@@ -1,7 +1,13 @@
 {
-  "parent": "minecraft:block/leaves",
+  "parent": "minecraft:block/cube",
   "render_type": "minecraft:cutout",
   "textures": {
-    "all": "gardendelight:block/pomegranate_leaves_stage3"
+    "particle": "gardendelight:block/pomegranate_leaves_stage0",
+    "down": "gardendelight:block/pomegranate_leaves_stage1",
+    "up": "gardendelight:block/pomegranate_leaves_stage0",
+    "north": "gardendelight:block/pomegranate_leaves_stage0",
+    "south": "gardendelight:block/pomegranate_leaves_stage0",
+    "east": "gardendelight:block/pomegranate_leaves_stage0",
+    "west": "gardendelight:block/pomegranate_leaves_stage0"
   }
 }

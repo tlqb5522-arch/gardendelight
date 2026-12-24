@@ -1,7 +1,13 @@
 {
-  "parent": "minecraft:block/leaves",
+  "parent": "minecraft:block/cube",
   "render_type": "minecraft:cutout",
   "textures": {
-    "all": "gardendelight:block/pomelo_leaves_stage1"
+    "particle": "gardendelight:block/pomelo_leaves_stage0",
+    "down": "gardendelight:block/pomelo_leaves_stage1",
+    "up": "gardendelight:block/pomelo_leaves_stage0",
+    "north": "gardendelight:block/pomelo_leaves_stage0",
+    "south": "gardendelight:block/pomelo_leaves_stage0",
+    "east": "gardendelight:block/pomelo_leaves_stage0",
+    "west": "gardendelight:block/pomelo_leaves_stage0"
   }
 }

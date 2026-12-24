@@ -1,12 +1,29 @@
 {
   "type": "minecraft:tree",
   "below_trunk_provider": "minecraft:soil_beneath_tree",
-  "decorators": [],
+  "decorators": [
+    {
+      "type": "minecraft:attached_to_leaves",
+      "block_provider": {
+        "id": "gardendelight:hanging_longan",
+        "properties": {
+          "age": "2"
+        }
+      },
+      "directions": [
+        "down"
+      ],
+      "exclusion_radius_xz": 1,
+      "exclusion_radius_y": 0,
+      "probability": 0.14,
+      "required_empty_blocks": 1
+    }
+  ],
   "foliage_placer": {
     "type": "minecraft:blob_foliage_placer",
-    "height": 3,
+    "height": 2,
     "offset": 0,
-    "radius": 3
+    "radius": 2
   },
   "foliage_provider": {
     "id": "gardendelight:longan_leaves",

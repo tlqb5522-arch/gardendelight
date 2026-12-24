@@ -1,7 +1,13 @@
 {
-  "parent": "minecraft:block/leaves",
+  "parent": "minecraft:block/cube",
   "render_type": "minecraft:cutout",
   "textures": {
-    "all": "gardendelight:block/longan_leaves_stage1"
+    "particle": "gardendelight:block/longan_leaves_stage0",
+    "down": "gardendelight:block/longan_leaves_stage1",
+    "up": "gardendelight:block/longan_leaves_stage0",
+    "north": "gardendelight:block/longan_leaves_stage0",
+    "south": "gardendelight:block/longan_leaves_stage0",
+    "east": "gardendelight:block/longan_leaves_stage0",
+    "west": "gardendelight:block/longan_leaves_stage0"
   }
 }

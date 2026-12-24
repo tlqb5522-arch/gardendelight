@@ -197,6 +197,9 @@ public final class GDItems {
     public static final Item SICHUAN_PEPPER_BAG = blockItem(GDBlocks.SICHUAN_PEPPER_BAG, new Item.Properties());
     public static final Item SICHUAN_PEPPERCORNS = seed("sichuan_peppercorns", GDBlocks.SICHUAN_PEPPER_BUSH, hint("sichuan_peppercorns", villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW))));
 
+    // Quả tự rụng có 30% bị hỏng, chỉ để ủ phân
+    public static final Item ROTTEN_FRUIT = register("rotten_fruit", Item::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH));
+
     // Món ăn
     public static final Item BOILED_CASSAVA = register("boiled_cassava", Item::new, food(GDFoods.BOILED_CASSAVA, null));
     public static final Item CASSAVA_CAKE = register("cassava_cake", Item::new, food(GDFoods.CASSAVA_CAKE, null));

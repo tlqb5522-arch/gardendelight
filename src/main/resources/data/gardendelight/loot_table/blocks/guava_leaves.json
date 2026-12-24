@@ -86,32 +86,6 @@
         }
       ],
       "rolls": 1
-    },
-    {
-      "condition": {
-        "type": "minecraft:match_block",
-        "blocks": "gardendelight:guava_leaves",
-        "state": {
-          "age": "3"
-        }
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "gardendelight:guava",
-          "modifier": [
-            {
-              "type": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 2,
-                "min": 1
-              }
-            }
-          ]
-        }
-      ],
-      "rolls": 1
     }
   ]
 }

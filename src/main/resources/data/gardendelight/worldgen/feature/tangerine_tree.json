@@ -1,7 +1,24 @@
 {
   "type": "minecraft:tree",
   "below_trunk_provider": "minecraft:soil_beneath_tree",
-  "decorators": [],
+  "decorators": [
+    {
+      "type": "minecraft:attached_to_leaves",
+      "block_provider": {
+        "id": "gardendelight:hanging_tangerine",
+        "properties": {
+          "age": "2"
+        }
+      },
+      "directions": [
+        "down"
+      ],
+      "exclusion_radius_xz": 1,
+      "exclusion_radius_y": 0,
+      "probability": 0.14,
+      "required_empty_blocks": 1
+    }
+  ],
   "foliage_placer": {
     "type": "minecraft:blob_foliage_placer",
     "height": 2,
@@ -23,8 +40,8 @@
   },
   "trunk_placer": {
     "type": "minecraft:straight_trunk_placer",
-    "base_height": 2,
-    "height_rand_a": 1,
+    "base_height": 4,
+    "height_rand_a": 0,
     "height_rand_b": 0
   },
   "trunk_provider": {
