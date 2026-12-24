@@ -1,0 +1,21 @@
+{
+  "values": [
+    "#gardendelight:green_fruits",
+    "gardendelight:guava",
+    "gardendelight:guava_slices",
+    "gardendelight:strawberry",
+    "gardendelight:pomelo_segment",
+    {
+      "id": "#c:foods/fruits/mango",
+      "required": false
+    },
+    {
+      "id": "#c:foods/fruits/pineapple",
+      "required": false
+    },
+    {
+      "id": "#gardendelight:pineapple_slices",
+      "required": false
+    }
+  ]
+}

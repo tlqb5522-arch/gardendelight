@@ -1,0 +1,117 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "gardendelight:block/mixing_bowl"
+      }
+    },
+    {
+      "when": {
+        "fruits": "1|2|3|4",
+        "seasoning": "none"
+      },
+      "apply": {
+        "model": "gardendelight:block/mixing_bowl_fruit1_none"
+      }
+    },
+    {
+      "when": {
+        "fruits": "2|3|4",
+        "seasoning": "none"
+      },
+      "apply": {
+        "model": "gardendelight:block/mixing_bowl_fruit2_none"
+      }
+    },
+    {
+      "when": {
+        "fruits": "3|4",
+        "seasoning": "none"
+      },
+      "apply": {
+        "model": "gardendelight:block/mixing_bowl_fruit3_none"
+      }
+    },
+    {
+      "when": {
+        "fruits": "4",
+        "seasoning": "none"
+      },
+      "apply": {
+        "model": "gardendelight:block/mixing_bowl_fruit4_none"
+      }
+    },
+    {
+      "when": {
+        "fruits": "1|2|3|4",
+        "seasoning": "pepper"
+      },
+      "apply": {
+        "model": "gardendelight:block/mixing_bowl_fruit1_pepper"
+      }
+    },
+    {
+      "when": {
+        "fruits": "2|3|4",
+        "seasoning": "pepper"
+      },
+      "apply": {
+        "model": "gardendelight:block/mixing_bowl_fruit2_pepper"
+      }
+    },
+    {
+      "when": {
+        "fruits": "3|4",
+        "seasoning": "pepper"
+      },
+      "apply": {
+        "model": "gardendelight:block/mixing_bowl_fruit3_pepper"
+      }
+    },
+    {
+      "when": {
+        "fruits": "4",
+        "seasoning": "pepper"
+      },
+      "apply": {
+        "model": "gardendelight:block/mixing_bowl_fruit4_pepper"
+      }
+    },
+    {
+      "when": {
+        "fruits": "1|2|3|4",
+        "seasoning": "chili"
+      },
+      "apply": {
+        "model": "gardendelight:block/mixing_bowl_fruit1_chili"
+      }
+    },
+    {
+      "when": {
+        "fruits": "2|3|4",
+        "seasoning": "chili"
+      },
+      "apply": {
+        "model": "gardendelight:block/mixing_bowl_fruit2_chili"
+      }
+    },
+    {
+      "when": {
+        "fruits": "3|4",
+        "seasoning": "chili"
+      },
+      "apply": {
+        "model": "gardendelight:block/mixing_bowl_fruit3_chili"
+      }
+    },
+    {
+      "when": {
+        "fruits": "4",
+        "seasoning": "chili"
+      },
+      "apply": {
+        "model": "gardendelight:block/mixing_bowl_fruit4_chili"
+      }
+    }
+  ]
+}

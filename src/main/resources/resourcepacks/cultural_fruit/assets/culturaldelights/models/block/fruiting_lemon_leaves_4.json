@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/cube",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "culturaldelights:block/lemon_leaves",
+    "down": "culturaldelights:block/fruiting_lemon_leaves_0",
+    "up": "culturaldelights:block/lemon_leaves",
+    "north": "culturaldelights:block/lemon_leaves",
+    "south": "culturaldelights:block/lemon_leaves",
+    "east": "culturaldelights:block/lemon_leaves",
+    "west": "culturaldelights:block/lemon_leaves"
+  }
+}

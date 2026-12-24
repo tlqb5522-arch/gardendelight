@@ -200,6 +200,10 @@ public final class GDItems {
     // Quả hái lúc còn xanh
     public static final Item GREEN_GUAVA = register("green_guava", Item::new, hint("green_fruit", food(GDFoods.GREEN_GUAVA, null).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
     public static final Item YOUNG_JACKFRUIT = register("young_jackfruit", Item::new, hint("green_fruit", new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    // Muối chấm: tiêu hoặc ớt trộn với muối
+    public static final Item PEPPER_SALT = register("pepper_salt", Item::new, new Item.Properties());
+    public static final Item CHILI_SALT = register("chili_salt", Item::new, new Item.Properties());
+    public static final Item MIXING_BOWL = blockItem(GDBlocks.MIXING_BOWL, hint("mixing_bowl", new Item.Properties()));
     // Quả tự rụng có 30% bị hỏng, chỉ để ủ phân
     public static final Item ROTTEN_FRUIT = register("rotten_fruit", Item::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH));
 
@@ -331,8 +335,12 @@ public final class GDItems {
             bowl(GDFoods.SICHUAN_HOTPOT, FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION));
     public static final Item SICHUAN_SKEWER = register("sichuan_skewer", Item::new, food(GDFoods.SICHUAN_SKEWER, null).craftRemainder(Items.STICK));
     public static final Item RAW_SICHUAN_SKEWER = register("raw_sichuan_skewer", Item::new, new Item.Properties());
-    public static final Item GREEN_FRUIT_WITH_PEPPER_SALT = register("green_fruit_with_pepper_salt", Item::new, food(GDFoods.GREEN_FRUIT_WITH_PEPPER_SALT, FoodValues.ConsumableValues.FAST_FOOD));
-    public static final Item GREEN_FRUIT_WITH_CHILI_SALT = register("green_fruit_with_chili_salt", Item::new, food(GDFoods.GREEN_FRUIT_WITH_CHILI_SALT, FoodValues.ConsumableValues.FAST_FOOD));
+    public static final Item GREEN_FRUIT_WITH_PEPPER_SALT = register("green_fruit_with_pepper_salt", props -> new ConsumableItem(props, true), food(GDFoods.GREEN_FRUIT_WITH_PEPPER_SALT, GDFoods.PEPPER_DIP));
+    public static final Item GREEN_FRUIT_WITH_CHILI_SALT = register("green_fruit_with_chili_salt", props -> new ConsumableItem(props, true), food(GDFoods.GREEN_FRUIT_WITH_CHILI_SALT, GDFoods.CHILI_DIP));
+    public static final Item PEPPER_SHAKEN_FRUIT = register("pepper_shaken_fruit", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.SHAKEN_FRUIT, GDFoods.shakenFruit(false, 1)));
+    public static final Item CHILI_SHAKEN_FRUIT = register("chili_shaken_fruit", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.SHAKEN_FRUIT, GDFoods.shakenFruit(true, 1)));
     public static final Item GREEN_FRUIT_SALAD = register("green_fruit_salad", props -> new ConsumableItem(props, true),
             bowl(GDFoods.GREEN_FRUIT_SALAD, FoodValues.ConsumableValues.MIXED_SALAD));
     public static final Item YOUNG_JACKFRUIT_SALAD = register("young_jackfruit_salad", props -> new ConsumableItem(props, true),

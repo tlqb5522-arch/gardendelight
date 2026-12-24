@@ -6,5 +6,6 @@ import net.fabricmc.api.ClientModInitializer;
 public class GardenDelightClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        com.tranquoc.gardendelight.GardenDelight.initDiegesis("com.tranquoc.gardendelight.client.diegesis.MixingBowlBehavior");
     }
 }

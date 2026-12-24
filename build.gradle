@@ -33,6 +33,17 @@ dependencies {
 
     // Farmer's Delight Refabricated: đặt jar 26.4 vào libs
     implementation files("libs/FarmersDelight-${project.fdrf_version}.jar")
+
+    // Diegesis (thư viện của Hands-on Delight) cho trạm tô trộn: chỉ cần để biên dịch, chép jar vào libs
+    compileOnly fileTree(dir: "libs", include: "*diegesis*.jar")
+    clientCompileOnly fileTree(dir: "libs", include: "*diegesis*.jar")
+}
+
+// Không có jar Diegesis trong libs thì vẫn build được, chỉ thiếu trạm tô trộn
+if (fileTree(dir: "libs", include: "*diegesis*.jar").isEmpty()) {
+    sourceSets.main.java.exclude "**/compat/diegesis/**"
+    sourceSets.client.java.exclude "**/client/diegesis/**"
+    logger.lifecycle("Thieu jar Diegesis trong libs: bo qua tram to tron")
 }
 
 processResources {

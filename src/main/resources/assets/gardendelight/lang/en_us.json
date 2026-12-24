@@ -321,5 +321,18 @@
   "item.gardendelight.green_fruit_with_chili_salt": "Green Fruit with Chili Salt",
   "item.gardendelight.green_fruit_salad": "Green Fruit Salad",
   "item.gardendelight.young_jackfruit_salad": "Young Jackfruit Salad",
-  "tooltip.gardendelight.green_fruit": "Cut with a knife while still green"
+  "tooltip.gardendelight.green_fruit": "Cut with a knife while still green",
+  "item.gardendelight.pepper_salt": "Pepper Salt",
+  "item.gardendelight.chili_salt": "Chili Salt",
+  "item.gardendelight.pepper_shaken_fruit": "Pepper Salt Shaken Fruit",
+  "item.gardendelight.chili_shaken_fruit": "Chili Salt Shaken Fruit",
+  "block.gardendelight.mixing_bowl": "Mixing Bowl",
+  "block.gardendelight.hanging_lemon": "Lemon",
+  "block.gardendelight.hanging_avocado": "Avocado",
+  "tooltip.gardendelight.mixing_bowl": "Add 2–4 fruits and pepper or chili salt, shake with an empty hand, serve with a bowl",
+  "tooltip.gardendelight.mixing_bowl.shake": "Hold and drag back and forth to shake",
+  "message.gardendelight.mixing_bowl.need": "Needs at least 2 fruits and pepper or chili salt",
+  "message.gardendelight.mixing_bowl.serve": "You need a bowl to serve this",
+  "advancements.gardendelight.shaken_fruit.title": "Shake It",
+  "advancements.gardendelight.shaken_fruit.description": "Make shaken fruit in the mixing bowl"
 }

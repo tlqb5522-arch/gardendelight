@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:any_mods_loaded",
+        "values": [
+          "expandeddelight",
+          "culturaldelights"
+        ]
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:black_pepper",
+    "minecraft:dried_kelp"
+  ],
+  "result": {
+    "id": "gardendelight:pepper_salt",
+    "count": 2
+  }
+}

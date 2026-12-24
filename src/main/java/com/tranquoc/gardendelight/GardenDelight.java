@@ -19,6 +19,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
+import org.slf4j.LoggerFactory;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import vectorwing.farmersdelight.common.registry.ModBiomeModifiers;
@@ -37,6 +38,8 @@ public class GardenDelight implements ModInitializer {
         GDBlocks.init();
         GDItems.init();
         com.tranquoc.gardendelight.compat.OceansCompost.init();
+        com.tranquoc.gardendelight.compat.CulturalFruits.init();
+        initDiegesis("com.tranquoc.gardendelight.compat.diegesis.MixingBowlStation");
         com.tranquoc.gardendelight.advancement.GDTriggers.init();
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(com.tranquoc.gardendelight.advancement.GDTriggers::onServerTick);
         net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register(com.tranquoc.gardendelight.block.LotusBlock::onUseBlock);
@@ -98,6 +101,16 @@ public class GardenDelight implements ModInitializer {
     private static void nether(String placed, ResourceKey<Biome> biome) {
         BiomeModifications.addFeature(BiomeSelectors.includeByKey(biome), GenerationStep.Decoration.VEGETAL_DECORATION,
                 ResourceKey.create(Registries.PLACED_FEATURE, id(placed)));
+    }
+
+    /** Gọi init() của lớp nối với Diegesis; không cài Diegesis, hoặc bản build không kèm phần đó, thì tô trộn dùng kiểu nhấn chuột thường. */
+    public static void initDiegesis(String className) {
+        if (!net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("diegesis")) return;
+        try {
+            Class.forName(className).getMethod("init").invoke(null);
+        } catch (ReflectiveOperationException | LinkageError e) {
+            LoggerFactory.getLogger("gardendelight").warn("Không nối được tô trộn với Diegesis", e);
+        }
     }
 
     private static void wild(String placed, float minTemp, float maxTemp, TagKey<Biome> biomes) {

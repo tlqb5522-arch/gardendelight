@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:black_pepper",
+    "#gardendelight:salt"
+  ],
+  "result": {
+    "id": "gardendelight:pepper_salt",
+    "count": 2
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "textures": {
+    "particle": "gardendelight:block/mixing_bowl_fruit_pepper",
+    "fruit": "gardendelight:block/mixing_bowl_fruit_pepper"
+  },
+  "elements": [
+    {
+      "from": [
+        9,
+        2,
+        8
+      ],
+      "to": [
+        12,
+        5,
+        11
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            9,
+            8,
+            12,
+            11
+          ],
+          "texture": "#fruit"
+        },
+        "down": {
+          "uv": [
+            9,
+            8,
+            12,
+            11
+          ],
+          "texture": "#fruit"
+        },
+        "north": {
+          "uv": [
+            9,
+            11,
+            12,
+            14
+          ],
+          "texture": "#fruit"
+        },
+        "south": {
+          "uv": [
+            9,
+            11,
+            12,
+            14
+          ],
+          "texture": "#fruit"
+        },
+        "east": {
+          "uv": [
+            8,
+            11,
+            11,
+            14
+          ],
+          "texture": "#fruit"
+        },
+        "west": {
+          "uv": [
+            8,
+            11,
+            11,
+            14
+          ],
+          "texture": "#fruit"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        2,
+        9
+      ],
+      "to": [
+        9,
+        5,
+        12
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            6,
+            9,
+            9,
+            12
+          ],
+          "texture": "#fruit"
+        },
+        "down": {
+          "uv": [
+            6,
+            9,
+            9,
+            12
+          ],
+          "texture": "#fruit"
+        },
+        "north": {
+          "uv": [
+            6,
+            11,
+            9,
+            14
+          ],
+          "texture": "#fruit"
+        },
+        "south": {
+          "uv": [
+            6,
+            11,
+            9,
+            14
+          ],
+          "texture": "#fruit"
+        },
+        "east": {
+          "uv": [
+            9,
+            11,
+            12,
+            14
+          ],
+          "texture": "#fruit"
+        },
+        "west": {
+          "uv": [
+            9,
+            11,
+            12,
+            14
+          ],
+          "texture": "#fruit"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        4,
+        9
+      ],
+      "to": [
+        10,
+        6,
+        11
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "texture": "#fruit"
+        },
+        "down": {
+          "uv": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "texture": "#fruit"
+        },
+        "north": {
+          "uv": [
+            8,
+            10,
+            10,
+            12
+          ],
+          "texture": "#fruit"
+        },
+        "south": {
+          "uv": [
+            8,
+            10,
+            10,
+            12
+          ],
+          "texture": "#fruit"
+        },
+        "east": {
+          "uv": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "texture": "#fruit"
+        },
+        "west": {
+          "uv": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "texture": "#fruit"
+        }
+      }
+    }
+  ]
+}

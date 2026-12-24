@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:dusts/salt",
+      "required": false
+    },
+    {
+      "id": "#c:salts",
+      "required": false
+    },
+    {
+      "id": "#c:foods/salt",
+      "required": false
+    }
+  ]
+}
