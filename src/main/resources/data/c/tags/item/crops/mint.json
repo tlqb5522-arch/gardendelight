@@ -1,5 +1,9 @@
 {
   "values": [
-    "gardendelight:mint"
+    "gardendelight:mint",
+    {
+      "id": "culturaldelights:mint",
+      "required": false
+    }
   ]
 }

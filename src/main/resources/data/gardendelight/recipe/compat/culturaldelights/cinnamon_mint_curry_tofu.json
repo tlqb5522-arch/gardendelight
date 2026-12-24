@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "culturaldelights"
+      ]
+    }
+  ],
+  "type": "farmersdelight:cooking",
+  "ingredients": [
+    "culturaldelights:cinnamon",
+    "gardendelight:mint",
+    "#c:crops/rice",
+    "culturaldelights:corn_cob",
+    "culturaldelights:tofu",
+    "#c:drinks/milk"
+  ],
+  "container": {
+    "id": "minecraft:bowl",
+    "count": 1
+  },
+  "result": {
+    "id": "culturaldelights:cinnamon_mint_curry",
+    "count": 1
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}

@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     "farmersdelight:cooked_rice",
-    "gardendelight:mint",
+    "#c:crops/mint",
     "gardendelight:perilla",
     "#c:foods/leafy_green",
     "#c:foods/cooked_pork"

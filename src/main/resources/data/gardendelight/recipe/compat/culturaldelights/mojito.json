@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "culturaldelights"
+      ]
+    }
+  ],
+  "type": "culturaldelights:aging",
+  "cooktime": 200,
+  "ingredients": [
+    "culturaldelights:rum",
+    "gardendelight:mint",
+    "minecraft:ice",
+    "minecraft:sugar",
+    "#c:fruits/lemon",
+    "#c:fruits/lemon"
+  ],
+  "temperature": "cold",
+  "container": "minecraft:glass_bottle",
+  "result": {
+    "id": "culturaldelights:mojito",
+    "count": 1
+  }
+}
