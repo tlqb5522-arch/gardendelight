@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#gardendelight:green_fruits",
+    "#gardendelight:green_fruits",
+    "#c:foods/cooked_pork",
+    "gardendelight:vietnamese_coriander",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "gardendelight:green_fruit_salad",
+    "count": 1
+  }
+}

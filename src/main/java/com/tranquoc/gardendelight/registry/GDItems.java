@@ -197,6 +197,9 @@ public final class GDItems {
     public static final Item SICHUAN_PEPPER_BAG = blockItem(GDBlocks.SICHUAN_PEPPER_BAG, new Item.Properties());
     public static final Item SICHUAN_PEPPERCORNS = seed("sichuan_peppercorns", GDBlocks.SICHUAN_PEPPER_BUSH, hint("sichuan_peppercorns", villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW))));
 
+    // Quả hái lúc còn xanh
+    public static final Item GREEN_GUAVA = register("green_guava", Item::new, hint("green_fruit", food(GDFoods.GREEN_GUAVA, null).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item YOUNG_JACKFRUIT = register("young_jackfruit", Item::new, hint("green_fruit", new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
     // Quả tự rụng có 30% bị hỏng, chỉ để ủ phân
     public static final Item ROTTEN_FRUIT = register("rotten_fruit", Item::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH));
 
@@ -328,6 +331,12 @@ public final class GDItems {
             bowl(GDFoods.SICHUAN_HOTPOT, FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION));
     public static final Item SICHUAN_SKEWER = register("sichuan_skewer", Item::new, food(GDFoods.SICHUAN_SKEWER, null).craftRemainder(Items.STICK));
     public static final Item RAW_SICHUAN_SKEWER = register("raw_sichuan_skewer", Item::new, new Item.Properties());
+    public static final Item GREEN_FRUIT_WITH_PEPPER_SALT = register("green_fruit_with_pepper_salt", Item::new, food(GDFoods.GREEN_FRUIT_WITH_PEPPER_SALT, FoodValues.ConsumableValues.FAST_FOOD));
+    public static final Item GREEN_FRUIT_WITH_CHILI_SALT = register("green_fruit_with_chili_salt", Item::new, food(GDFoods.GREEN_FRUIT_WITH_CHILI_SALT, FoodValues.ConsumableValues.FAST_FOOD));
+    public static final Item GREEN_FRUIT_SALAD = register("green_fruit_salad", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.GREEN_FRUIT_SALAD, FoodValues.ConsumableValues.MIXED_SALAD));
+    public static final Item YOUNG_JACKFRUIT_SALAD = register("young_jackfruit_salad", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.YOUNG_JACKFRUIT_SALAD, FoodValues.ConsumableValues.MIXED_SALAD));
 
     /** Dòng chú thích cách trồng dưới tên vật phẩm. */
     private static Item.Properties hint(String name, Item.Properties properties) {
