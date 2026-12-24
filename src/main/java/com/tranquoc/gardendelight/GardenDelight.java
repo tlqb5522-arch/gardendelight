@@ -34,6 +34,7 @@ public class GardenDelight implements ModInitializer {
     public void onInitialize() {
         GDBlocks.init();
         GDItems.init();
+        com.tranquoc.gardendelight.compat.OceansCompost.init();
         com.tranquoc.gardendelight.advancement.GDTriggers.init();
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(com.tranquoc.gardendelight.advancement.GDTriggers::onServerTick);
         net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register(com.tranquoc.gardendelight.block.LotusBlock::onUseBlock);
