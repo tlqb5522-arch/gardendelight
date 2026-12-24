@@ -143,6 +143,21 @@ public final class GDFoods {
     public static final Consumable POMEGRANATE_JUICE_DRINK = Consumables.defaultDrink()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 1200, 0)))
             .build();
+    // Tiêu làm tỉnh táo nhanh tay (Đào nhanh), ớt làm nóng người nhanh chân (Tốc độ).
+    public static final Consumable PEPPER_DIP = Consumables.defaultFood().consumeSeconds(0.8F)
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HASTE, 600, 0))).build();
+    public static final Consumable CHILI_DIP = Consumables.defaultFood().consumeSeconds(0.8F)
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SPEED, 600, 0))).build();
+
+    /** Hoa quả lắc: mỗi loại quả thêm 1 phút hiệu ứng; từ 3 loại trở lên được thêm Hồi phục. */
+    public static Consumable shakenFruit(boolean chili, int kinds) {
+        Consumable.Builder builder = Consumables.defaultFood()
+                .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.NOURISHMENT, FoodValues.MEDIUM_DURATION, 0, false, false)))
+                .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(chili ? MobEffects.SPEED : MobEffects.HASTE, 1200 * kinds, 0)));
+        if (kinds >= 3) builder.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0)));
+        return builder.build();
+    }
+
     // Linh chi: bồi bổ — thêm tim Hấp thụ và Hồi phục.
     public static final Consumable LINGZHI_TEA_DRINK = Consumables.defaultDrink()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0)))
@@ -157,6 +172,7 @@ public final class GDFoods {
     public static final FoodProperties GREEN_GUAVA = food(2, 0.2F);
     public static final FoodProperties GREEN_FRUIT_WITH_PEPPER_SALT = food(5, 0.5F);
     public static final FoodProperties GREEN_FRUIT_WITH_CHILI_SALT = food(5, 0.5F);
+    public static final FoodProperties SHAKEN_FRUIT = food(8, 0.6F);
     public static final FoodProperties GREEN_FRUIT_SALAD = food(9, 0.7F);
     public static final FoodProperties YOUNG_JACKFRUIT_SALAD = food(10, 0.7F);
 

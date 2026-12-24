@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "#minecraft:planks",
+    "B": "minecraft:bowl"
+  },
+  "pattern": [
+    "#B#",
+    " # "
+  ],
+  "result": {
+    "id": "gardendelight:mixing_bowl",
+    "count": 1
+  }
+}

@@ -9,6 +9,8 @@ import com.tranquoc.gardendelight.block.GardenCropBlock;
 import com.tranquoc.gardendelight.block.HangingFruitBlock;
 import com.tranquoc.gardendelight.block.LingzhiBlock;
 import com.tranquoc.gardendelight.block.LotusBlock;
+import com.tranquoc.gardendelight.block.MixingBowlBlock;
+import com.tranquoc.gardendelight.block.MixingBowlBlockEntity;
 import com.tranquoc.gardendelight.block.NetherSaplingBlock;
 import com.tranquoc.gardendelight.block.PepperVineBlock;
 import com.tranquoc.gardendelight.block.ShadeCropBlock;
@@ -33,6 +35,8 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.util.random.WeightedList;
@@ -128,6 +132,14 @@ public final class GDBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).sound(net.minecraft.world.level.block.SoundType.SWEET_BERRY_BUSH).noCollision().noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
     public static final Block SICHUAN_PEPPER_BAG = register("sichuan_pepper_bag", Block::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.white()));
+    // Tô trộn hoa quả lắc
+    public static final Block MIXING_BOWL = register("mixing_bowl", MixingBowlBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.8F).sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion().ignitedByLava());
+    public static final BlockEntityType<MixingBowlBlockEntity> MIXING_BOWL_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, GardenDelight.id("mixing_bowl"),
+            FabricBlockEntityTypeBuilder.create(MixingBowlBlockEntity::new, MIXING_BOWL).build());
+    // Chanh vàng, bơ của Cultural Delights (không cài mod đó thì hai khối này không dùng tới)
+    public static final Block HANGING_LEMON = hanging("lemon", () -> cultural("lemon"), null, 2, 3, MapColor.COLOR_YELLOW);
+    public static final Block HANGING_AVOCADO = hanging("avocado", () -> cultural("avocado"), null, 2, 3, MapColor.COLOR_GREEN);
     public static final Block BANANA_STALK = register("banana_stalk", BananaStalkBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT).sound(net.minecraft.world.level.block.SoundType.GRASS));
     public static final Block BANANA_CANOPY = register("banana_canopy", BananaCanopyBlock::new,
@@ -197,6 +209,10 @@ public final class GDBlocks {
 
     private static Block wild(String name, Holder<MobEffect> stewEffect, int stewSeconds) {
         return register(name, props -> new WildCropBlock(stewEffect, stewSeconds, props), BlockBehaviour.Properties.ofFullCopy(Blocks.TALL_GRASS));
+    }
+
+    private static ItemLike cultural(String item) {
+        return BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("culturaldelights", item));
     }
 
     /** Quả treo dưới tán, đi xuyên qua được như chồi cây đước. */

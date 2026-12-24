@@ -73,7 +73,7 @@ for i in ITEMS: item(i)
 # ---- Công thức ----
 # Ổi: 11 công thức
 cut('guava', 'guava_slices', 3)
-craft('guava_with_pepper_salt', 'guava_slices', 'guava_slices', 'black_pepper')
+craft('guava_with_pepper_salt', 'guava_slices', 'guava_slices', 'pepper_salt')
 heat('dried_guava', 'guava_slices')
 craft('guava_tart', FD('pie_crust'), 'guava', 'guava', SUGAR)
 craft('guava_popsicle', 'guava', 'guava', 'minecraft:ice', 'minecraft:stick')

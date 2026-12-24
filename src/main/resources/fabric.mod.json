@@ -16,10 +16,14 @@
       "com.tranquoc.gardendelight.client.GardenDelightClient"
     ]
   },
+  "mixins": ["gardendelight.mixins.json"],
   "depends": {
     "minecraft": "~26.3",
     "fabricloader": ">=0.20.1",
     "fabric-api": "*",
     "farmersdelight": "*"
+  },
+  "suggests": {
+    "diegesis": "*"
   }
 }

@@ -1,0 +1,43 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:chili_shaken_fruit"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.shaken_fruit.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.shaken_fruit.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "pepper_shaken_fruit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gardendelight:pepper_shaken_fruit"
+          }
+        ]
+      }
+    },
+    "chili_shaken_fruit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gardendelight:chili_shaken_fruit"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pepper_shaken_fruit",
+      "chili_shaken_fruit"
+    ]
+  ],
+  "parent": "gardendelight:leaf_fruit"
+}
