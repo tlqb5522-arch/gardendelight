@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:guava_slices",
+    "gardendelight:guava_slices",
+    "#c:foods/cooked_chicken",
+    "gardendelight:vietnamese_coriander",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "gardendelight:guava_salad",
+    "count": 1
+  }
+}

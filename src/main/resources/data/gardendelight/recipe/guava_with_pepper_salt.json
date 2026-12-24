@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:guava_slices",
+    "gardendelight:guava_slices",
+    "gardendelight:black_pepper"
+  ],
+  "result": {
+    "id": "gardendelight:guava_with_pepper_salt",
+    "count": 1
+  }
+}

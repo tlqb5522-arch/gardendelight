@@ -6,4 +6,5 @@ cây dại tương ứng, thùng/bao chứa và 15 món ăn (chè chuối, chè 
 
 - Dữ liệu (công thức, loot, tag, worldgen, model) sinh bằng `tools/data.py`, tên hiển thị bằng `tools/lang.py`.
 - Texture 16x16 sinh bằng `tools/tex_blocks.py`, `tools/tex_items.py` (một phần phối màu lại từ texture MIT của Farmer's Delight).
+- Đợt 5 Overworld (ổi, hồ tiêu, nghệ, lá lốt): `tools/dot5_overworld.py` (dữ liệu, chạy lại được) và `tools/dot5_overworld_tex.py` (texture).
 - Build: đặt `FarmersDelight-26.3-3.6.31+refabricated.jar` vào `libs/`, chạy `gradlew build`.

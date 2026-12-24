@@ -83,6 +83,49 @@ public final class GDFoods {
     public static final FoodProperties STIR_FRIED_LOTUS_ROOT = food(9, 0.7F);
     public static final FoodProperties SESAME_CANDY = food(4, 0.4F);
 
+    // Đợt 5
+    public static final FoodProperties GUAVA = food(3, 0.4F);
+    public static final FoodProperties GUAVA_SLICES = food(1, 0.3F);
+    public static final FoodProperties GUAVA_WITH_PEPPER_SALT = food(4, 0.5F);
+    public static final FoodProperties DRIED_GUAVA = food(3, 0.5F);
+    public static final FoodProperties GUAVA_TART = food(7, 0.6F);
+    public static final FoodProperties GUAVA_POPSICLE = food(4, 0.3F);
+    public static final FoodProperties GUAVA_JAM = food(4, 0.4F);
+    public static final FoodProperties GUAVA_JUICE = food(3, 0.4F);
+    public static final FoodProperties GUAVA_SMOOTHIE = food(5, 0.5F);
+    public static final FoodProperties GUAVA_SALAD = food(9, 0.7F);
+    public static final FoodProperties GUAVA_GLAZED_CHICKEN = food(12, 0.8F);
+    public static final FoodProperties BLACK_PEPPER_BEEF = food(12, 0.8F);
+    public static final FoodProperties BRAISED_PEPPER_FISH = food(10, 0.8F);
+    public static final FoodProperties TURMERIC_CHICKEN_CURRY = food(14, 0.8F);
+    public static final FoodProperties BANH_XEO = food(11, 0.7F);
+    public static final FoodProperties GOLDEN_MILK = food(4, 0.5F);
+    public static final FoodProperties BEEF_IN_LOLOT = food(6, 0.7F);
+    public static final FoodProperties LOLOT_SOUP = food(9, 0.7F);
+    public static final FoodProperties LOLOT_OMELETTE = food(6, 0.6F);
+    public static final FoodProperties GUAVA_LEAF_TEA = new FoodProperties.Builder().nutrition(1).saturationModifier(0.2F).alwaysEdible().build();
+
+    public static final Consumable GUAVA_JUICE_DRINK = Consumables.defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0)))
+            .build();
+    public static final Consumable GUAVA_SMOOTHIE_DRINK = Consumables.defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SPEED, 1200, 0)))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0)))
+            .build();
+    // Trà lá ổi: chữa đau bụng — gỡ Độc, Đói, Choáng.
+    public static final Consumable GUAVA_LEAF_TEA_DRINK = Consumables.defaultDrink()
+            .onConsume(new net.minecraft.world.item.consume_effects.RemoveStatusEffectsConsumeEffect(net.minecraft.core.HolderSet.direct(
+                    MobEffects.POISON, MobEffects.HUNGER, MobEffects.NAUSEA)))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.COMFORT, 1200, 0, false, false)))
+            .build();
+    public static final Consumable GOLDEN_MILK_DRINK = Consumables.defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 300, 0)))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.COMFORT, 2400, 0, false, false)))
+            .build();
+    public static final Consumable GUAVA_POPSICLE_COLD = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 300, 0)))
+            .build();
+
     // Chè ngọt ấm bụng: hiệu ứng Dễ chịu (Comfort) của Farmer's Delight
     public static final Consumable COMFORT_MEDIUM = Consumables.defaultFood()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION, 0, false, false)))

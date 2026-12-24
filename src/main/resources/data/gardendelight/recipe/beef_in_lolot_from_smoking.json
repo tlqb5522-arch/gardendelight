@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.35,
+  "ingredient": "gardendelight:raw_beef_in_lolot",
+  "result": {
+    "id": "gardendelight:beef_in_lolot"
+  }
+}

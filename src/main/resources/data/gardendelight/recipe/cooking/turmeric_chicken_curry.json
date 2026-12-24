@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "#c:foods/raw_chicken",
+    "gardendelight:turmeric_powder",
+    "minecraft:potato",
+    "minecraft:carrot",
+    "#gardendelight:garlic_or_onion"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:turmeric_chicken_curry",
+    "count": 1
+  }
+}

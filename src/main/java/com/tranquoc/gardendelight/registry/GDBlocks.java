@@ -8,6 +8,8 @@ import com.tranquoc.gardendelight.block.FruitLeavesBlock;
 import com.tranquoc.gardendelight.block.GardenCropBlock;
 import com.tranquoc.gardendelight.block.HangingFruitBlock;
 import com.tranquoc.gardendelight.block.LotusBlock;
+import com.tranquoc.gardendelight.block.PepperVineBlock;
+import com.tranquoc.gardendelight.block.ShadeCropBlock;
 import com.tranquoc.gardendelight.block.HerbCropBlock;
 import com.tranquoc.gardendelight.block.TallCaneCropBlock;
 import com.tranquoc.gardendelight.block.TeaCupBlock;
@@ -29,7 +31,6 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SaplingBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.material.PushReaction;
@@ -60,7 +61,7 @@ public final class GDBlocks {
     public static final Block SESAME_CROP = crop("sesame_crop", () -> GDItems.SESAME_SEEDS);
     // Đợt 2: giàn tre và dây leo
     public static final Block BAMBOO_TRELLIS = register("bamboo_trellis", TrellisBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.5F).sound(SoundType.BAMBOO).noOcclusion().ignitedByLava());
+            BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.5F).sound(net.minecraft.world.level.block.SoundType.BAMBOO).noOcclusion().ignitedByLava());
     public static final Block LUFFA_CROP = vine("luffa_crop", () -> GDItems.LUFFA_SEEDS, () -> GDItems.LUFFA);
     public static final Block BITTER_MELON_CROP = vine("bitter_melon_crop", () -> GDItems.BITTER_MELON_SEEDS, () -> GDItems.BITTER_MELON);
     public static final Block BOTTLE_GOURD_CROP = vine("bottle_gourd_crop", () -> GDItems.BOTTLE_GOURD_SEEDS, () -> GDItems.BOTTLE_GOURD);
@@ -70,17 +71,17 @@ public final class GDBlocks {
             BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT));
     public static final Block TEA_CROP = herb("tea_crop", () -> GDItems.TEA_SEEDS, () -> GDItems.TEA_LEAVES);
     public static final Block TEA_DRYING_TRAY = register("tea_drying_tray", TeaDryingTrayBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.5F).sound(SoundType.BAMBOO).noOcclusion().ignitedByLava());
+            BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.5F).sound(net.minecraft.world.level.block.SoundType.BAMBOO).noOcclusion().ignitedByLava());
     public static final Block TEAPOT = register("teapot", TeapotBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).strength(0.8F).sound(SoundType.DECORATED_POT).noOcclusion());
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).strength(0.8F).sound(net.minecraft.world.level.block.SoundType.DECORATED_POT).noOcclusion());
     public static final Block TEA_CUP = register("tea_cup", TeaCupBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).strength(0.3F).sound(SoundType.DECORATED_POT).noOcclusion()
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).strength(0.3F).sound(net.minecraft.world.level.block.SoundType.DECORATED_POT).noOcclusion()
                     .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED));
     // Đợt 4: cây ăn quả
     public static final Block HANGING_POMELO = register("hanging_pomelo", p -> new HangingFruitBlock(() -> GDItems.POMELO, FruitLeavesBlock.Hang.BELOW, p),
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.5F).sound(SoundType.WOOD).noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.5F).sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
     public static final Block HANGING_JACKFRUIT = register("hanging_jackfruit", p -> new HangingFruitBlock(() -> GDItems.JACKFRUIT, FruitLeavesBlock.Hang.TRUNK, p),
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.8F).sound(SoundType.WOOD).noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.8F).sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
     public static final Block LONGAN_LEAVES = leaves("longan_leaves", () -> GDItems.LONGAN, FruitLeavesBlock.Hang.NONE, null);
     public static final Block TANGERINE_LEAVES = leaves("tangerine_leaves", () -> GDItems.TANGERINE, FruitLeavesBlock.Hang.NONE, null);
     public static final Block POMELO_LEAVES = leaves("pomelo_leaves", () -> GDItems.POMELO, FruitLeavesBlock.Hang.BELOW, () -> HANGING_POMELO);
@@ -94,11 +95,24 @@ public final class GDBlocks {
     // Đợt 4b: thanh long leo giàn, sen
     public static final Block DRAGON_FRUIT_CROP = vine("dragon_fruit_crop", () -> GDItems.DRAGON_FRUIT_CUTTING, () -> GDItems.DRAGON_FRUIT);
     public static final Block LOTUS = register("lotus", LotusBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instabreak().sound(SoundType.LILY_PAD).noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
+            BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instabreak().sound(net.minecraft.world.level.block.SoundType.LILY_PAD).noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
+    // Đợt 5 (Overworld): ổi, hồ tiêu, nghệ, lá lốt
+    public static final Block GUAVA_LEAVES = leaves("guava_leaves", () -> GDItems.GUAVA, FruitLeavesBlock.Hang.NONE, null);
+    public static final Block GUAVA_SAPLING = sapling("guava");
+    public static final Block GUAVA_CRATE = crate("guava_crate");
+    public static final Block PEPPER_VINE = register("pepper_vine", p -> new PepperVineBlock(() -> GDItems.FRESH_PEPPERCORNS, p),
+            BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).sound(net.minecraft.world.level.block.SoundType.VINE).noCollision().noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
+    public static final Block BLACK_PEPPER_BAG = register("black_pepper_bag", Block::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.white()));
+    public static final Block TURMERIC_CROP = crop("turmeric_crop", () -> GDItems.TURMERIC);
+    public static final Block TURMERIC_CRATE = crate("turmeric_crate");
+    public static final Block LOLOT_CROP = register("lolot_crop", p -> new ShadeCropBlock(() -> GDItems.LOLOT_LEAF, () -> GDItems.LOLOT_LEAF, p),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT));
+    public static final Block LOLOT_CRATE = crate("lolot_crate");
     public static final Block BANANA_STALK = register("banana_stalk", BananaStalkBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT).sound(SoundType.GRASS));
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT).sound(net.minecraft.world.level.block.SoundType.GRASS));
     public static final Block BANANA_CANOPY = register("banana_canopy", BananaCanopyBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT).sound(SoundType.GRASS));
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT).sound(net.minecraft.world.level.block.SoundType.GRASS));
 
     // Cây dại
     public static final Block WILD_CASSAVA = wild("wild_cassava", MobEffects.RESISTANCE, 6);
@@ -124,6 +138,9 @@ public final class GDBlocks {
     public static final Block WILD_TEA = wild("wild_tea", MobEffects.HASTE, 6);
     public static final Block WILD_DRAGON_FRUIT = wild("wild_dragon_fruit", MobEffects.FIRE_RESISTANCE, 6);
     public static final Block WILD_SESAME = wild("wild_sesame", MobEffects.SATURATION, 6);
+
+    public static final Block WILD_TURMERIC = wild("wild_turmeric", MobEffects.REGENERATION, 6);
+    public static final Block WILD_LOLOT = wild("wild_lolot", MobEffects.NIGHT_VISION, 6);
 
     // Thùng và bao
     public static final Block CASSAVA_CRATE = crate("cassava_crate");
@@ -164,7 +181,7 @@ public final class GDBlocks {
     }
 
     private static Block leaves(String name, Supplier<ItemLike> fruit, FruitLeavesBlock.Hang hang, Supplier<Block> hanging) {
-        return register(name, p -> new FruitLeavesBlock(fruit, hang, hanging, p), Blocks.leavesProperties(SoundType.GRASS));
+        return register(name, p -> new FruitLeavesBlock(fruit, hang, hanging, p), Blocks.leavesProperties(net.minecraft.world.level.block.SoundType.GRASS));
     }
 
     /** Cây non: mọc thành cây theo feature gardendelight:sapling/<loại>_tree (thấp hơn cây mọc tự nhiên một chút, với tới quả). */
@@ -173,11 +190,11 @@ public final class GDBlocks {
                 ResourceKey.create(Registries.FEATURE, GardenDelight.id("sapling/" + kind + "_tree"));
         TreeGrower grower = new TreeGrower("gardendelight_" + kind, WeightedList.of(tree), WeightedList.of(), WeightedList.of(), tree);
         return register(kind + "_sapling", p -> new SaplingBlock(grower, p),
-                BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.POPPED));
+                BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(net.minecraft.world.level.block.SoundType.GRASS).pushReaction(PushReaction.POPPED));
     }
 
     private static Block crate(String name) {
-        return register(name, Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD));
+        return register(name, Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(net.minecraft.world.level.block.SoundType.WOOD));
     }
 
     private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {

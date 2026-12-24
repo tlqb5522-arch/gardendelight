@@ -72,6 +72,12 @@ public class GardenDelight implements ModInitializer {
         tree("longan", 0.6F, 1.0F, BiomeTags.IS_FOREST);
         tree("pomelo", 0.6F, 1.0F, BiomeTags.IS_FOREST);
         tree("tangerine", 0.7F, 1.0F, ConventionalBiomeTags.IS_PLAINS);
+        // Đợt 5: ổi ở xavan và rừng rậm, nghệ và hồ tiêu ở rừng rậm, lá lốt dưới tán rừng
+        tree("guava", 0.9F, 2.0F, ConventionalBiomeTags.IS_SAVANNA);
+        tree("guava", 0.8F, 2.0F, BiomeTags.IS_JUNGLE);
+        wild("wild_turmeric", 0.8F, 2.0F, BiomeTags.IS_JUNGLE);
+        wild("pepper_vine", 0.8F, 2.0F, BiomeTags.IS_JUNGLE);
+        wild("wild_lolot", 0.6F, 1.0F, BiomeTags.IS_FOREST);
         wild("lotus", 0.5F, 2.0F, ConventionalBiomeTags.IS_SWAMP);
         wild("wild_dragon_fruit", 1.0F, 2.0F, ConventionalBiomeTags.IS_SAVANNA);
         wild("wild_sesame", 1.0F, 2.0F, BiomeTags.IS_SAVANNA);

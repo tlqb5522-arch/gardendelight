@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:guava",
+    "gardendelight:guava",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "gardendelight:guava_juice",
+    "count": 1
+  }
+}
