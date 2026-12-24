@@ -314,5 +314,12 @@
   "block.gardendelight.hanging_longan": "Longan Bunch",
   "block.gardendelight.hanging_tangerine": "Tangerine",
   "block.gardendelight.hanging_guava": "Guava",
-  "block.gardendelight.hanging_pomegranate": "Pomegranate"
+  "block.gardendelight.hanging_pomegranate": "Pomegranate",
+  "item.gardendelight.green_guava": "Green Guava",
+  "item.gardendelight.young_jackfruit": "Young Jackfruit",
+  "item.gardendelight.green_fruit_with_pepper_salt": "Green Fruit with Pepper Salt",
+  "item.gardendelight.green_fruit_with_chili_salt": "Green Fruit with Chili Salt",
+  "item.gardendelight.green_fruit_salad": "Green Fruit Salad",
+  "item.gardendelight.young_jackfruit_salad": "Young Jackfruit Salad",
+  "tooltip.gardendelight.green_fruit": "Cut with a knife while still green"
 }

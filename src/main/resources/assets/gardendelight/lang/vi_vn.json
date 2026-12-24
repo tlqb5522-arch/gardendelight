@@ -314,5 +314,12 @@
   "block.gardendelight.hanging_longan": "Chùm nhãn",
   "block.gardendelight.hanging_tangerine": "Quả quýt",
   "block.gardendelight.hanging_guava": "Quả ổi",
-  "block.gardendelight.hanging_pomegranate": "Quả lựu"
+  "block.gardendelight.hanging_pomegranate": "Quả lựu",
+  "item.gardendelight.green_guava": "Ổi xanh",
+  "item.gardendelight.young_jackfruit": "Mít non",
+  "item.gardendelight.green_fruit_with_pepper_salt": "Trái cây xanh chấm muối tiêu",
+  "item.gardendelight.green_fruit_with_chili_salt": "Trái cây xanh chấm muối ớt",
+  "item.gardendelight.green_fruit_salad": "Gỏi trái cây xanh",
+  "item.gardendelight.young_jackfruit_salad": "Gỏi mít non",
+  "tooltip.gardendelight.green_fruit": "Hái bằng dao lúc quả còn xanh"
 }

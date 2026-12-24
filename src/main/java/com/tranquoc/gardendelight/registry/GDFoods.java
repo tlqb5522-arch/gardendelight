@@ -153,6 +153,13 @@ public final class GDFoods {
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.ABSORPTION, 3600, 1)))
             .build();
 
+    // Quả xanh
+    public static final FoodProperties GREEN_GUAVA = food(2, 0.2F);
+    public static final FoodProperties GREEN_FRUIT_WITH_PEPPER_SALT = food(5, 0.5F);
+    public static final FoodProperties GREEN_FRUIT_WITH_CHILI_SALT = food(5, 0.5F);
+    public static final FoodProperties GREEN_FRUIT_SALAD = food(9, 0.7F);
+    public static final FoodProperties YOUNG_JACKFRUIT_SALAD = food(10, 0.7F);
+
     // Chè ngọt ấm bụng: hiệu ứng Dễ chịu (Comfort) của Farmer's Delight
     public static final Consumable COMFORT_MEDIUM = Consumables.defaultFood()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION, 0, false, false)))
