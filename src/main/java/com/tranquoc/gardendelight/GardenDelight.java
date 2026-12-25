@@ -81,7 +81,7 @@ public class GardenDelight implements ModInitializer {
         dimension("trees_pomegranate", Biomes.CRIMSON_FOREST);
         dimension("patch_lingzhi", Biomes.WARPED_FOREST);
         dimension("patch_sichuan_pepper", Biomes.BASALT_DELTAS);
-        // Đợt 5 (The End): khế, hoa quỳnh ở đảo ngoài; nấm tuyết bám cây điệp hợp và Thành phố End
+        // Đợt 5 (The End): khế, hoa quỳnh ở đảo ngoài; nấm tuyết bám cây Chorus và Thành phố End
         for (ResourceKey<Biome> island : java.util.List.of(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS)) {
             dimension("trees_starfruit", island);
             dimension("patch_epiphyllum", island);

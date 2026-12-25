@@ -130,4 +130,4 @@ adv('guava_feast', 'guava', 'leaf_fruit', ['guava_with_pepper_salt', 'guava_tart
 
 lang_all(ITEMS, BLOCKS, MISC)
 seasons('guava_leaves', 'summer', 'autumn'); seasons('pepper_vine', 'spring', 'summer')
-seasons('turmeric_crop', 'spring', 'summer', 'autumn'); seasons('lolot_crop', 'spring', 'summer', 'autumn')
+seasons('turmeric_crop', 'spring', 'summer', 'autumn'); seasons('lolot_crop', 'year_round')

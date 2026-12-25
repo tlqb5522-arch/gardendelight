@@ -196,7 +196,7 @@ public final class GDItems {
     public static final Item DRIED_LINGZHI = register("dried_lingzhi", Item::new, new Item.Properties());
     public static final Item SICHUAN_PEPPER_BAG = blockItem(GDBlocks.SICHUAN_PEPPER_BAG, new Item.Properties());
     public static final Item SICHUAN_PEPPERCORNS = seed("sichuan_peppercorns", GDBlocks.SICHUAN_PEPPER_BUSH, hint("sichuan_peppercorns", villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW))));
-    // Đợt 5 (The End): khế, hoa quỳnh (mọc trên Đá End), nấm tuyết (bám cây điệp hợp, purpur)
+    // Đợt 5 (The End): khế, hoa quỳnh (mọc trên Đá End), nấm tuyết (bám cây Chorus, purpur)
     public static final Item STARFRUIT_SAPLING = blockItem(GDBlocks.STARFRUIT_SAPLING, hint("starfruit_sapling", new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)));
     public static final Item STARFRUIT_LEAVES = blockItem(GDBlocks.STARFRUIT_LEAVES, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
     public static final Item STARFRUIT_CRATE = blockItem(GDBlocks.STARFRUIT_CRATE, new Item.Properties());

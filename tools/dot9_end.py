@@ -66,7 +66,7 @@ def tremella(n, wd, depth):
         e = {'from': [8 - q, 8 - q, z], 'to': [8 + q, 8 + q, z], 'shade': False, 'faces': {f: {'uv': [0, 0, 16, 16], 'texture': '#front'} for f in ('north', 'south')}}
         if an: e['rotation'] = {'origin': [8, 8, 8], 'axis': 'z', 'angle': an}
         els.append(e)
-    foot = {'uv': [6, 12, 10, 16], 'texture': '#frill'}   # chân nấm thò vào khối sau 4 điểm ảnh để chạm thân điệp hợp
+    foot = {'uv': [6, 12, 10, 16], 'texture': '#frill'}   # chân nấm thò vào khối sau 4 điểm ảnh để chạm thân Chorus
     els.append({'from': [7, 7, -4], 'to': [9, 9, 1], 'faces': {f: foot for f in ('up', 'down', 'east', 'west')}})
     w(A + f'models/block/tremella_stage{n}.json', {'parent': 'minecraft:block/block', 'ambientocclusion': False, 'render_type': 'minecraft:cutout', 'textures': {
         'particle': 'gardendelight:block/tremella_front', 'frill': 'gardendelight:block/tremella_frill', 'front': 'gardendelight:block/tremella_front'}, 'elements': els})
@@ -90,7 +90,7 @@ BLOCKS = {'starfruit_leaves': ('Lá khế', 'Starfruit Leaves'), 'starfruit_sapl
  'epiphyllum': ('Cây hoa quỳnh', 'Epiphyllum'), 'tremella': ('Nấm tuyết', 'Snow Fungus'), 'tremella_crate': ('Thùng nấm tuyết', 'Snow Fungus Crate')}
 MISC = {'tooltip.gardendelight.starfruit_sapling': ('Trồng được cả ở The End, trên Đá End', 'Also grows in the End, on end stone'),
  'tooltip.gardendelight.epiphyllum_cutting': ('Trồng trên Đá End, cát hoặc đất; hoa chỉ nở khi trời tối', 'Plant on end stone, sand or dirt; blooms only in the dark of night'),
- 'tooltip.gardendelight.tremella': ('Trồng vào mặt bên cây điệp hợp hoặc khối purpur', 'Plant on the side of a chorus plant or purpur block'),
+ 'tooltip.gardendelight.tremella': ('Trồng vào mặt bên cây Chorus hoặc khối purpur', 'Plant on the side of a chorus plant or purpur block'),
  'advancements.gardendelight.end_garden.title': ('Vườn nơi tận cùng', 'Garden at the End'),
  'advancements.gardendelight.end_garden.description': ('Có cùng lúc khế, hoa quỳnh và nấm tuyết', 'Hold a starfruit, an epiphyllum flower and snow fungus at once'),
  'advancements.gardendelight.starfruit.title': ('Ăn khế trả vàng', 'Paid Back in Gold'),
@@ -120,7 +120,7 @@ for n in ('epiphyllum_tea', 'starfruit_jam'):   # chai lấy theo đồ đựng 
 
 # ---- Thẻ ----
 for t, i in (('starfruit', 'starfruit'), ('epiphyllum', 'epiphyllum_flower'), ('tremella', 'tremella')): tag(C + f'crops/{t}.json', G(i))
-for t in ('epiphyllum', 'tremella'): tag(C + 'crops.json', f'#c:crops/{t}')
+for t in ('epiphyllum', 'tremella', 'pomegranate', 'starfruit'): tag(C + 'crops.json', f'#c:crops/{t}')
 tag(C + 'foods/fruits/starfruit.json', G('starfruit'), G('starfruit_slices')); tag(C + 'foods/fruit.json', *map(G, ('starfruit', 'starfruit_slices', 'green_starfruit')))
 tag(D + 'tags/item/green_fruits.json', G('green_starfruit'))
 tag(C + 'storage_blocks.json', G('starfruit_crate'), G('tremella_crate'))

@@ -18,7 +18,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Nấm tuyết: mọc như linh chi nhưng bám thân cây điệp hợp và khối purpur ở The End. */
+/** Nấm tuyết: mọc như linh chi nhưng bám thân cây Chorus và khối purpur ở The End. */
 public class TremellaBlock extends LingzhiBlock {
     public static final TagKey<Block> GROWS_ON = TagKey.create(Registries.BLOCK, GardenDelight.id("tremella_grows_on"));
     private static final List<Map<Direction, VoxelShape>> SHAPES = List.of(
@@ -35,7 +35,7 @@ public class TremellaBlock extends LingzhiBlock {
         return SHAPES.get(state.getValue(AGE)).get(state.getValue(FACING));
     }
 
-    /** Không bám khi trên hoặc dưới là cành điệp hợp: cành bị kẹp hai đầu sẽ tự gãy. */
+    /** Không bám khi trên hoặc dưới là cành Chorus: cành bị kẹp hai đầu sẽ tự gãy. */
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         return level.getBlockState(pos.relative(state.getValue(FACING))).is(GROWS_ON)
