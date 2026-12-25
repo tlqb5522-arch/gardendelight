@@ -5,6 +5,7 @@ import com.pockyl.diegesis.api.client.StationBehavior;
 import com.pockyl.diegesis.api.client.StationView;
 import com.pockyl.diegesis.api.event.SceneEvent;
 import com.pockyl.diegesis.api.scene.Visual;
+import com.pockyl.diegesis.api.state.SlotRef;
 import com.tranquoc.gardendelight.block.MixingBowlBlock;
 import com.tranquoc.gardendelight.compat.diegesis.MixingBowlStation;
 import com.tranquoc.gardendelight.registry.GDBlocks;
@@ -63,7 +64,7 @@ public final class MixingBowlBehavior implements StationBehavior {
         BlockState state = view.level().getBlockState(view.pos());
         if (!state.is(GDBlocks.MIXING_BOWL)) return false;
         boolean mixed = state.getValue(MixingBowlBlock.MIXED);
-        boolean ready = !mixed && state.getValue(MixingBowlBlock.FRUITS) >= 2 && state.getValue(MixingBowlBlock.SEASONING) != MixingBowlBlock.Seasoning.NONE;
+        boolean ready = !mixed && state.getValue(MixingBowlBlock.FRUITS) >= 2 && filled(view, MixingBowlStation.SALT) && filled(view, MixingBowlStation.SPICE);
         this.moving = this.held || state.getValue(MixingBowlBlock.SPOONS) != 0;
         // Chưa đủ đồ thì vùng trộn tắt, bấm xuyên qua tới các ô quả
         view.node("work").ifPresent(node -> node.setEnabled(ready));
@@ -73,6 +74,10 @@ public final class MixingBowlBehavior implements StationBehavior {
             view.node("bowl").ifPresent(node -> node.setVisual(Visual.ofBlock(wanted)));
         }
         return ready;
+    }
+
+    private static boolean filled(StationView view, String group) {
+        return !view.state().getItem(SlotRef.of(group)).isEmpty();
     }
 
     @Override

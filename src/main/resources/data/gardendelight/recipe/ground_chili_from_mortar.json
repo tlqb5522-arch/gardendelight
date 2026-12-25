@@ -1,0 +1,20 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "muffins_thaidelight"
+      ]
+    }
+  ],
+  "type": "muffins_thaidelight:mortar",
+  "category": "misc",
+  "group": "",
+  "ingredients": [
+    "#gardendelight:chili"
+  ],
+  "result": {
+    "count": 2,
+    "id": "gardendelight:ground_chili"
+  }
+}

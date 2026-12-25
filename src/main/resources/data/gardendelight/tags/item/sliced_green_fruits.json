@@ -1,0 +1,53 @@
+{
+  "values": [
+    "gardendelight:sliced_green_guava",
+    {
+      "id": "gardendelight:sliced_green_apple",
+      "required": false
+    },
+    {
+      "id": "gardendelight:sliced_green_pear",
+      "required": false
+    },
+    {
+      "id": "gardendelight:sliced_green_hawberry",
+      "required": false
+    },
+    {
+      "id": "gardendelight:sliced_green_persimmon",
+      "required": false
+    },
+    {
+      "id": "gardendelight:sliced_green_peach",
+      "required": false
+    },
+    {
+      "id": "gardendelight:sliced_green_orange",
+      "required": false
+    },
+    {
+      "id": "gardendelight:sliced_green_mangosteen",
+      "required": false
+    },
+    {
+      "id": "gardendelight:sliced_green_bayberry",
+      "required": false
+    },
+    {
+      "id": "gardendelight:sliced_green_kiwi",
+      "required": false
+    },
+    {
+      "id": "gardendelight:sliced_green_fig",
+      "required": false
+    },
+    {
+      "id": "gardendelight:sliced_green_mango",
+      "required": false
+    },
+    {
+      "id": "muffins_thaidelight:raw_papaya_slice",
+      "required": false
+    }
+  ]
+}

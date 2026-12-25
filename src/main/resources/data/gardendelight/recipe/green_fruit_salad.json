@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "#gardendelight:green_fruits",
-    "#gardendelight:green_fruits",
+    "#gardendelight:sliced_green_fruits",
+    "#gardendelight:sliced_green_fruits",
     "#c:foods/cooked_pork",
     "gardendelight:vietnamese_coriander",
     "minecraft:bowl"

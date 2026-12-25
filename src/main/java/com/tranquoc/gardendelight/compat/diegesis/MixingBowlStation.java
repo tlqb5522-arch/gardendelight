@@ -19,12 +19,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * Tô trộn kiểu Hands-on Delight, dựng trên Diegesis: camera lại gần, thả quả và muối vào tô, giữ chuột cho hai thìa đảo, rồi nhấn món để múc.
+ * Tô trộn kiểu Hands-on Delight, dựng trên Diegesis: camera lại gần, thả quả đã thái, muối và tiêu hoặc ớt xay vào tô, giữ chuột cho hai thìa đảo, rồi nhấn món để múc.
  * Chỉ được gọi khi có cài Diegesis (xem GardenDelight). Trộn và múc dùng chung mã với {@link MixingBowlBlockEntity}.
  */
 public final class MixingBowlStation {
     public static final String FRUITS = "fruits";
-    public static final String SEASONING = "seasoning";
+    public static final String SALT = "salt";
+    public static final String SPICE = "spice";
     public static final String DISH = "dish";
     public static final String ACTION_MIX = "mix";
 
@@ -32,7 +33,8 @@ public final class MixingBowlStation {
             .block(() -> GDBlocks.MIXING_BOWL)
             .schema(StationSchema.builder()
                     .slots(FRUITS, MixingBowlBlockEntity.FRUIT_SLOTS, SlotRules.DEFAULT.maxStack(1).kept().accepts(MixingBowlBlockEntity::isFruit))
-                    .slots(SEASONING, 1, SlotRules.DEFAULT.maxStack(1).kept().accepts(MixingBowlBlockEntity::isSeasoning))
+                    .slots(SALT, 1, SlotRules.DEFAULT.maxStack(1).kept().accepts(MixingBowlBlockEntity::isSalt))
+                    .slots(SPICE, 1, SlotRules.DEFAULT.maxStack(1).kept().accepts(MixingBowlBlockEntity::isSpice))
                     .output(DISH)
                     .build())
             .logic(Logic::new)
@@ -50,7 +52,8 @@ public final class MixingBowlStation {
         private Logic(StationContext station) {
             if (station.blockEntity() instanceof MixingBowlBlockEntity bowl) {
                 station.state().bindSlots(FRUITS, storage(bowl, 0, MixingBowlBlockEntity.FRUIT_SLOTS));
-                station.state().bindSlots(SEASONING, storage(bowl, MixingBowlBlockEntity.SEASONING_SLOT, 1));
+                station.state().bindSlots(SALT, storage(bowl, MixingBowlBlockEntity.SALT_SLOT, 1));
+                station.state().bindSlots(SPICE, storage(bowl, MixingBowlBlockEntity.SPICE_SLOT, 1));
             }
         }
 

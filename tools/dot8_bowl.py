@@ -6,7 +6,24 @@ from dot6_hanging import box, stem, bud
 # ---- Muối ----
 opt = lambda i: {'id': i, 'required': False}
 w(D + 'tags/item/salt.json', {'values': [opt('#c:dusts/salt'), opt('#c:salts'), opt('#c:foods/salt')]})
-SALT, CHILI, GREEN = '#gardendelight:salt', '#gardendelight:chili', '#gardendelight:green_fruits'
+# Quả xanh thái lát: tên -> (mod có quả, mã quả, tên Việt). Đu đủ xanh của Thai's đã có miếng thái sẵn.
+SLICED = {'guava': ('gardendelight', 'green_guava', 'Ổi xanh'), 'apple': ('fruitsdelight', 'green_apple', 'Táo xanh'), 'pear': ('fruitsdelight', 'green_pear', 'Lê xanh'),
+          'hawberry': ('fruitsdelight', 'green_hawberry', 'Sơn tra xanh'), 'persimmon': ('fruitsdelight', 'green_persimmon', 'Hồng xanh'), 'peach': ('fruitsdelight', 'green_peach', 'Đào xanh'),
+          'orange': ('fruitsdelight', 'green_orange', 'Cam xanh'), 'mangosteen': ('fruitsdelight', 'green_mangosteen', 'Măng cụt xanh'), 'bayberry': ('fruitsdelight', 'green_bayberry', 'Thanh mai xanh'),
+          'kiwi': ('fruitsdelight', 'green_kiwi', 'Kiwi xanh'), 'fig': ('fruitsdelight', 'green_fig', 'Sung xanh'), 'mango': ('muffins_thaidelight', 'green_mango', 'Xoài xanh')}
+def only_with(p, *mods):
+    o = r(p); w(p, {'fabric:load_conditions': [{'condition': 'fabric:all_mods_loaded', 'values': list(mods)}], **{k: v for k, v in o.items() if k != 'fabric:load_conditions'}})
+for n, (ns, src, _) in SLICED.items():
+    item('sliced_green_' + n); cut(f'{ns}:{src}', 'sliced_green_' + n, 2, name='sliced_green_' + n)
+    if ns != 'gardendelight': only_with(D + f'recipe/cutting/sliced_green_{n}.json', ns)
+w(D + 'tags/item/sliced_green_fruits.json', {'values': [G('sliced_green_guava')] + [opt(G('sliced_green_' + n)) for n in SLICED if n != 'guava'] + [opt('muffins_thaidelight:raw_papaya_slice')]})
+SALT, CHILI, GREEN = '#gardendelight:salt', '#gardendelight:chili', '#gardendelight:sliced_green_fruits'
+# Ớt xay: chế tay từ hai quả ớt, hoặc giã bằng cối của Thai's
+w(D + 'tags/item/chili_powder.json', {'values': [G('ground_chili'), opt('mynethersdelight:pepper_powder')]})
+craft('ground_chili', CHILI, CHILI, count=2)
+w(D + 'recipe/ground_chili_from_mortar.json', {'type': 'muffins_thaidelight:mortar', 'category': 'misc', 'group': '', 'ingredients': [CHILI], 'result': {'count': 2, 'id': G('ground_chili')}}); only_with(D + 'recipe/ground_chili_from_mortar.json', 'muffins_thaidelight')
+CHILI = '#gardendelight:chili_powder'
+craft('green_fruit_salad', GREEN, GREEN, '#c:foods/cooked_pork', 'vietnamese_coriander', BOWL)
 craft('pepper_salt', 'black_pepper', SALT, count=2); craft('chili_salt', CHILI, SALT, count=2)
 for n, hot in (('pepper_salt', 'black_pepper'), ('chili_salt', CHILI)):   # không có Expanded hay Cultural Delights thì lấy muối từ tảo bẹ khô
     craft(n, hot, 'minecraft:dried_kelp', count=2, name=n + '_from_kelp')
@@ -16,7 +33,7 @@ craft('green_fruit_with_pepper_salt', GREEN, GREEN, 'pepper_salt'); craft('green
 craft('guava_with_pepper_salt', 'guava_slices', 'guava_slices', 'pepper_salt')
 
 # ---- Tô trộn ----
-w(D + 'tags/item/shaken_fruits.json', {'values': [GREEN, G('guava'), G('guava_slices'), G('strawberry'), G('pomelo_segment'), opt('#c:foods/fruits/mango'), opt('#c:foods/fruits/pineapple'), opt('#gardendelight:pineapple_slices')]})
+w(D + 'tags/item/shaken_fruits.json', {'values': [GREEN, G('guava_slices'), G('pomelo_segment'), '#gardendelight:pineapple_slices', opt('muffins_thaidelight:mango_slice'), opt('fruitsdelight:orange_slice')]})
 w(D + 'recipe/mixing_bowl.json', {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'key': {'S': 'minecraft:wooden_shovel', '#': '#minecraft:wooden_slabs', 'B': 'minecraft:bowl'}, 'pattern': [' S ', '#B#', ' # '], 'result': {'id': G('mixing_bowl'), 'count': 1}})
 drop_self('mixing_bowl'); w(A + 'items/mixing_bowl.json', {'model': {'type': 'minecraft:model', 'model': G('item/mixing_bowl')}})
 def cube(x0, y0, z0, x1, y1, z1, tex, faces='up down north south east west'):
@@ -54,16 +71,16 @@ for s in ('none', 'pepper', 'chili'):
 for k in range(3): parts.append({'when': {'spoons': str(k)}, 'apply': {'model': G(f'block/mixing_bowl_spoons{k}')}})
 w(A + 'blockstates/mixing_bowl.json', {'multipart': parts})
 
-# Cảnh trạm (Diegesis): bốn ô quả và ô muối nằm trong lòng tô, hai thìa cắm hai bên
-slot = lambda i, name, x, z, ghost: {'id': i, 'pos': [x, 7.2, z], 'slot': {'slot': name, 'size': 4, 'counts': 'never', 'idle_highlight': 0.25, 'ghost': ghost, 'ghost_alpha': 0.3}}
+# Cảnh trạm (Diegesis): bốn ô quả, ô muối và ô tiêu / ớt nằm trong lòng tô, hai thìa cắm hai bên
+slot = lambda i, name, x, z, ghost: {'id': i, 'pos': [x, 7.2, z], 'slot': {'slot': name, 'size': 3.4, 'counts': 'never', 'idle_highlight': 0.25, 'ghost': ghost, 'ghost_alpha': 0.3}}
 w(A + 'diegesis/scenes/mixing_bowl.json', {'$schema': 'https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json',
-  '$comment': 'Tô trộn: thả quả và muối vào lòng tô, giữ chuột trong tô cho hai thìa đảo lên xuống liên tục, rồi nhấn món đang nổi để múc bằng bát. Vùng work chỉ bật khi đủ đồ; Shift + nhấn đi xuyên qua nó tới các ô để lấy đồ lại.',
+  '$comment': 'Tô trộn: thả quả đã thái, muối và tiêu hoặc ớt xay vào lòng tô, giữ chuột trong tô cho hai thìa đảo lên xuống liên tục, rồi nhấn món đang nổi để múc bằng bát. Vùng work chỉ bật khi đủ đồ; Shift + nhấn đi xuyên qua nó tới các ô để lấy đồ lại.',
   'work_plane': 1, 'idle_visible': False,
   'camera': {'position': [8, 31, -13], 'target': [8, 5, 8], 'fov': 45},
   'nodes': [
     {'id': 'bowl', 'pos': [8, 0, 8], 'visual': {'block': 'gardendelight:mixing_bowl[spoons=3]'}, 'pickable': False},
-    *[slot(f'fruit_{i}', f'fruits[{i}]', x, z, ['#gardendelight:green_fruits']) for i, (x, z) in enumerate(((11, 5), (5, 5), (11, 11), (5, 11)))],
-    slot('salt', 'seasoning', 8, 8, ['gardendelight:pepper_salt', 'gardendelight:chili_salt']),
+    *[slot(f'fruit_{i}', f'fruits[{i}]', x, z, ['#gardendelight:sliced_green_fruits']) for i, (x, z) in enumerate(((11.2, 5.8), (4.8, 5.8), (11.2, 10.2), (4.8, 10.2)))],
+    slot('salt', 'salt', 8, 5.8, ['#gardendelight:salt']), slot('spice', 'spice', 8, 10.2, ['gardendelight:black_pepper', 'gardendelight:ground_chili']),
     *[{'id': f'spoon_{n}', 'pos': [x, 2.4, 8], 'visual': {'model': 'gardendelight:diegesis/mixing_spoon'}, 'pickable': False} for n, x in (('left', 11.5), ('right', 4.5))],
     {'id': 'mouth', 'drop_zone': 'fruits', 'collider': {'from': [2.5, 6.6, 2.5], 'to': [13.5, 7, 13.5]}},
     {'id': 'work', 'strokes': True, 'collider': {'from': [2, 0, 2], 'to': [14, 10, 14]}, 'tooltip': 'tooltip.gardendelight.mixing_bowl.mix'},
@@ -95,13 +112,15 @@ for n, (ages, ss, name) in FR.items():
       'trunk_provider': {'id': f'culturaldelights:{n}_log', 'properties': {'axis': 'y'}}})
 
 ITEMS = {'pepper_salt': ('Muối tiêu', 'Pepper Salt'), 'chili_salt': ('Muối ớt', 'Chili Salt'), 'pepper_shaken_fruit': ('Hoa quả lắc muối tiêu', 'Pepper Salt Shaken Fruit'), 'chili_shaken_fruit': ('Hoa quả lắc muối ớt', 'Chili Salt Shaken Fruit')}
+ITEMS['ground_chili'] = ('Ớt xay', 'Ground Chili'); ITEMS.update({'sliced_green_' + n: (v + ' thái lát', 'Sliced Green ' + n.capitalize()) for n, (_, _, v) in SLICED.items()})
 for i in ITEMS: item(i)
 tag(F + 'item/meals.json', G('pepper_shaken_fruit'), G('chili_shaken_fruit')); tag(M + 'block/mineable/axe.json', G('mixing_bowl'))
 adv('shaken_fruit', 'chili_shaken_fruit', 'leaf_fruit', ['pepper_shaken_fruit', 'chili_shaken_fruit'])
 p = D + 'advancement/shaken_fruit.json'; o = r(p); o['criteria'] = {k: {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'items': G(k)}]}} for k in ('pepper_shaken_fruit', 'chili_shaken_fruit')}; o['requirements'] = [['pepper_shaken_fruit', 'chili_shaken_fruit']]; w(p, o)
 lang_all(ITEMS, {'mixing_bowl': ('Tô trộn', 'Mixing Bowl'), **{'hanging_' + n: v[2] for n, v in FR.items()}}, {
-  'tooltip.gardendelight.mixing_bowl': ('Cho 2–4 quả và muối tiêu hoặc muối ớt, tay không nhấn để trộn, múc bằng bát', 'Add 2–4 fruits and pepper or chili salt, mix with an empty hand, serve with a bowl'),
+  'tooltip.gardendelight.mixing_bowl': ('Cho 2–4 miếng quả thái, muối, và tiêu đen hoặc ớt xay; trộn rồi múc bằng bát', 'Add 2–4 fruit slices, salt, and black pepper or ground chili; mix, then serve with a bowl'),
   'tooltip.gardendelight.mixing_bowl.mix': ('Giữ chuột để trộn (Shift + nhấn để lấy lại đồ)', 'Hold to mix (Shift-click to take things back)'),
-  'message.gardendelight.mixing_bowl.need': ('Cần ít nhất 2 quả và một phần muối tiêu hoặc muối ớt', 'Needs at least 2 fruits and pepper or chili salt'),
+  'message.gardendelight.mixing_bowl.need': ('Cần ít nhất 2 miếng quả thái, muối, và tiêu đen hoặc ớt xay', 'Needs at least 2 fruit slices, salt, and black pepper or ground chili'),
+  'message.gardendelight.mixing_bowl.slice': ('Thái quả trên thớt trước đã', 'Slice the fruit on a cutting board first'),
   'message.gardendelight.mixing_bowl.serve': ('Cần Bát để múc món trong tô', 'You need a bowl to serve this'),
   'advancements.gardendelight.shaken_fruit.title': ('Đảo đều tay', 'Toss It'), 'advancements.gardendelight.shaken_fruit.description': ('Làm một phần hoa quả lắc bằng tô trộn', 'Make shaken fruit in the mixing bowl')})

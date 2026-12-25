@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "Tô trộn: thả quả và muối vào lòng tô, giữ chuột trong tô cho hai thìa đảo lên xuống liên tục, rồi nhấn món đang nổi để múc bằng bát. Vùng work chỉ bật khi đủ đồ; Shift + nhấn đi xuyên qua nó tới các ô để lấy đồ lại.",
+  "$comment": "Tô trộn: thả quả đã thái, muối và tiêu hoặc ớt xay vào lòng tô, giữ chuột trong tô cho hai thìa đảo lên xuống liên tục, rồi nhấn món đang nổi để múc bằng bát. Vùng work chỉ bật khi đủ đồ; Shift + nhấn đi xuyên qua nó tới các ô để lấy đồ lại.",
   "work_plane": 1,
   "idle_visible": false,
   "camera": {
@@ -32,17 +32,17 @@
     {
       "id": "fruit_0",
       "pos": [
-        11,
+        11.2,
         7.2,
-        5
+        5.8
       ],
       "slot": {
         "slot": "fruits[0]",
-        "size": 4,
+        "size": 3.4,
         "counts": "never",
         "idle_highlight": 0.25,
         "ghost": [
-          "#gardendelight:green_fruits"
+          "#gardendelight:sliced_green_fruits"
         ],
         "ghost_alpha": 0.3
       }
@@ -50,17 +50,17 @@
     {
       "id": "fruit_1",
       "pos": [
-        5,
+        4.8,
         7.2,
-        5
+        5.8
       ],
       "slot": {
         "slot": "fruits[1]",
-        "size": 4,
+        "size": 3.4,
         "counts": "never",
         "idle_highlight": 0.25,
         "ghost": [
-          "#gardendelight:green_fruits"
+          "#gardendelight:sliced_green_fruits"
         ],
         "ghost_alpha": 0.3
       }
@@ -68,17 +68,17 @@
     {
       "id": "fruit_2",
       "pos": [
-        11,
+        11.2,
         7.2,
-        11
+        10.2
       ],
       "slot": {
         "slot": "fruits[2]",
-        "size": 4,
+        "size": 3.4,
         "counts": "never",
         "idle_highlight": 0.25,
         "ghost": [
-          "#gardendelight:green_fruits"
+          "#gardendelight:sliced_green_fruits"
         ],
         "ghost_alpha": 0.3
       }
@@ -86,17 +86,17 @@
     {
       "id": "fruit_3",
       "pos": [
-        5,
+        4.8,
         7.2,
-        11
+        10.2
       ],
       "slot": {
         "slot": "fruits[3]",
-        "size": 4,
+        "size": 3.4,
         "counts": "never",
         "idle_highlight": 0.25,
         "ghost": [
-          "#gardendelight:green_fruits"
+          "#gardendelight:sliced_green_fruits"
         ],
         "ghost_alpha": 0.3
       }
@@ -106,16 +106,34 @@
       "pos": [
         8,
         7.2,
-        8
+        5.8
       ],
       "slot": {
-        "slot": "seasoning",
-        "size": 4,
+        "slot": "salt",
+        "size": 3.4,
         "counts": "never",
         "idle_highlight": 0.25,
         "ghost": [
-          "gardendelight:pepper_salt",
-          "gardendelight:chili_salt"
+          "#gardendelight:salt"
+        ],
+        "ghost_alpha": 0.3
+      }
+    },
+    {
+      "id": "spice",
+      "pos": [
+        8,
+        7.2,
+        10.2
+      ],
+      "slot": {
+        "slot": "spice",
+        "size": 3.4,
+        "counts": "never",
+        "idle_highlight": 0.25,
+        "ghost": [
+          "gardendelight:black_pepper",
+          "gardendelight:ground_chili"
         ],
         "ghost_alpha": 0.3
       }

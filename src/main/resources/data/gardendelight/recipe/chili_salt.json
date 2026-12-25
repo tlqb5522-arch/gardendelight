@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "#gardendelight:chili",
+    "#gardendelight:chili_powder",
     "#gardendelight:salt"
   ],
   "result": {

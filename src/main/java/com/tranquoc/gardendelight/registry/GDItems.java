@@ -200,6 +200,17 @@ public final class GDItems {
     // Quả hái lúc còn xanh
     public static final Item GREEN_GUAVA = register("green_guava", Item::new, hint("green_fruit", food(GDFoods.GREEN_GUAVA, null).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
     public static final Item YOUNG_JACKFRUIT = register("young_jackfruit", Item::new, hint("green_fruit", new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    // Quả xanh thái lát, cho vào tô trộn, chấm muối, làm gỏi. Quả của mod khác thì chỉ có miếng thái khi cài mod đó
+    public static final Item SLICED_GREEN_GUAVA = slicedFruit("guava");
+
+    static {
+        if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("fruitsdelight")) {
+            for (String fruit : new String[]{"apple", "pear", "hawberry", "persimmon", "peach", "orange", "mangosteen", "bayberry", "kiwi", "fig"}) slicedFruit(fruit);
+        }
+        if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("muffins_thaidelight")) slicedFruit("mango");
+    }
+
+    public static final Item GROUND_CHILI = register("ground_chili", Item::new, new Item.Properties());
     // Muối chấm: tiêu hoặc ớt trộn với muối
     public static final Item PEPPER_SALT = register("pepper_salt", Item::new, new Item.Properties());
     public static final Item CHILI_SALT = register("chili_salt", Item::new, new Item.Properties());
@@ -345,6 +356,10 @@ public final class GDItems {
             bowl(GDFoods.GREEN_FRUIT_SALAD, FoodValues.ConsumableValues.MIXED_SALAD));
     public static final Item YOUNG_JACKFRUIT_SALAD = register("young_jackfruit_salad", props -> new ConsumableItem(props, true),
             bowl(GDFoods.YOUNG_JACKFRUIT_SALAD, FoodValues.ConsumableValues.MIXED_SALAD));
+
+    private static Item slicedFruit(String fruit) {
+        return register("sliced_green_" + fruit, Item::new, food(GDFoods.SLICED_GREEN_FRUIT, FoodValues.ConsumableValues.FAST_FOOD).compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    }
 
     /** Dòng chú thích cách trồng dưới tên vật phẩm. */
     private static Item.Properties hint(String name, Item.Properties properties) {

@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
@@ -26,19 +27,27 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-/** Ruột tô trộn: ô 0–3 là quả, ô 4 là muối; trộn đủ thì đổi hết thành món, cứ hai quả được một phần. */
+/** Ruột tô trộn: ô 0–3 là quả đã thái, ô 4 là muối, ô 5 là tiêu đen hoặc ớt xay; trộn đủ thì đổi hết thành món, cứ hai miếng được một phần. */
 public class MixingBowlBlockEntity extends BlockEntity implements Container {
     public static final int FRUIT_SLOTS = 4;
-    public static final int SEASONING_SLOT = 4;
+    public static final int SALT_SLOT = 4;
+    public static final int SPICE_SLOT = 5;
     public static final int MIXES = 6;
-    public static final TagKey<Item> FRUITS = TagKey.create(Registries.ITEM, GardenDelight.id("shaken_fruits"));
-    private final NonNullList<ItemStack> items = NonNullList.withSize(FRUIT_SLOTS + 1, ItemStack.EMPTY);
+    public static final TagKey<Item> FRUITS = tag("shaken_fruits");
+    /** Quả còn nguyên, phải thái trước khi cho vào tô. */
+    public static final TagKey<Item> WHOLE_FRUITS = tag("green_fruits");
+    private static final TagKey<Item> SALT = tag("salt");
+    private static final TagKey<Item> CHILI_POWDER = tag("chili_powder");
+    /** Không có mod nào cho muối thì dùng tảo bẹ khô, như công thức muối tiêu. */
+    private static final boolean KELP_SALT = !FabricLoader.getInstance().isModLoaded("expandeddelight") && !FabricLoader.getInstance().isModLoaded("culturaldelights");
+    private final NonNullList<ItemStack> items = NonNullList.withSize(FRUIT_SLOTS + 2, ItemStack.EMPTY);
     private ItemStack dish = ItemStack.EMPTY;
     private int mixes;
     private long lastMix;
@@ -53,8 +62,20 @@ public class MixingBowlBlockEntity extends BlockEntity implements Container {
         return stack.is(FRUITS);
     }
 
-    public static boolean isSeasoning(ItemStack stack) {
-        return stack.is(GDItems.PEPPER_SALT) || stack.is(GDItems.CHILI_SALT);
+    private static TagKey<Item> tag(String name) {
+        return TagKey.create(Registries.ITEM, GardenDelight.id(name));
+    }
+
+    public static boolean isSalt(ItemStack stack) {
+        return stack.is(SALT) || KELP_SALT && stack.is(Items.DRIED_KELP);
+    }
+
+    public static boolean isSpice(ItemStack stack) {
+        return stack.is(GDItems.BLACK_PEPPER) || isChili(stack);
+    }
+
+    private static boolean isChili(ItemStack stack) {
+        return stack.is(CHILI_POWDER);
     }
 
     /** Món đã trộn xong đang nằm trong tô (rỗng nếu chưa). */
@@ -66,9 +87,9 @@ public class MixingBowlBlockEntity extends BlockEntity implements Container {
         return !this.dish.isEmpty();
     }
 
-    /** Có ít nhất hai quả và đã rắc muối. */
+    /** Có ít nhất hai miếng quả, muối, và tiêu đen hoặc ớt xay. */
     public boolean isReady() {
-        return !this.isMixed() && this.fruitCount() >= 2 && !this.items.get(SEASONING_SLOT).isEmpty();
+        return !this.isMixed() && this.fruitCount() >= 2 && !this.items.get(SALT_SLOT).isEmpty() && !this.items.get(SPICE_SLOT).isEmpty();
     }
 
     private int fruitCount() {
@@ -133,7 +154,7 @@ public class MixingBowlBlockEntity extends BlockEntity implements Container {
     private ItemStack cook() {
         Set<Item> kinds = new LinkedHashSet<>();
         for (int i = 0; i < FRUIT_SLOTS; i++) if (!this.items.get(i).isEmpty()) kinds.add(this.items.get(i).getItem());
-        boolean chili = this.items.get(SEASONING_SLOT).is(GDItems.CHILI_SALT);
+        boolean chili = isChili(this.items.get(SPICE_SLOT));
         ItemStack result = new ItemStack(chili ? GDItems.CHILI_SHAKEN_FRUIT : GDItems.PEPPER_SHAKEN_FRUIT, (this.fruitCount() + 1) / 2);
         result.set(DataComponents.CONSUMABLE, GDFoods.shakenFruit(chili, kinds.size()));
         List<Component> lore = new ArrayList<>();
@@ -158,9 +179,9 @@ public class MixingBowlBlockEntity extends BlockEntity implements Container {
         if (!(this.level instanceof ServerLevel server) || this.isRemoved()) return;
         BlockState state = this.getBlockState();
         if (!state.is(GDBlocks.MIXING_BOWL)) return;
-        ItemStack salt = this.items.get(SEASONING_SLOT);
-        boolean chili = salt.is(GDItems.CHILI_SALT) || this.dish.is(GDItems.CHILI_SHAKEN_FRUIT);
-        boolean pepper = salt.is(GDItems.PEPPER_SALT) || this.dish.is(GDItems.PEPPER_SHAKEN_FRUIT);
+        ItemStack spice = this.items.get(SPICE_SLOT);
+        boolean chili = isChili(spice) || this.dish.is(GDItems.CHILI_SHAKEN_FRUIT);
+        boolean pepper = spice.is(GDItems.BLACK_PEPPER) || this.dish.is(GDItems.PEPPER_SHAKEN_FRUIT);
         BlockState shown = state.setValue(MixingBowlBlock.MIXED, this.isMixed())
                 .setValue(MixingBowlBlock.FRUITS, this.isMixed() ? Math.min(4, this.dish.getCount() * 2) : this.fruitCount())
                 .setValue(MixingBowlBlock.SEASONING, chili ? MixingBowlBlock.Seasoning.CHILI : pepper ? MixingBowlBlock.Seasoning.PEPPER : MixingBowlBlock.Seasoning.NONE);
@@ -240,7 +261,11 @@ public class MixingBowlBlockEntity extends BlockEntity implements Container {
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        return !this.isMixed() && (slot == SEASONING_SLOT ? isSeasoning(stack) : isFruit(stack));
+        return !this.isMixed() && switch (slot) {
+            case SALT_SLOT -> isSalt(stack);
+            case SPICE_SLOT -> isSpice(stack);
+            default -> isFruit(stack);
+        };
     }
 
     @Override

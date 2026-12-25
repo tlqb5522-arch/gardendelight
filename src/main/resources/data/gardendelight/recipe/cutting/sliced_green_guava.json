@@ -1,0 +1,15 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    "gardendelight:green_guava"
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 2,
+        "id": "gardendelight:sliced_green_guava"
+      }
+    }
+  ],
+  "tool": "#c:tools/knife"
+}
