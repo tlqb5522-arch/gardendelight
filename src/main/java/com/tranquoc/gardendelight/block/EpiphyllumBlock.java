@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -32,7 +33,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Hoa quỳnh: xương rồng lá dẹt mọc trên Đá End, cát, đất. age 2 là nụ, age 3 là hoa nở phát sáng; nụ chỉ nở khi trời tối (ở The End thì lúc nào cũng nở). */
 public class EpiphyllumBlock extends VegetationBlock implements BonemealableBlock {
-    public static final IntegerProperty AGE = IntegerProperty.create("age", 0, 3);
+    public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
     public static final int BUD_AGE = 2;
     public static final int MAX_AGE = 3;
     public static final TagKey<Block> GROWS_ON = TagKey.create(Registries.BLOCK, GardenDelight.id("epiphyllum_grows_on"));

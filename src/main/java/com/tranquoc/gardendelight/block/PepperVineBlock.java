@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -39,7 +40,7 @@ import org.jspecify.annotations.Nullable;
  * age: 0 mầm, 1 dây non, 2 ra hoa, 3 chín (hái bằng chuột phải, dây giữ lại và ra quả tiếp).
  */
 public class PepperVineBlock extends HorizontalDirectionalBlock implements BonemealableBlock {
-    public static final IntegerProperty AGE = IntegerProperty.create("age", 0, 3);
+    public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
     public static final int MAX_AGE = 3;
     public static final int MAX_HEIGHT = 5;
     private static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateHorizontal(Block.box(1.0, 0.0, 0.0, 15.0, 16.0, 3.0));

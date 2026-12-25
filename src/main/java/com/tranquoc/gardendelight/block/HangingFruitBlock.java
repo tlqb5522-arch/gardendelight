@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -42,7 +43,7 @@ import org.jspecify.annotations.Nullable;
  * Quả treo dưới tán để lâu thì tự rụng, mỗi quả rụng có 30% bị hỏng.
  */
 public class HangingFruitBlock extends Block implements BonemealableBlock {
-    public static final IntegerProperty AGE = IntegerProperty.create("age", 0, 2);
+    public static final IntegerProperty AGE = BlockStateProperties.AGE_2;
     private static final TagKey<Item> KNIVES = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "tools/knife"));
     private final Supplier<ItemLike> fruit;
     private final @Nullable Supplier<ItemLike> greenFruit;
