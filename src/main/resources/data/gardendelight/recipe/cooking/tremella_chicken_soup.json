@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "gardendelight:dried_tremella",
+    "gardendelight:dried_tremella",
+    "#c:foods/raw_chicken",
+    "#c:crops/carrot",
+    "gardendelight:green_onion"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:tremella_chicken_soup",
+    "count": 1
+  }
+}

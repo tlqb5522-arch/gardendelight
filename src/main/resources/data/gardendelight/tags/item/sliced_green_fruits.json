@@ -45,6 +45,7 @@
       "id": "gardendelight:sliced_green_mango",
       "required": false
     },
+    "gardendelight:sliced_green_starfruit",
     {
       "id": "muffins_thaidelight:raw_papaya_slice",
       "required": false

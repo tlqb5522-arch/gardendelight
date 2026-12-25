@@ -168,6 +168,42 @@ public final class GDFoods {
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.ABSORPTION, 3600, 1)))
             .build();
 
+    // Đợt 5 (The End)
+    public static final FoodProperties STARFRUIT = food(4, 0.3F);
+    public static final FoodProperties STARFRUIT_SLICES = food(2, 0.3F);
+    public static final FoodProperties STARFRUIT_JUICE = food(3, 0.4F);
+    public static final FoodProperties STARFRUIT_JAM = food(4, 0.4F);
+    public static final FoodProperties STARFRUIT_FISH_SOUP = food(12, 0.8F);
+    public static final FoodProperties STARFRUIT_BEEF = food(13, 0.8F);
+    public static final FoodProperties EPIPHYLLUM_SOUP = food(10, 0.7F);
+    public static final FoodProperties EPIPHYLLUM_EGGS = food(8, 0.7F);
+    public static final FoodProperties TREMELLA_CHE = food(9, 0.7F);
+    public static final FoodProperties TREMELLA_CHICKEN_SOUP = food(13, 0.9F);
+    public static final FoodProperties TREMELLA_SALAD = food(9, 0.7F);
+    public static final FoodProperties STARLIGHT_CHE = food(10, 0.8F);
+
+    // Khế nhảy cao, hoa quỳnh nhìn trong đêm, nấm tuyết rơi nhẹ như tuyết
+    public static final Consumable STARFRUIT_JUICE_DRINK = Consumables.defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 1200, 0)))
+            .build();
+    public static final Consumable EPIPHYLLUM_TEA_DRINK = Consumables.defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 3600, 0)))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.COMFORT, 1200, 0, false, false)))
+            .build();
+    public static final Consumable EPIPHYLLUM_SOUP_EFFECT = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION, 0, false, false)))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 2400, 0)))
+            .build();
+    public static final Consumable TREMELLA_CHE_EFFECT = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModEffects.COMFORT, FoodValues.MEDIUM_DURATION, 0, false, false)))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 1200, 0)))
+            .build();
+    public static final Consumable STARLIGHT_CHE_EFFECT = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 3600, 1)))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 3600, 0)))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 3600, 0)))
+            .build();
+
     // Quả xanh
     public static final FoodProperties GREEN_GUAVA = food(2, 0.2F);
     public static final FoodProperties SLICED_GREEN_FRUIT = food(1, 0.2F);

@@ -1,0 +1,16 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "gardendelight:epiphyllum_flower",
+    "#minecraft:eggs",
+    "#minecraft:eggs",
+    "gardendelight:green_onion"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:epiphyllum_eggs",
+    "count": 1
+  }
+}

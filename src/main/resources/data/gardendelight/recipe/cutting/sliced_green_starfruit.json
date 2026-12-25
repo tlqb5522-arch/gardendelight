@@ -1,0 +1,15 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    "gardendelight:green_starfruit"
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 2,
+        "id": "gardendelight:sliced_green_starfruit"
+      }
+    }
+  ],
+  "tool": "#c:tools/knife"
+}

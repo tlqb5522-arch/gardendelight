@@ -4,6 +4,7 @@ import net.minecraft.world.level.material.MapColor;
 import com.tranquoc.gardendelight.GardenDelight;
 import com.tranquoc.gardendelight.block.BananaCanopyBlock;
 import com.tranquoc.gardendelight.block.BananaStalkBlock;
+import com.tranquoc.gardendelight.block.EpiphyllumBlock;
 import com.tranquoc.gardendelight.block.FruitLeavesBlock;
 import com.tranquoc.gardendelight.block.GardenCropBlock;
 import com.tranquoc.gardendelight.block.HangingFruitBlock;
@@ -22,6 +23,7 @@ import com.tranquoc.gardendelight.block.TeaDryingTrayBlock;
 import com.tranquoc.gardendelight.block.TeapotBlock;
 import com.tranquoc.gardendelight.block.TrellisBlock;
 import com.tranquoc.gardendelight.block.TrellisCropBlock;
+import com.tranquoc.gardendelight.block.TremellaBlock;
 import com.tranquoc.gardendelight.block.WaterSpinachCropBlock;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -121,9 +123,8 @@ public final class GDBlocks {
     // Đợt 5 (Nether): lựu, linh chi, hoa tiêu
     public static final Block HANGING_POMEGRANATE = hanging("pomegranate", () -> GDItems.POMEGRANATE, null, 1, 2, MapColor.COLOR_PINK);
     public static final Block POMEGRANATE_LEAVES = register("pomegranate_leaves", p -> new FruitLeavesBlock(FruitLeavesBlock.Hang.BELOW, () -> HANGING_POMEGRANATE, p),
-            BlockBehaviour.Properties.of().mapColor(MapColor.WARPED_NYLIUM).strength(0.2F).randomTicks().sound(net.minecraft.world.level.block.SoundType.GRASS).noOcclusion()
-                    .isSuffocating((state, level, pos) -> false).isRedstoneConductor((state, level, pos) -> false).pushReaction(PushReaction.POPPED));
-    public static final Block POMEGRANATE_SAPLING = register("pomegranate_sapling", p -> new NetherSaplingBlock(grower("pomegranate"), p), saplingProperties());
+            fireproofLeaves(MapColor.WARPED_NYLIUM));
+    public static final Block POMEGRANATE_SAPLING = register("pomegranate_sapling", p -> new NetherSaplingBlock(grower("pomegranate"), soil("pomegranate"), p), saplingProperties());
     public static final Block POMEGRANATE_CRATE = crate("pomegranate_crate");
     public static final Block LINGZHI = register("lingzhi", p -> new LingzhiBlock(() -> GDItems.LINGZHI, p),
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.3F).sound(net.minecraft.world.level.block.SoundType.FUNGUS).noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
@@ -132,6 +133,17 @@ public final class GDBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).sound(net.minecraft.world.level.block.SoundType.SWEET_BERRY_BUSH).noCollision().noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
     public static final Block SICHUAN_PEPPER_BAG = register("sichuan_pepper_bag", Block::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.white()));
+    // Đợt 5 (The End): khế, hoa quỳnh, nấm tuyết
+    public static final Block HANGING_STARFRUIT = hanging("starfruit", () -> GDItems.STARFRUIT, () -> GDItems.GREEN_STARFRUIT, 1, 2, MapColor.COLOR_YELLOW);
+    public static final Block STARFRUIT_LEAVES = register("starfruit_leaves", p -> new FruitLeavesBlock(FruitLeavesBlock.Hang.BELOW, () -> HANGING_STARFRUIT, p),
+            fireproofLeaves(MapColor.COLOR_PURPLE));
+    public static final Block STARFRUIT_SAPLING = register("starfruit_sapling", p -> new NetherSaplingBlock(grower("starfruit"), soil("starfruit"), p), saplingProperties());
+    public static final Block STARFRUIT_CRATE = crate("starfruit_crate");
+    public static final Block EPIPHYLLUM = register("epiphyllum", p -> new EpiphyllumBlock(() -> GDItems.EPIPHYLLUM_FLOWER, p),
+            BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).lightLevel(EpiphyllumBlock::lightLevel).sound(net.minecraft.world.level.block.SoundType.GRASS).noCollision().noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
+    public static final Block TREMELLA = register("tremella", p -> new TremellaBlock(() -> GDItems.TREMELLA, p),
+            BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.3F).sound(net.minecraft.world.level.block.SoundType.FUNGUS).noCollision().noOcclusion().randomTicks().pushReaction(PushReaction.POPPED));
+    public static final Block TREMELLA_CRATE = crate("tremella_crate");
     // Tô trộn hoa quả lắc
     public static final Block MIXING_BOWL = register("mixing_bowl", MixingBowlBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.8F).sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion().ignitedByLava());
@@ -228,6 +240,16 @@ public final class GDBlocks {
     /** Cây non: mọc thành cây theo feature gardendelight:sapling/<loại>_tree (thấp hơn cây mọc tự nhiên một chút, với tới quả). */
     private static Block sapling(String kind) {
         return register(kind + "_sapling", p -> new SaplingBlock(grower(kind), p), saplingProperties());
+    }
+
+    private static net.minecraft.tags.TagKey<Block> soil(String kind) {
+        return net.minecraft.tags.TagKey.create(Registries.BLOCK, GardenDelight.id(kind + "_grows_on"));
+    }
+
+    /** Lá của cây ở Nether, The End: màu riêng, không bắt lửa. */
+    private static BlockBehaviour.Properties fireproofLeaves(MapColor color) {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(0.2F).randomTicks().sound(net.minecraft.world.level.block.SoundType.GRASS).noOcclusion()
+                .isSuffocating((state, level, pos) -> false).isRedstoneConductor((state, level, pos) -> false).pushReaction(PushReaction.POPPED);
     }
 
     private static TreeGrower grower(String kind) {

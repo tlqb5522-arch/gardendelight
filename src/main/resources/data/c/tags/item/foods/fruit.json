@@ -9,6 +9,9 @@
     "gardendelight:guava",
     "gardendelight:guava_slices",
     "gardendelight:pomegranate_seeds",
-    "gardendelight:green_guava"
+    "gardendelight:green_guava",
+    "gardendelight:starfruit",
+    "gardendelight:starfruit_slices",
+    "gardendelight:green_starfruit"
   ]
 }

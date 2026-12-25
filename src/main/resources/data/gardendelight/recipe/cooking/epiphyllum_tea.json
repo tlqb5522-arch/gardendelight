@@ -1,0 +1,14 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "gardendelight:epiphyllum_flower",
+    "gardendelight:epiphyllum_flower"
+  ],
+  "recipe_book_tab": "drinks",
+  "result": {
+    "id": "gardendelight:epiphyllum_tea",
+    "count": 1
+  }
+}

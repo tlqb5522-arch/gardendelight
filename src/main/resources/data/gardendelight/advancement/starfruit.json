@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:starfruit"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.starfruit.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.starfruit.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gardendelight:starfruit"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "gardendelight:leaf_fruit"
+}

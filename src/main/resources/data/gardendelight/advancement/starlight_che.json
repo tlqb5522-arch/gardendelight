@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:starlight_che"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.starlight_che.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.starlight_che.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gardendelight:starlight_che"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "gardendelight:end_garden"
+}

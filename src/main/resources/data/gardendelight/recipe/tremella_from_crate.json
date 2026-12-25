@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:tremella_crate"
+  ],
+  "result": {
+    "id": "gardendelight:tremella",
+    "count": 9
+  }
+}

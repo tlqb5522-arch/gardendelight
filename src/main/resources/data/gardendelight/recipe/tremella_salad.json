@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:tremella",
+    "gardendelight:starfruit_slices",
+    "#c:foods/cooked_chicken",
+    "gardendelight:vietnamese_coriander",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "gardendelight:tremella_salad",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "gardendelight:starfruit_slices",
+    "gardendelight:starfruit_slices",
+    "gardendelight:starfruit_slices",
+    "minecraft:sugar"
+  ],
+  "recipe_book_tab": "drinks",
+  "result": {
+    "id": "gardendelight:starfruit_jam",
+    "count": 1
+  }
+}

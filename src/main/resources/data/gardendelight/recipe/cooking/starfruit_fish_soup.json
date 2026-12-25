@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "#c:foods/raw_fish",
+    "gardendelight:starfruit_slices",
+    "gardendelight:starfruit_slices",
+    "#c:crops/tomato",
+    "gardendelight:culantro"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:starfruit_fish_soup",
+    "count": 1
+  }
+}

@@ -10,13 +10,13 @@ w(D + 'tags/item/salt.json', {'values': [opt('#c:dusts/salt'), opt('#c:salts'), 
 SLICED = {'guava': ('gardendelight', 'green_guava', 'Ổi xanh'), 'apple': ('fruitsdelight', 'green_apple', 'Táo xanh'), 'pear': ('fruitsdelight', 'green_pear', 'Lê xanh'),
           'hawberry': ('fruitsdelight', 'green_hawberry', 'Sơn tra xanh'), 'persimmon': ('fruitsdelight', 'green_persimmon', 'Hồng xanh'), 'peach': ('fruitsdelight', 'green_peach', 'Đào xanh'),
           'orange': ('fruitsdelight', 'green_orange', 'Cam xanh'), 'mangosteen': ('fruitsdelight', 'green_mangosteen', 'Măng cụt xanh'), 'bayberry': ('fruitsdelight', 'green_bayberry', 'Thanh mai xanh'),
-          'kiwi': ('fruitsdelight', 'green_kiwi', 'Kiwi xanh'), 'fig': ('fruitsdelight', 'green_fig', 'Sung xanh'), 'mango': ('muffins_thaidelight', 'green_mango', 'Xoài xanh')}
+          'kiwi': ('fruitsdelight', 'green_kiwi', 'Kiwi xanh'), 'fig': ('fruitsdelight', 'green_fig', 'Sung xanh'), 'mango': ('muffins_thaidelight', 'green_mango', 'Xoài xanh'), 'starfruit': ('gardendelight', 'green_starfruit', 'Khế xanh')}
 def only_with(p, *mods):
     o = r(p); w(p, {'fabric:load_conditions': [{'condition': 'fabric:all_mods_loaded', 'values': list(mods)}], **{k: v for k, v in o.items() if k != 'fabric:load_conditions'}})
 for n, (ns, src, _) in SLICED.items():
     item('sliced_green_' + n); cut(f'{ns}:{src}', 'sliced_green_' + n, 2, name='sliced_green_' + n)
     if ns != 'gardendelight': only_with(D + f'recipe/cutting/sliced_green_{n}.json', ns)
-w(D + 'tags/item/sliced_green_fruits.json', {'values': [G('sliced_green_guava')] + [opt(G('sliced_green_' + n)) for n in SLICED if n != 'guava'] + [opt('muffins_thaidelight:raw_papaya_slice')]})
+w(D + 'tags/item/sliced_green_fruits.json', {'values': [G('sliced_green_' + n) if SLICED[n][0] == 'gardendelight' else opt(G('sliced_green_' + n)) for n in SLICED] + [opt('muffins_thaidelight:raw_papaya_slice')]})
 SALT, CHILI, GREEN = '#gardendelight:salt', '#gardendelight:chili', '#gardendelight:sliced_green_fruits'
 # Ớt xay: chế tay từ hai quả ớt, hoặc giã bằng cối của Thai's
 w(D + 'tags/item/chili_powder.json', {'values': [G('ground_chili'), opt('mynethersdelight:pepper_powder')]})
@@ -33,7 +33,7 @@ craft('green_fruit_with_pepper_salt', GREEN, GREEN, 'pepper_salt'); craft('green
 craft('guava_with_pepper_salt', 'guava_slices', 'guava_slices', 'pepper_salt')
 
 # ---- Tô trộn ----
-w(D + 'tags/item/shaken_fruits.json', {'values': [GREEN, G('guava_slices'), G('pomelo_segment'), '#gardendelight:pineapple_slices', opt('muffins_thaidelight:mango_slice'), opt('fruitsdelight:orange_slice')]})
+w(D + 'tags/item/shaken_fruits.json', {'values': [GREEN, G('guava_slices'), G('pomelo_segment'), G('starfruit_slices'), '#gardendelight:pineapple_slices', opt('muffins_thaidelight:mango_slice'), opt('fruitsdelight:orange_slice')]})
 w(D + 'recipe/mixing_bowl.json', {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'key': {'S': 'minecraft:wooden_shovel', '#': '#minecraft:wooden_slabs', 'B': 'minecraft:bowl'}, 'pattern': [' S ', '#B#', ' # '], 'result': {'id': G('mixing_bowl'), 'count': 1}})
 drop_self('mixing_bowl'); w(A + 'items/mixing_bowl.json', {'model': {'type': 'minecraft:model', 'model': G('item/mixing_bowl')}})
 def cube(x0, y0, z0, x1, y1, z1, tex, faces='up down north south east west'):

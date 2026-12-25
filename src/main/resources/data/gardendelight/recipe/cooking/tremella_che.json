@@ -1,0 +1,16 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "gardendelight:dried_tremella",
+    "gardendelight:lotus_seeds",
+    "gardendelight:lotus_seeds",
+    "minecraft:sugar"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:tremella_che",
+    "count": 1
+  }
+}

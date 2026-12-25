@@ -196,12 +196,25 @@ public final class GDItems {
     public static final Item DRIED_LINGZHI = register("dried_lingzhi", Item::new, new Item.Properties());
     public static final Item SICHUAN_PEPPER_BAG = blockItem(GDBlocks.SICHUAN_PEPPER_BAG, new Item.Properties());
     public static final Item SICHUAN_PEPPERCORNS = seed("sichuan_peppercorns", GDBlocks.SICHUAN_PEPPER_BUSH, hint("sichuan_peppercorns", villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW))));
+    // Đợt 5 (The End): khế, hoa quỳnh (mọc trên Đá End), nấm tuyết (bám cây điệp hợp, purpur)
+    public static final Item STARFRUIT_SAPLING = blockItem(GDBlocks.STARFRUIT_SAPLING, hint("starfruit_sapling", new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)));
+    public static final Item STARFRUIT_LEAVES = blockItem(GDBlocks.STARFRUIT_LEAVES, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item STARFRUIT_CRATE = blockItem(GDBlocks.STARFRUIT_CRATE, new Item.Properties());
+    public static final Item STARFRUIT = register("starfruit", Item::new, villager(food(GDFoods.STARFRUIT, null).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item GREEN_STARFRUIT = register("green_starfruit", Item::new, food(GDFoods.GREEN_GUAVA, null).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item STARFRUIT_SLICES = register("starfruit_slices", Item::new, food(GDFoods.STARFRUIT_SLICES, FoodValues.ConsumableValues.FAST_FOOD).compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
+    public static final Item EPIPHYLLUM_CUTTING = seed("epiphyllum_cutting", GDBlocks.EPIPHYLLUM, hint("epiphyllum_cutting", new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM)));
+    public static final Item EPIPHYLLUM_FLOWER = register("epiphyllum_flower", Item::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item TREMELLA_CRATE = blockItem(GDBlocks.TREMELLA_CRATE, new Item.Properties());
+    public static final Item TREMELLA = seed("tremella", GDBlocks.TREMELLA, hint("tremella", new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item DRIED_TREMELLA = register("dried_tremella", Item::new, new Item.Properties());
 
     // Quả hái lúc còn xanh
     public static final Item GREEN_GUAVA = register("green_guava", Item::new, hint("green_fruit", food(GDFoods.GREEN_GUAVA, null).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
     public static final Item YOUNG_JACKFRUIT = register("young_jackfruit", Item::new, hint("green_fruit", new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
     // Quả xanh thái lát, cho vào tô trộn, chấm muối, làm gỏi. Quả của mod khác thì chỉ có miếng thái khi cài mod đó
     public static final Item SLICED_GREEN_GUAVA = slicedFruit("guava");
+    public static final Item SLICED_GREEN_STARFRUIT = slicedFruit("starfruit");
 
     static {
         if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("fruitsdelight")) {
@@ -356,6 +369,30 @@ public final class GDItems {
             bowl(GDFoods.GREEN_FRUIT_SALAD, FoodValues.ConsumableValues.MIXED_SALAD));
     public static final Item YOUNG_JACKFRUIT_SALAD = register("young_jackfruit_salad", props -> new ConsumableItem(props, true),
             bowl(GDFoods.YOUNG_JACKFRUIT_SALAD, FoodValues.ConsumableValues.MIXED_SALAD));
+
+    // Món từ cây The End
+    public static final Item STARFRUIT_JUICE = register("starfruit_juice", props -> new ConsumableItem(props, true),
+            drink(GDFoods.STARFRUIT_JUICE, GDFoods.STARFRUIT_JUICE_DRINK));
+    public static final Item STARFRUIT_JAM = register("starfruit_jam", props -> new ConsumableItem(props, true),
+            food(GDFoods.STARFRUIT_JAM, null).craftRemainder(Items.GLASS_BOTTLE).stacksTo(16));
+    public static final Item STARFRUIT_FISH_SOUP = register("starfruit_fish_soup", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.STARFRUIT_FISH_SOUP, FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION));
+    public static final Item STARFRUIT_BEEF = register("starfruit_beef", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.STARFRUIT_BEEF, FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION));
+    public static final Item EPIPHYLLUM_TEA = register("epiphyllum_tea", props -> new ConsumableItem(props, true),
+            drink(GDFoods.LINGZHI_TEA, GDFoods.EPIPHYLLUM_TEA_DRINK));
+    public static final Item EPIPHYLLUM_SOUP = register("epiphyllum_soup", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.EPIPHYLLUM_SOUP, GDFoods.EPIPHYLLUM_SOUP_EFFECT));
+    public static final Item EPIPHYLLUM_EGGS = register("epiphyllum_eggs", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.EPIPHYLLUM_EGGS, FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION));
+    public static final Item TREMELLA_CHE = register("tremella_che", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.TREMELLA_CHE, GDFoods.TREMELLA_CHE_EFFECT));
+    public static final Item TREMELLA_CHICKEN_SOUP = register("tremella_chicken_soup", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.TREMELLA_CHICKEN_SOUP, FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION));
+    public static final Item TREMELLA_SALAD = register("tremella_salad", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.TREMELLA_SALAD, FoodValues.ConsumableValues.MIXED_SALAD));
+    public static final Item STARLIGHT_CHE = register("starlight_che", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.STARLIGHT_CHE, GDFoods.STARLIGHT_CHE_EFFECT));
 
     private static Item slicedFruit(String fruit) {
         return register("sliced_green_" + fruit, Item::new, food(GDFoods.SLICED_GREEN_FRUIT, FoodValues.ConsumableValues.FAST_FOOD).compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
