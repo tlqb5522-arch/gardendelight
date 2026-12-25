@@ -19,14 +19,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * Tô trộn kiểu Hands-on Delight, dựng trên Diegesis: camera lại gần, thả quả và muối vào tô, cầm tô lắc qua lắc lại, rồi nhấn món để múc.
- * Chỉ được gọi khi có cài Diegesis (xem GardenDelight). Lắc và nấu dùng chung mã với {@link MixingBowlBlockEntity}.
+ * Tô trộn kiểu Hands-on Delight, dựng trên Diegesis: camera lại gần, thả quả và muối vào tô, giữ chuột cho hai thìa đảo, rồi nhấn món để múc.
+ * Chỉ được gọi khi có cài Diegesis (xem GardenDelight). Trộn và múc dùng chung mã với {@link MixingBowlBlockEntity}.
  */
 public final class MixingBowlStation {
     public static final String FRUITS = "fruits";
     public static final String SEASONING = "seasoning";
     public static final String DISH = "dish";
-    public static final String ACTION_SHAKE = "shake";
+    public static final String ACTION_MIX = "mix";
 
     public static final StationType TYPE = Diegesis.station(GardenDelight.id("mixing_bowl"))
             .block(() -> GDBlocks.MIXING_BOWL)
@@ -112,8 +112,8 @@ public final class MixingBowlStation {
 
         @Override
         public void onCustomAction(StationContext station, Player player, String action, CompoundTag data) {
-            if (!ACTION_SHAKE.equals(action) || !(station.blockEntity() instanceof MixingBowlBlockEntity bowl)) return;
-            if (bowl.shake()) {
+            if (!ACTION_MIX.equals(action) || !(station.blockEntity() instanceof MixingBowlBlockEntity bowl)) return;
+            if (bowl.mix()) {
                 this.updateOutputs(station);
             } else if (!bowl.isReady()) {
                 player.sendOverlayMessage(Component.translatable(bowl.isMixed() ? "message.gardendelight.mixing_bowl.serve" : "message.gardendelight.mixing_bowl.need"));

@@ -115,72 +115,26 @@
     },
     {
       "when": {
-        "spoon": "0"
+        "spoons": "0"
       },
       "apply": {
-        "model": "gardendelight:block/mixing_bowl_spoon0"
+        "model": "gardendelight:block/mixing_bowl_spoons0"
       }
     },
     {
       "when": {
-        "spoon": "1"
+        "spoons": "1"
       },
       "apply": {
-        "model": "gardendelight:block/mixing_bowl_spoon1"
+        "model": "gardendelight:block/mixing_bowl_spoons1"
       }
     },
     {
       "when": {
-        "spoon": "2"
+        "spoons": "2"
       },
       "apply": {
-        "model": "gardendelight:block/mixing_bowl_spoon0",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "spoon": "3"
-      },
-      "apply": {
-        "model": "gardendelight:block/mixing_bowl_spoon1",
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "spoon": "4"
-      },
-      "apply": {
-        "model": "gardendelight:block/mixing_bowl_spoon0",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "spoon": "5"
-      },
-      "apply": {
-        "model": "gardendelight:block/mixing_bowl_spoon1",
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "spoon": "6"
-      },
-      "apply": {
-        "model": "gardendelight:block/mixing_bowl_spoon0",
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "spoon": "7"
-      },
-      "apply": {
-        "model": "gardendelight:block/mixing_bowl_spoon1",
-        "y": 90
+        "model": "gardendelight:block/mixing_bowl_spoons2"
       }
     }
   ]

@@ -32,18 +32,18 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-/** Ruột tô trộn: ô 0–3 là quả, ô 4 là muối; lắc đủ thì đổi hết thành món, cứ hai quả được một phần. */
+/** Ruột tô trộn: ô 0–3 là quả, ô 4 là muối; trộn đủ thì đổi hết thành món, cứ hai quả được một phần. */
 public class MixingBowlBlockEntity extends BlockEntity implements Container {
     public static final int FRUIT_SLOTS = 4;
     public static final int SEASONING_SLOT = 4;
-    public static final int SHAKES = 6;
+    public static final int MIXES = 6;
     public static final TagKey<Item> FRUITS = TagKey.create(Registries.ITEM, GardenDelight.id("shaken_fruits"));
     private final NonNullList<ItemStack> items = NonNullList.withSize(FRUIT_SLOTS + 1, ItemStack.EMPTY);
     private ItemStack dish = ItemStack.EMPTY;
-    private int shakes;
-    private long lastShake;
-    /** Số nấc thìa còn phải quay (không lưu: tải lại thế giới thì thìa đứng yên). */
-    private int spoonSteps;
+    private int mixes;
+    private long lastMix;
+    /** Số nhịp thìa còn phải đảo (không lưu: tải lại thế giới thì thìa nằm yên). */
+    private int spoonBeats;
 
     public MixingBowlBlockEntity(BlockPos pos, BlockState state) {
         super(GDBlocks.MIXING_BOWL_ENTITY, pos, state);
@@ -95,35 +95,39 @@ public class MixingBowlBlockEntity extends BlockEntity implements Container {
         return ItemStack.EMPTY;
     }
 
-    /** Lắc một cái. Trả về false nếu chưa lắc được (thiếu nguyên liệu, lắc quá nhanh). */
-    public boolean shake() {
-        if (!(this.level instanceof ServerLevel server) || !this.isReady() || server.getGameTime() - this.lastShake < 4) return false;
-        this.lastShake = server.getGameTime();
-        this.shakes++;
+    /** Đảo một lượt. Trả về false nếu chưa trộn được (thiếu nguyên liệu, nhấn quá nhanh). */
+    public boolean mix() {
+        if (!(this.level instanceof ServerLevel server) || !this.isReady() || server.getGameTime() - this.lastMix < 4) return false;
+        this.lastMix = server.getGameTime();
+        this.mixes++;
         double x = this.worldPosition.getX() + 0.5, y = this.worldPosition.getY() + 0.5, z = this.worldPosition.getZ() + 0.5;
         for (ItemStack stack : this.items) {
             if (!stack.isEmpty()) server.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, stack.getItem()), x, y, z, 2, 0.15, 0.05, 0.15, 0.04);
         }
-        server.playSound(null, this.worldPosition, SoundEvents.COMPOSTER_FILL, SoundSource.BLOCKS, 0.7F, 1.0F + this.shakes * 0.08F);
-        if (this.shakes >= SHAKES) {
+        server.playSound(null, this.worldPosition, SoundEvents.COMPOSTER_FILL, SoundSource.BLOCKS, 0.7F, 1.0F + this.mixes * 0.08F);
+        if (this.mixes >= MIXES) {
             this.dish = this.cook();
             this.items.clear();
-            this.shakes = 0;
+            this.mixes = 0;
             server.playSound(null, this.worldPosition, SoundEvents.COMPOSTER_READY, SoundSource.BLOCKS, 0.8F, 1.2F);
         }
         this.setChanged();
-        this.spoonSteps = Math.min(16, this.spoonSteps + 8);
-        server.scheduleTick(this.worldPosition, GDBlocks.MIXING_BOWL, 1);
+        boolean still = this.spoonBeats == 0;
+        this.spoonBeats = Math.min(6, this.spoonBeats + 4);
+        if (still) this.moveSpoons();
         return true;
     }
 
-    /** Quay thìa một nấc 45 độ, mỗi tick một nấc cho tới khi hết vòng. */
-    void turnSpoon() {
-        if (this.spoonSteps <= 0 || !(this.level instanceof ServerLevel server)) return;
-        this.spoonSteps--;
+    /** Hai thìa thay nhau nhấc lên, ba tick một nhịp; hết nhịp thì cùng hạ xuống. */
+    void moveSpoons() {
+        if (!(this.level instanceof ServerLevel server)) return;
         BlockState state = this.getBlockState();
-        server.setBlock(this.worldPosition, state.setValue(MixingBowlBlock.SPOON, (state.getValue(MixingBowlBlock.SPOON) + 1) % 8), 2);
-        if (this.spoonSteps > 0) server.scheduleTick(this.worldPosition, GDBlocks.MIXING_BOWL, 1);
+        boolean go = this.spoonBeats > 0;
+        server.setBlock(this.worldPosition, state.setValue(MixingBowlBlock.SPOONS, !go ? 0 : state.getValue(MixingBowlBlock.SPOONS) == 1 ? 2 : 1), 2);
+        if (go) {
+            this.spoonBeats--;
+            server.scheduleTick(this.worldPosition, GDBlocks.MIXING_BOWL, 3);
+        }
     }
 
     private ItemStack cook() {
@@ -169,7 +173,7 @@ public class MixingBowlBlockEntity extends BlockEntity implements Container {
         this.items.clear();
         ContainerHelper.loadAllItems(input, this.items);
         this.dish = input.read("Dish", ItemStack.CODEC).orElse(ItemStack.EMPTY);
-        this.shakes = input.getIntOr("Shakes", 0);
+        this.mixes = input.getIntOr("Mixes", 0);
     }
 
     @Override
@@ -177,7 +181,7 @@ public class MixingBowlBlockEntity extends BlockEntity implements Container {
         super.saveAdditional(output);
         ContainerHelper.saveAllItems(output, this.items, true);
         if (!this.dish.isEmpty()) output.store("Dish", ItemStack.CODEC, this.dish);
-        output.putInt("Shakes", this.shakes);
+        output.putInt("Mixes", this.mixes);
     }
 
     /** Phá tô thì rơi nguyên liệu; món đã trộn rơi ra kèm bát như vật phẩm món. */
@@ -225,7 +229,7 @@ public class MixingBowlBlockEntity extends BlockEntity implements Container {
     }
 
     private void contentsChanged() {
-        this.shakes = 0;
+        this.mixes = 0;
         this.setChanged();
     }
 

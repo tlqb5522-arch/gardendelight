@@ -329,11 +329,10 @@
   "block.gardendelight.mixing_bowl": "Mixing Bowl",
   "block.gardendelight.hanging_lemon": "Lemon",
   "block.gardendelight.hanging_avocado": "Avocado",
-  "tooltip.gardendelight.mixing_bowl": "Add 2–4 fruits and pepper or chili salt, shake with an empty hand, serve with a bowl",
-  "tooltip.gardendelight.mixing_bowl.shake": "Hold and drag back and forth to shake",
+  "tooltip.gardendelight.mixing_bowl": "Add 2–4 fruits and pepper or chili salt, mix with an empty hand, serve with a bowl",
   "message.gardendelight.mixing_bowl.need": "Needs at least 2 fruits and pepper or chili salt",
   "message.gardendelight.mixing_bowl.serve": "You need a bowl to serve this",
-  "advancements.gardendelight.shaken_fruit.title": "Shake It",
+  "advancements.gardendelight.shaken_fruit.title": "Toss It",
   "advancements.gardendelight.shaken_fruit.description": "Make shaken fruit in the mixing bowl",
-  "tooltip.gardendelight.mixing_bowl.stir": "Click to stir"
+  "tooltip.gardendelight.mixing_bowl.mix": "Hold to mix (Shift-click to take things back)"
 }
