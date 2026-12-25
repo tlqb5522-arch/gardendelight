@@ -17,7 +17,7 @@ craft('guava_with_pepper_salt', 'guava_slices', 'guava_slices', 'pepper_salt')
 
 # ---- Tô trộn ----
 w(D + 'tags/item/shaken_fruits.json', {'values': [GREEN, G('guava'), G('guava_slices'), G('strawberry'), G('pomelo_segment'), opt('#c:foods/fruits/mango'), opt('#c:foods/fruits/pineapple'), opt('#gardendelight:pineapple_slices')]})
-w(D + 'recipe/mixing_bowl.json', {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'key': {'S': 'minecraft:wooden_shovel', '#': '#minecraft:planks', 'B': 'minecraft:bowl'}, 'pattern': [' S ', '#B#', ' # '], 'result': {'id': G('mixing_bowl'), 'count': 1}})
+w(D + 'recipe/mixing_bowl.json', {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'key': {'S': 'minecraft:wooden_shovel', '#': '#minecraft:wooden_slabs', 'B': 'minecraft:bowl'}, 'pattern': [' S ', '#B#', ' # '], 'result': {'id': G('mixing_bowl'), 'count': 1}})
 drop_self('mixing_bowl'); w(A + 'items/mixing_bowl.json', {'model': {'type': 'minecraft:model', 'model': G('item/mixing_bowl')}})
 def cube(x0, y0, z0, x1, y1, z1, tex, faces='up down north south east west'):
     uv = {'up': [x0, z0, x1, z1], 'down': [x0, z0, x1, z1], 'north': [x0, 16 - y1, x1, 16 - y0], 'south': [x0, 16 - y1, x1, 16 - y0], 'east': [z0, 16 - y1, z1, 16 - y0], 'west': [z0, 16 - y1, z1, 16 - y0]}
