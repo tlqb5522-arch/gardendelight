@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#gardendelight:chili",
+    "#gardendelight:chili"
+  ],
+  "result": {
+    "id": "gardendelight:ground_chili",
+    "count": 2
+  }
+}

@@ -14,7 +14,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "#gardendelight:chili",
+    "#gardendelight:chili_powder",
     "minecraft:dried_kelp"
   ],
   "result": {

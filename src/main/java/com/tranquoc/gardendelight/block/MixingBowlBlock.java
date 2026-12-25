@@ -26,7 +26,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Tô trộn: cho tối đa 4 quả và một phần muối tiêu hoặc muối ớt, tay không nhấn để hai thìa đảo cho thấm, rồi múc ra bằng bát.
+ * Tô trộn: cho 2–4 miếng quả đã thái, một phần muối và một phần tiêu đen hoặc ớt xay, tay không nhấn để hai thìa đảo cho thấm, rồi múc ra bằng bát.
  * Khom người tay không thì lấy nguyên liệu lại. Trạng thái khối chỉ để hiển thị, dữ liệu thật nằm ở {@link MixingBowlBlockEntity}.
  */
 public class MixingBowlBlock extends Block implements EntityBlock {
@@ -86,8 +86,12 @@ public class MixingBowlBlock extends Block implements EntityBlock {
             if (!level.isClientSide()) bowl.add(stack.consumeAndReturn(1, player));
             return InteractionResult.SUCCESS;
         }
+        if (stack.is(MixingBowlBlockEntity.WHOLE_FRUITS)) {
+            if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable("message.gardendelight.mixing_bowl.slice"));
+            return InteractionResult.CONSUME;
+        }
         // Có nguyên liệu mà tô đã đầy: đừng để rơi xuống lần nhấn tay không
-        return MixingBowlBlockEntity.isFruit(stack) || MixingBowlBlockEntity.isSeasoning(stack) ? InteractionResult.CONSUME : super.useItemOn(stack, state, level, pos, player, hand, hit);
+        return MixingBowlBlockEntity.isFruit(stack) || MixingBowlBlockEntity.isSalt(stack) || MixingBowlBlockEntity.isSpice(stack) ? InteractionResult.CONSUME : super.useItemOn(stack, state, level, pos, player, hand, hit);
     }
 
     @Override

@@ -1,0 +1,23 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "muffins_thaidelight"
+      ]
+    }
+  ],
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    "muffins_thaidelight:green_mango"
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 2,
+        "id": "gardendelight:sliced_green_mango"
+      }
+    }
+  ],
+  "tool": "#c:tools/knife"
+}

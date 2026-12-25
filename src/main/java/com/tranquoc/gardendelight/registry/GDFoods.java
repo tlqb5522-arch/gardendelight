@@ -170,6 +170,7 @@ public final class GDFoods {
 
     // Quả xanh
     public static final FoodProperties GREEN_GUAVA = food(2, 0.2F);
+    public static final FoodProperties SLICED_GREEN_FRUIT = food(1, 0.2F);
     public static final FoodProperties GREEN_FRUIT_WITH_PEPPER_SALT = food(5, 0.5F);
     public static final FoodProperties GREEN_FRUIT_WITH_CHILI_SALT = food(5, 0.5F);
     public static final FoodProperties SHAKEN_FRUIT = food(8, 0.6F);

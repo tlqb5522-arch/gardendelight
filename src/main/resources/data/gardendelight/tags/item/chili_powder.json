@@ -1,0 +1,9 @@
+{
+  "values": [
+    "gardendelight:ground_chili",
+    {
+      "id": "mynethersdelight:pepper_powder",
+      "required": false
+    }
+  ]
+}

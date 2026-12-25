@@ -32,3 +32,12 @@ for x in range(16):
     for y in range(16): im.putpixel((x, y), h(rr.choice(['d8b27a', 'cfa66c', 'e2c08a', 'c79c62'])))
 for x in range(16): im.putpixel((x, 0), h('eacb98'))
 save(im, 'block/mixing_bowl_spoon')
+
+# Quả xanh thái lát: vỏ xanh, ruột và lõi theo từng quả. Màu: vỏ đậm, vỏ, ruột tối, ruột, ruột sáng, lõi
+CUTS = {'guava': ('3f6a24', '7aa83e', 'c8dc98', 'e2f0bc', 'f4fadc', 'd8c878'), 'apple': ('33521c', '7aa83e', 'e0e8bc', 'f2f6d8', 'fdfef0', '6b4a2a'), 'pear': ('4f6a1e', '9aba48', 'dce4b0', 'eef2cc', 'fafbe8', '4a3418'),
+        'hawberry': ('3f6a24', '8dbd52', 'd4d890', 'e8ecb0', 'f6f8d4', '9a6a34'), 'persimmon': ('4a6a1e', '8fae3c', 'e0cc80', 'f2dea0', 'fbeec4', 'b87a2c'), 'peach': ('4f7a2c', '9cc458', 'd8e0a0', 'ecf0c0', 'f8fae0', 'a8643c'),
+        'orange': ('2f6a24', '5a9a34', 'c4d468', 'dce88c', 'f0f8c0', 'f8fae8'), 'mangosteen': ('4a6a2c', '86a850', 'e4e0d4', 'f6f4ec', 'ffffff', 'd0c4a8'), 'bayberry': ('3a5a2a', '6a9440', 'bcc888', 'd4dca4', 'eaf0c8', '8a7a4a'),
+        'kiwi': ('5a4426', '86683c', '9cc850', 'bce070', 'd8f098', '26301a'), 'fig': ('4a6a2c', '7a9c44', 'e0c8b0', 'f0dcc8', 'faeee0', 'c87868'), 'mango': ('2f5a1c', '5f9a38', 'dce078', 'f0f0a0', 'fafacc', 'e4d470')}
+SHAPE = ['................', '.......kkkkk....', '......kvvvvvk...', '.....kvrrrrrvk..', '.....kvrssrrvk..', '.kkkkkvrscsrvk..', 'kvvvvvkrrscrvk..', 'kvrrrrvkrrrrvk..', 'kvrssrrvkrrvk...', 'kvrscsrvkvvk....', 'kvrscsrvkkkkkk..', 'kvrrssrvkvvvvvk.', '.kvrrrvkvrssrrvk', '..kvvvkkvvrrrvvk', '...kkk..kkvvvkk.', '..........kkk...']
+for n, (k, v, r2, r1, s1, c) in CUTS.items(): save(art(SHAPE, {'k': k, 'v': v, 'r': r1, 's': s1, 'c': c}), f'item/sliced_green_{n}')
+save(heap('d8361e', 'a8241a', 'f07048', '6e1610'), 'item/ground_chili')
