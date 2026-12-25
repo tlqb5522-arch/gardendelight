@@ -30,6 +30,7 @@ import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -39,7 +40,7 @@ import org.jspecify.annotations.Nullable;
 
 /** Linh chi: nấm bám mặt bên cuống nấm khổng lồ ở Nether. facing = hướng có cuống. age 2 là chín, hái xong mọc lại từ age 0. */
 public class LingzhiBlock extends HorizontalDirectionalBlock implements BonemealableBlock {
-    public static final IntegerProperty AGE = IntegerProperty.create("age", 0, 2);
+    public static final IntegerProperty AGE = BlockStateProperties.AGE_2;
     public static final int MAX_AGE = 2;
     public static final TagKey<Block> GROWS_ON = TagKey.create(Registries.BLOCK, GardenDelight.id("lingzhi_grows_on"));
     private static final List<Map<Direction, VoxelShape>> SHAPES = List.of(

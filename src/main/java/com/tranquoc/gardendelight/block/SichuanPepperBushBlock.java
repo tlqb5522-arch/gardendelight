@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -31,7 +32,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Hoa tiêu: bụi mọc trên đá bazan, đá đen (và đất thường), lớn không cần ánh sáng. age 3 là chín, hái xong bụi giữ lại. */
 public class SichuanPepperBushBlock extends VegetationBlock implements BonemealableBlock {
-    public static final IntegerProperty AGE = IntegerProperty.create("age", 0, 3);
+    public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
     public static final int MAX_AGE = 3;
     public static final TagKey<Block> GROWS_ON = TagKey.create(Registries.BLOCK, GardenDelight.id("sichuan_pepper_grows_on"));
     private static final VoxelShape[] SHAPES = {Block.box(4, 0, 4, 12, 7, 12), Block.box(2, 0, 2, 14, 12, 14), Block.box(1, 0, 1, 15, 15, 15), Block.box(1, 0, 1, 15, 15, 15)};

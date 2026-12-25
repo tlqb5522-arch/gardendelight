@@ -3,6 +3,7 @@
   "package": "com.tranquoc.gardendelight.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "CulturalFruitingLeavesMixin"
+    "CulturalFruitingLeavesMixin",
+    "JadeCropProgressMixin"
   ]
 }
