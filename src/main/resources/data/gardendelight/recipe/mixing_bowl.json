@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "S": "minecraft:wooden_shovel",
-    "#": "#minecraft:planks",
+    "#": "#minecraft:wooden_slabs",
     "B": "minecraft:bowl"
   },
   "pattern": [
