@@ -26,7 +26,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Tô trộn: cho tối đa 4 quả và một phần muối tiêu hoặc muối ớt, tay không nhấn để lắc cho thấm, rồi múc ra bằng bát.
+ * Tô trộn: cho tối đa 4 quả và một phần muối tiêu hoặc muối ớt, tay không nhấn để hai thìa đảo cho thấm, rồi múc ra bằng bát.
  * Khom người tay không thì lấy nguyên liệu lại. Trạng thái khối chỉ để hiển thị, dữ liệu thật nằm ở {@link MixingBowlBlockEntity}.
  */
 public class MixingBowlBlock extends Block implements EntityBlock {
@@ -42,19 +42,19 @@ public class MixingBowlBlock extends Block implements EntityBlock {
     public static final IntegerProperty FRUITS = IntegerProperty.create("fruits", 0, 4);
     public static final EnumProperty<Seasoning> SEASONING = EnumProperty.create("seasoning", Seasoning.class);
     public static final BooleanProperty MIXED = BooleanProperty.create("mixed");
-    /** Hướng thìa: 0–7 là tám nấc quanh tô, đảo một vòng cho mỗi lần lắc. 8 = không vẽ thìa (cảnh Diegesis tự vẽ thìa riêng). */
-    public static final IntegerProperty SPOON = IntegerProperty.create("spoon", 0, 8);
-    public static final int NO_SPOON = 8;
+    /** Hai thìa: 0 nghỉ, 1 thìa trái nhấc lên, 2 thìa phải nhấc lên, 3 không vẽ (cảnh Diegesis tự vẽ thìa riêng). */
+    public static final IntegerProperty SPOONS = IntegerProperty.create("spoons", 0, 3);
+    public static final int NO_SPOONS = 3;
     private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 7, 14);
 
     public MixingBowlBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(FRUITS, 0).setValue(SEASONING, Seasoning.NONE).setValue(MIXED, false).setValue(SPOON, 0));
+        this.registerDefaultState(this.stateDefinition.any().setValue(FRUITS, 0).setValue(SEASONING, Seasoning.NONE).setValue(MIXED, false).setValue(SPOONS, 0));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FRUITS, SEASONING, MIXED, SPOON);
+        builder.add(FRUITS, SEASONING, MIXED, SPOONS);
     }
 
     @Override
@@ -64,7 +64,7 @@ public class MixingBowlBlock extends Block implements EntityBlock {
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (level.getBlockEntity(pos) instanceof MixingBowlBlockEntity bowl) bowl.turnSpoon();
+        if (level.getBlockEntity(pos) instanceof MixingBowlBlockEntity bowl) bowl.moveSpoons();
     }
 
     @Override
@@ -104,7 +104,7 @@ public class MixingBowlBlock extends Block implements EntityBlock {
             }
             return InteractionResult.SUCCESS;
         }
-        if (!level.isClientSide()) bowl.shake();
+        if (!level.isClientSide()) bowl.mix();
         return InteractionResult.SUCCESS;
     }
 

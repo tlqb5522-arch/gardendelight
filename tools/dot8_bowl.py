@@ -29,20 +29,21 @@ BOWL = [
 DISPLAY = {'gui': {'rotation': [30, 225, 0], 'translation': [0, 2, 0], 'scale': [0.8, 0.8, 0.8]}, 'ground': {'translation': [0, 3, 0], 'scale': [0.35, 0.35, 0.35]},
                 'fixed': {'scale': [0.6, 0.6, 0.6]}, 'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [0.45, 0.45, 0.45]},
                 'firstperson_righthand': {'rotation': [0, 45, 0], 'scale': [0.45, 0.45, 0.45]}}
-# Thìa gỗ nghiêng 22,5 độ, đầu thìa cách tâm tô 3 pixel. Góc quay quanh tô: 0 hoặc 45 độ, phần còn lại blockstate xoay tiếp 90 độ một.
-def spoon(yaw):
-    a = math.radians(yaw); px, py, pz = 8 + 3 * math.sin(a), 2.4, 8 + 3 * math.cos(a)
-    rot = {'origin': [round(px, 4), py, round(pz, 4)], 'x': 22.5, 'y': yaw, 'z': 0}
-    def part(x0, y0, z0, x1, y1, z1, u, v):
-        e = {'from': [round(px + x0, 4), py + y0, round(pz + z0, 4)], 'to': [round(px + x1, 4), py + y1, round(pz + z1, 4)], 'rotation': rot, 'faces': {}}
-        for f, (p, q) in {'up': (x1 - x0, z1 - z0), 'down': (x1 - x0, z1 - z0), 'north': (x1 - x0, y1 - y0), 'south': (x1 - x0, y1 - y0), 'east': (z1 - z0, y1 - y0), 'west': (z1 - z0, y1 - y0)}.items():
-            e['faces'][f] = {'uv': [u, v, u + p, v + q], 'texture': '#spoon'}
-        return e
-    return [part(-1.5, 0, -0.5, 1.5, 3, 0.5, 0, 0), part(-0.5, 3, -0.5, 0.5, 12, 0.5, 6, 0)]
+# Hai thìa gỗ úp vào nhau hai bên lòng tô. Góc tọa độ của thìa là đầu thìa; bên = 1 (phía +x) hoặc -1, cán ngả ra ngoài.
+def spoon(bx, by, side=0, tilt=0.0):
+    rot = {'rotation': {'origin': [bx, by, 8], 'axis': 'z', 'angle': -side * tilt}} if side else {}
+    def part(x0, y0, z0, x1, y1, z1, u):
+        dx, dy, dz = x1 - x0, y1 - y0, z1 - z0
+        size = {'up': (dx, dz), 'down': (dx, dz), 'north': (dx, dy), 'south': (dx, dy), 'east': (dz, dy), 'west': (dz, dy)}
+        return {'from': [bx + x0, by + y0, 8 + z0], 'to': [bx + x1, by + y1, 8 + z1], **rot, 'faces': {f: {'uv': [u, 0, u + p, q], 'texture': '#spoon'} for f, (p, q) in size.items()}}
+    return [part(-0.5, 0, -1.5, 0.5, 4, 1.5, 0), part(-0.5, 4, -0.5, 0.5, 13, 0.5, 6)]
 STEX = {'spoon': G('block/mixing_bowl_spoon')}
+def pair(left, right): return spoon(11 - left * 0.3, 2.4 + left, 1, 22.5) + spoon(5 + right * 0.3, 2.4 + right, -1, 22.5)
 w(A + 'models/block/mixing_bowl.json', {'parent': 'minecraft:block/block', 'textures': TEX, 'elements': BOWL})
-w(A + 'models/item/mixing_bowl.json', {'parent': 'minecraft:block/block', 'textures': {**TEX, **STEX}, 'elements': BOWL + spoon(0), 'display': DISPLAY})
-for k in (0, 1): w(A + f'models/block/mixing_bowl_spoon{k}.json', {'parent': 'minecraft:block/block', 'textures': {'particle': STEX['spoon'], **STEX}, 'elements': spoon(45 * k)})
+w(A + 'models/item/mixing_bowl.json', {'parent': 'minecraft:block/block', 'textures': {**TEX, **STEX}, 'elements': BOWL + pair(0, 0), 'display': DISPLAY})
+for k, (l, q) in enumerate(((0, 0), (4, 0), (0, 4))): w(A + f'models/block/mixing_bowl_spoons{k}.json', {'parent': 'minecraft:block/block', 'textures': {'particle': STEX['spoon'], **STEX}, 'elements': pair(l, q)})
+# Mô hình cho cảnh Diegesis phải nằm trong models/diegesis/, để chỗ khác là hiện khối tím đen
+w(A + 'models/diegesis/mixing_spoon.json', {'parent': 'minecraft:block/block', 'textures': {'particle': STEX['spoon'], **STEX}, 'elements': spoon(8, 0)})
 PILES = [[(4, 2, 4, 3), (7, 2, 5, 3), (5, 4, 6, 2)], [(9, 2, 8, 3), (6, 2, 9, 3), (8, 4, 9, 2)], [(9, 2, 4, 3), (10, 4, 6, 2)], [(4, 2, 8, 3), (4, 4, 9, 2), (7, 5, 7, 2)]]   # mỗi quả thêm một nhóm miếng
 parts = [{'apply': {'model': G('block/mixing_bowl')}}]
 for s in ('none', 'pepper', 'chili'):
@@ -50,26 +51,23 @@ for s in ('none', 'pepper', 'chili'):
         m = f'mixing_bowl_fruit{k + 1}_{s}'; t = G(f'block/mixing_bowl_fruit_{s}')
         w(A + f'models/block/{m}.json', {'textures': {'particle': t, 'fruit': t}, 'elements': [cube(x, y, z, x + a, y + a, z + a, '#fruit') for x, y, z, a in PILES[k]]})
         parts.append({'when': {'fruits': '|'.join(str(i) for i in range(k + 1, 5)), 'seasoning': s}, 'apply': {'model': G('block/' + m)}})
-# Thìa quay ngược chiều y của blockstate: nấc tăng thì góc quay quanh trục đứng tăng (như rotateTo của Diegesis)
-for k in range(8):
-    y = (360 - 90 * (k // 2)) % 360
-    parts.append({'when': {'spoon': str(k)}, 'apply': {'model': G(f'block/mixing_bowl_spoon{k % 2}'), **({'y': y} if y else {})}})
+for k in range(3): parts.append({'when': {'spoons': str(k)}, 'apply': {'model': G(f'block/mixing_bowl_spoons{k}')}})
 w(A + 'blockstates/mixing_bowl.json', {'multipart': parts})
 
-# Cảnh trạm (Diegesis): bốn ô quả và ô muối nằm trong lòng tô, đi theo tô khi cầm lắc
+# Cảnh trạm (Diegesis): bốn ô quả và ô muối nằm trong lòng tô, hai thìa cắm hai bên
 slot = lambda i, name, x, z, ghost: {'id': i, 'pos': [x, 7.2, z], 'slot': {'slot': name, 'size': 4, 'counts': 'never', 'idle_highlight': 0.25, 'ghost': ghost, 'ghost_alpha': 0.3}}
 w(A + 'diegesis/scenes/mixing_bowl.json', {'$schema': 'https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json',
-  '$comment': 'Tô trộn: thả quả và muối vào lòng tô, kéo thành tô qua lại để lắc (6 lần đổi chiều) hoặc nhấn vào thìa để đảo, mỗi lần thìa quay một vòng; rồi nhấn món đang nổi để múc bằng bát.',
+  '$comment': 'Tô trộn: thả quả và muối vào lòng tô, giữ chuột trong tô cho hai thìa đảo lên xuống liên tục, rồi nhấn món đang nổi để múc bằng bát. Vùng work chỉ bật khi đủ đồ; Shift + nhấn đi xuyên qua nó tới các ô để lấy đồ lại.',
   'work_plane': 1, 'idle_visible': False,
   'camera': {'position': [8, 31, -13], 'target': [8, 5, 8], 'fov': 45},
   'nodes': [
-    {'id': 'bowl', 'pos': [8, 0, 8], 'visual': {'block': 'gardendelight:mixing_bowl[spoon=8]', 'anchor': [8, 0, 8]}, 'collider': {'from': [-6, 0, -6], 'to': [6, 7, 6]},
-     'tooltip': 'tooltip.gardendelight.mixing_bowl.shake', 'grabbable': {'lift': 4, 'sway': 1.5, 'hold': 'drag'},
-     'children': [slot(f'fruit_{i}', f'fruits[{i}]', x, z, ['#gardendelight:green_fruits']) for i, (x, z) in enumerate(((3, -3), (-3, -3), (3, 3), (-3, 3)))]
-       + [slot('salt', 'seasoning', 0, 0, ['gardendelight:pepper_salt', 'gardendelight:chili_salt']),
-          {'id': 'spoon', 'pos': [0, 0, 0], 'visual': {'model': 'gardendelight:block/mixing_bowl_spoon0', 'anchor': [8, 0, 8]}, 'collider': {'from': [-1.3, 8, 4.6], 'to': [1.3, 14.5, 8.6]}, 'tooltip': 'tooltip.gardendelight.mixing_bowl.stir'}]},
+    {'id': 'bowl', 'pos': [8, 0, 8], 'visual': {'block': 'gardendelight:mixing_bowl[spoons=3]'}, 'pickable': False},
+    *[slot(f'fruit_{i}', f'fruits[{i}]', x, z, ['#gardendelight:green_fruits']) for i, (x, z) in enumerate(((11, 5), (5, 5), (11, 11), (5, 11)))],
+    slot('salt', 'seasoning', 8, 8, ['gardendelight:pepper_salt', 'gardendelight:chili_salt']),
+    *[{'id': f'spoon_{n}', 'pos': [x, 2.4, 8], 'visual': {'model': 'gardendelight:diegesis/mixing_spoon'}, 'pickable': False} for n, x in (('left', 11.5), ('right', 4.5))],
     {'id': 'mouth', 'drop_zone': 'fruits', 'collider': {'from': [2.5, 6.6, 2.5], 'to': [13.5, 7, 13.5]}},
-    {'id': 'dish', 'pos': [8, 12, 8], 'output': {'output': 'dish', 'display': 'floating', 'size': 8, 'count_facing': 'camera'}}]})
+    {'id': 'work', 'strokes': True, 'collider': {'from': [2, 0, 2], 'to': [14, 10, 14]}, 'tooltip': 'tooltip.gardendelight.mixing_bowl.mix'},
+    {'id': 'dish', 'pos': [8, 14, 8], 'output': {'output': 'dish', 'display': 'floating', 'size': 8, 'count_facing': 'camera'}}]})
 
 # ---- Cultural Delights: chanh vàng, bơ treo dưới lá ----
 P = 'resourcepacks/cultural_fruit/'
@@ -102,9 +100,8 @@ tag(F + 'item/meals.json', G('pepper_shaken_fruit'), G('chili_shaken_fruit')); t
 adv('shaken_fruit', 'chili_shaken_fruit', 'leaf_fruit', ['pepper_shaken_fruit', 'chili_shaken_fruit'])
 p = D + 'advancement/shaken_fruit.json'; o = r(p); o['criteria'] = {k: {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'items': G(k)}]}} for k in ('pepper_shaken_fruit', 'chili_shaken_fruit')}; o['requirements'] = [['pepper_shaken_fruit', 'chili_shaken_fruit']]; w(p, o)
 lang_all(ITEMS, {'mixing_bowl': ('Tô trộn', 'Mixing Bowl'), **{'hanging_' + n: v[2] for n, v in FR.items()}}, {
-  'tooltip.gardendelight.mixing_bowl': ('Cho 2–4 quả và muối tiêu hoặc muối ớt, tay không nhấn để lắc, múc bằng bát', 'Add 2–4 fruits and pepper or chili salt, shake with an empty hand, serve with a bowl'),
-  'tooltip.gardendelight.mixing_bowl.shake': ('Giữ chuột kéo qua kéo lại để lắc', 'Hold and drag back and forth to shake'),
-  'tooltip.gardendelight.mixing_bowl.stir': ('Nhấn để đảo', 'Click to stir'),
+  'tooltip.gardendelight.mixing_bowl': ('Cho 2–4 quả và muối tiêu hoặc muối ớt, tay không nhấn để trộn, múc bằng bát', 'Add 2–4 fruits and pepper or chili salt, mix with an empty hand, serve with a bowl'),
+  'tooltip.gardendelight.mixing_bowl.mix': ('Giữ chuột để trộn (Shift + nhấn để lấy lại đồ)', 'Hold to mix (Shift-click to take things back)'),
   'message.gardendelight.mixing_bowl.need': ('Cần ít nhất 2 quả và một phần muối tiêu hoặc muối ớt', 'Needs at least 2 fruits and pepper or chili salt'),
   'message.gardendelight.mixing_bowl.serve': ('Cần Bát để múc món trong tô', 'You need a bowl to serve this'),
-  'advancements.gardendelight.shaken_fruit.title': ('Lắc lắc lắc', 'Shake It'), 'advancements.gardendelight.shaken_fruit.description': ('Làm một phần hoa quả lắc bằng tô trộn', 'Make shaken fruit in the mixing bowl')})
+  'advancements.gardendelight.shaken_fruit.title': ('Đảo đều tay', 'Toss It'), 'advancements.gardendelight.shaken_fruit.description': ('Làm một phần hoa quả lắc bằng tô trộn', 'Make shaken fruit in the mixing bowl')})

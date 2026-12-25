@@ -329,11 +329,10 @@
   "block.gardendelight.mixing_bowl": "Tô trộn",
   "block.gardendelight.hanging_lemon": "Quả chanh vàng",
   "block.gardendelight.hanging_avocado": "Quả bơ",
-  "tooltip.gardendelight.mixing_bowl": "Cho 2–4 quả và muối tiêu hoặc muối ớt, tay không nhấn để lắc, múc bằng bát",
-  "tooltip.gardendelight.mixing_bowl.shake": "Giữ chuột kéo qua kéo lại để lắc",
+  "tooltip.gardendelight.mixing_bowl": "Cho 2–4 quả và muối tiêu hoặc muối ớt, tay không nhấn để trộn, múc bằng bát",
   "message.gardendelight.mixing_bowl.need": "Cần ít nhất 2 quả và một phần muối tiêu hoặc muối ớt",
   "message.gardendelight.mixing_bowl.serve": "Cần Bát để múc món trong tô",
-  "advancements.gardendelight.shaken_fruit.title": "Lắc lắc lắc",
+  "advancements.gardendelight.shaken_fruit.title": "Đảo đều tay",
   "advancements.gardendelight.shaken_fruit.description": "Làm một phần hoa quả lắc bằng tô trộn",
-  "tooltip.gardendelight.mixing_bowl.stir": "Nhấn để đảo"
+  "tooltip.gardendelight.mixing_bowl.mix": "Giữ chuột để trộn (Shift + nhấn để lấy lại đồ)"
 }

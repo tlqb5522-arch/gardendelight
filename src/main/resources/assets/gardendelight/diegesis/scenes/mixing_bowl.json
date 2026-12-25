@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Pocky-l/diegesis/main/docs/schema/scene.schema.json",
-  "$comment": "Tô trộn: thả quả và muối vào lòng tô, kéo thành tô qua lại để lắc (6 lần đổi chiều) hoặc nhấn vào thìa để đảo, mỗi lần thìa quay một vòng; rồi nhấn món đang nổi để múc bằng bát.",
+  "$comment": "Tô trộn: thả quả và muối vào lòng tô, giữ chuột trong tô cho hai thìa đảo lên xuống liên tục, rồi nhấn món đang nổi để múc bằng bát. Vùng work chỉ bật khi đủ đồ; Shift + nhấn đi xuyên qua nó tới các ô để lấy đồ lại.",
   "work_plane": 1,
   "idle_visible": false,
   "camera": {
@@ -25,153 +25,124 @@
         8
       ],
       "visual": {
-        "block": "gardendelight:mixing_bowl[spoon=8]",
-        "anchor": [
-          8,
-          0,
-          8
-        ]
+        "block": "gardendelight:mixing_bowl[spoons=3]"
       },
-      "collider": {
-        "from": [
-          -6,
-          0,
-          -6
+      "pickable": false
+    },
+    {
+      "id": "fruit_0",
+      "pos": [
+        11,
+        7.2,
+        5
+      ],
+      "slot": {
+        "slot": "fruits[0]",
+        "size": 4,
+        "counts": "never",
+        "idle_highlight": 0.25,
+        "ghost": [
+          "#gardendelight:green_fruits"
         ],
-        "to": [
-          6,
-          7,
-          6
-        ]
+        "ghost_alpha": 0.3
+      }
+    },
+    {
+      "id": "fruit_1",
+      "pos": [
+        5,
+        7.2,
+        5
+      ],
+      "slot": {
+        "slot": "fruits[1]",
+        "size": 4,
+        "counts": "never",
+        "idle_highlight": 0.25,
+        "ghost": [
+          "#gardendelight:green_fruits"
+        ],
+        "ghost_alpha": 0.3
+      }
+    },
+    {
+      "id": "fruit_2",
+      "pos": [
+        11,
+        7.2,
+        11
+      ],
+      "slot": {
+        "slot": "fruits[2]",
+        "size": 4,
+        "counts": "never",
+        "idle_highlight": 0.25,
+        "ghost": [
+          "#gardendelight:green_fruits"
+        ],
+        "ghost_alpha": 0.3
+      }
+    },
+    {
+      "id": "fruit_3",
+      "pos": [
+        5,
+        7.2,
+        11
+      ],
+      "slot": {
+        "slot": "fruits[3]",
+        "size": 4,
+        "counts": "never",
+        "idle_highlight": 0.25,
+        "ghost": [
+          "#gardendelight:green_fruits"
+        ],
+        "ghost_alpha": 0.3
+      }
+    },
+    {
+      "id": "salt",
+      "pos": [
+        8,
+        7.2,
+        8
+      ],
+      "slot": {
+        "slot": "seasoning",
+        "size": 4,
+        "counts": "never",
+        "idle_highlight": 0.25,
+        "ghost": [
+          "gardendelight:pepper_salt",
+          "gardendelight:chili_salt"
+        ],
+        "ghost_alpha": 0.3
+      }
+    },
+    {
+      "id": "spoon_left",
+      "pos": [
+        11.5,
+        2.4,
+        8
+      ],
+      "visual": {
+        "model": "gardendelight:diegesis/mixing_spoon"
       },
-      "tooltip": "tooltip.gardendelight.mixing_bowl.shake",
-      "grabbable": {
-        "lift": 4,
-        "sway": 1.5,
-        "hold": "drag"
+      "pickable": false
+    },
+    {
+      "id": "spoon_right",
+      "pos": [
+        4.5,
+        2.4,
+        8
+      ],
+      "visual": {
+        "model": "gardendelight:diegesis/mixing_spoon"
       },
-      "children": [
-        {
-          "id": "fruit_0",
-          "pos": [
-            3,
-            7.2,
-            -3
-          ],
-          "slot": {
-            "slot": "fruits[0]",
-            "size": 4,
-            "counts": "never",
-            "idle_highlight": 0.25,
-            "ghost": [
-              "#gardendelight:green_fruits"
-            ],
-            "ghost_alpha": 0.3
-          }
-        },
-        {
-          "id": "fruit_1",
-          "pos": [
-            -3,
-            7.2,
-            -3
-          ],
-          "slot": {
-            "slot": "fruits[1]",
-            "size": 4,
-            "counts": "never",
-            "idle_highlight": 0.25,
-            "ghost": [
-              "#gardendelight:green_fruits"
-            ],
-            "ghost_alpha": 0.3
-          }
-        },
-        {
-          "id": "fruit_2",
-          "pos": [
-            3,
-            7.2,
-            3
-          ],
-          "slot": {
-            "slot": "fruits[2]",
-            "size": 4,
-            "counts": "never",
-            "idle_highlight": 0.25,
-            "ghost": [
-              "#gardendelight:green_fruits"
-            ],
-            "ghost_alpha": 0.3
-          }
-        },
-        {
-          "id": "fruit_3",
-          "pos": [
-            -3,
-            7.2,
-            3
-          ],
-          "slot": {
-            "slot": "fruits[3]",
-            "size": 4,
-            "counts": "never",
-            "idle_highlight": 0.25,
-            "ghost": [
-              "#gardendelight:green_fruits"
-            ],
-            "ghost_alpha": 0.3
-          }
-        },
-        {
-          "id": "salt",
-          "pos": [
-            0,
-            7.2,
-            0
-          ],
-          "slot": {
-            "slot": "seasoning",
-            "size": 4,
-            "counts": "never",
-            "idle_highlight": 0.25,
-            "ghost": [
-              "gardendelight:pepper_salt",
-              "gardendelight:chili_salt"
-            ],
-            "ghost_alpha": 0.3
-          }
-        },
-        {
-          "id": "spoon",
-          "pos": [
-            0,
-            0,
-            0
-          ],
-          "visual": {
-            "model": "gardendelight:block/mixing_bowl_spoon0",
-            "anchor": [
-              8,
-              0,
-              8
-            ]
-          },
-          "collider": {
-            "from": [
-              -1.3,
-              8,
-              4.6
-            ],
-            "to": [
-              1.3,
-              14.5,
-              8.6
-            ]
-          },
-          "tooltip": "tooltip.gardendelight.mixing_bowl.stir"
-        }
-      ]
+      "pickable": false
     },
     {
       "id": "mouth",
@@ -190,10 +161,27 @@
       }
     },
     {
+      "id": "work",
+      "strokes": true,
+      "collider": {
+        "from": [
+          2,
+          0,
+          2
+        ],
+        "to": [
+          14,
+          10,
+          14
+        ]
+      },
+      "tooltip": "tooltip.gardendelight.mixing_bowl.mix"
+    },
+    {
       "id": "dish",
       "pos": [
         8,
-        12,
+        14,
         8
       ],
       "output": {
