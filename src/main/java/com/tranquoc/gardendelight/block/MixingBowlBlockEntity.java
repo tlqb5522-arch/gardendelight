@@ -42,6 +42,8 @@ public class MixingBowlBlockEntity extends BlockEntity implements Container {
     private ItemStack dish = ItemStack.EMPTY;
     private int shakes;
     private long lastShake;
+    /** Số nấc thìa còn phải quay (không lưu: tải lại thế giới thì thìa đứng yên). */
+    private int spoonSteps;
 
     public MixingBowlBlockEntity(BlockPos pos, BlockState state) {
         super(GDBlocks.MIXING_BOWL_ENTITY, pos, state);
@@ -110,7 +112,18 @@ public class MixingBowlBlockEntity extends BlockEntity implements Container {
             server.playSound(null, this.worldPosition, SoundEvents.COMPOSTER_READY, SoundSource.BLOCKS, 0.8F, 1.2F);
         }
         this.setChanged();
+        this.spoonSteps = Math.min(16, this.spoonSteps + 8);
+        server.scheduleTick(this.worldPosition, GDBlocks.MIXING_BOWL, 1);
         return true;
+    }
+
+    /** Quay thìa một nấc 45 độ, mỗi tick một nấc cho tới khi hết vòng. */
+    void turnSpoon() {
+        if (this.spoonSteps <= 0 || !(this.level instanceof ServerLevel server)) return;
+        this.spoonSteps--;
+        BlockState state = this.getBlockState();
+        server.setBlock(this.worldPosition, state.setValue(MixingBowlBlock.SPOON, (state.getValue(MixingBowlBlock.SPOON) + 1) % 8), 2);
+        if (this.spoonSteps > 0) server.scheduleTick(this.worldPosition, GDBlocks.MIXING_BOWL, 1);
     }
 
     private ItemStack cook() {

@@ -334,5 +334,6 @@
   "message.gardendelight.mixing_bowl.need": "Needs at least 2 fruits and pepper or chili salt",
   "message.gardendelight.mixing_bowl.serve": "You need a bowl to serve this",
   "advancements.gardendelight.shaken_fruit.title": "Shake It",
-  "advancements.gardendelight.shaken_fruit.description": "Make shaken fruit in the mixing bowl"
+  "advancements.gardendelight.shaken_fruit.description": "Make shaken fruit in the mixing bowl",
+  "tooltip.gardendelight.mixing_bowl.stir": "Click to stir"
 }

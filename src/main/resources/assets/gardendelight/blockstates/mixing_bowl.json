@@ -112,6 +112,76 @@
       "apply": {
         "model": "gardendelight:block/mixing_bowl_fruit4_chili"
       }
+    },
+    {
+      "when": {
+        "spoon": "0"
+      },
+      "apply": {
+        "model": "gardendelight:block/mixing_bowl_spoon0"
+      }
+    },
+    {
+      "when": {
+        "spoon": "1"
+      },
+      "apply": {
+        "model": "gardendelight:block/mixing_bowl_spoon1"
+      }
+    },
+    {
+      "when": {
+        "spoon": "2"
+      },
+      "apply": {
+        "model": "gardendelight:block/mixing_bowl_spoon0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "spoon": "3"
+      },
+      "apply": {
+        "model": "gardendelight:block/mixing_bowl_spoon1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "spoon": "4"
+      },
+      "apply": {
+        "model": "gardendelight:block/mixing_bowl_spoon0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "spoon": "5"
+      },
+      "apply": {
+        "model": "gardendelight:block/mixing_bowl_spoon1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "spoon": "6"
+      },
+      "apply": {
+        "model": "gardendelight:block/mixing_bowl_spoon0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "spoon": "7"
+      },
+      "apply": {
+        "model": "gardendelight:block/mixing_bowl_spoon1",
+        "y": 90
+      }
     }
   ]
 }

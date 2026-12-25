@@ -1,9 +1,10 @@
 package com.tranquoc.gardendelight.block;
 
-import com.tranquoc.gardendelight.registry.GDItems;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -41,21 +42,29 @@ public class MixingBowlBlock extends Block implements EntityBlock {
     public static final IntegerProperty FRUITS = IntegerProperty.create("fruits", 0, 4);
     public static final EnumProperty<Seasoning> SEASONING = EnumProperty.create("seasoning", Seasoning.class);
     public static final BooleanProperty MIXED = BooleanProperty.create("mixed");
+    /** Hướng thìa: 0–7 là tám nấc quanh tô, đảo một vòng cho mỗi lần lắc. 8 = không vẽ thìa (cảnh Diegesis tự vẽ thìa riêng). */
+    public static final IntegerProperty SPOON = IntegerProperty.create("spoon", 0, 8);
+    public static final int NO_SPOON = 8;
     private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 7, 14);
 
     public MixingBowlBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(FRUITS, 0).setValue(SEASONING, Seasoning.NONE).setValue(MIXED, false));
+        this.registerDefaultState(this.stateDefinition.any().setValue(FRUITS, 0).setValue(SEASONING, Seasoning.NONE).setValue(MIXED, false).setValue(SPOON, 0));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FRUITS, SEASONING, MIXED);
+        builder.add(FRUITS, SEASONING, MIXED, SPOON);
     }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE;
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (level.getBlockEntity(pos) instanceof MixingBowlBlockEntity bowl) bowl.turnSpoon();
     }
 
     @Override
