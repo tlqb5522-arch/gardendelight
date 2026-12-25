@@ -334,5 +334,6 @@
   "message.gardendelight.mixing_bowl.need": "Cần ít nhất 2 quả và một phần muối tiêu hoặc muối ớt",
   "message.gardendelight.mixing_bowl.serve": "Cần Bát để múc món trong tô",
   "advancements.gardendelight.shaken_fruit.title": "Lắc lắc lắc",
-  "advancements.gardendelight.shaken_fruit.description": "Làm một phần hoa quả lắc bằng tô trộn"
+  "advancements.gardendelight.shaken_fruit.description": "Làm một phần hoa quả lắc bằng tô trộn",
+  "tooltip.gardendelight.mixing_bowl.stir": "Nhấn để đảo"
 }

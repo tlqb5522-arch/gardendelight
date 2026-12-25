@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "gardendelight:block/mixing_bowl"
+    "model": "gardendelight:item/mixing_bowl"
   }
 }

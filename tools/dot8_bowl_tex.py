@@ -27,3 +27,8 @@ save(bowl(['8cbc50', 'a8d06a', 'd2e8a0', 'eef6cc'], 42, [(10, 'd8361e'), (4, 'f8
 CU = {'lemon': ('fbfaf2', 'f0c848', ['b8860c', 'dcae18', 'f4cf34', 'fbe468', 'fff6c0'], 5, 6, '6b9a38'), 'avocado': ('f4ecc0', 'd8b850', ['1e2414', '2e381c', '3e4a26', '525f34', '7a8850'], 6, 5, '6b4a2a')}
 for i, (n, (petal, center, pal, wd, hd, cap)) in enumerate(CU.items()):
     save(sheet(GREEN, 3, 3, petal, center, seed=60 + i), f'block/hanging_{n}_stage0'); save(sheet(GREEN, 4, 4, seed=70 + i), f'block/hanging_{n}_stage1'); save(sheet(pal, wd, hd, seed=80 + i, cap=cap), f'block/hanging_{n}_stage2')
+rr = random.Random(12); im = Image.new('RGBA', (16, 16))   # thìa gỗ sáng hơn tô cho dễ thấy
+for x in range(16):
+    for y in range(16): im.putpixel((x, y), h(rr.choice(['d8b27a', 'cfa66c', 'e2c08a', 'c79c62'])))
+for x in range(16): im.putpixel((x, 0), h('eacb98'))
+save(im, 'block/mixing_bowl_spoon')
