@@ -22,13 +22,18 @@ public final class FruitRipeness {
         return Identifier.fromNamespaceAndPath("muffins_thaidelight", path);
     }
 
+    /** Không dùng getValueOrElse(property, null): game không nhận giá trị mặc định null, khối không có property là văng lỗi. */
+    private static @Nullable Comparable<?> own(BlockState state, Property<?> property) {
+        return state.hasProperty(property) ? state.getValue(property) : null;
+    }
+
     /** Giá trị của property trong state; null nghĩa là khối này không có hoặc không nên hiện. */
     public static @Nullable Comparable<?> get(BlockState state, Property<?> property) {
         if (state.getBlock() instanceof LeavesBlock) {   // lá chanh vàng, bơ: độ chín nằm ở quả treo, không phải ở lá
             boolean cultural = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getNamespace().equals("culturaldelights");
-            return cultural ? null : state.getValueOrElse(property, null);
+            return cultural ? null : own(state, property);
         }
-        Comparable<?> value = state.getValueOrElse(property, null);
+        Comparable<?> value = own(state, property);
         if (value != null) return value;
         for (Property<?> own : state.getProperties()) {
             if (own.equals(property)) return state.getValue(own);
