@@ -2,23 +2,26 @@ package com.tranquoc.gardendelight.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Cây non sống được ở Nether: bén rễ trên khuẩn dị thể, đất linh hồn (và đất thường), lớn không cần ánh sáng. */
+/** Cây non sống được ở Nether, The End: ngoài đất thường còn bén rễ trên các khối trong thẻ soil, lớn không cần ánh sáng. */
 public class NetherSaplingBlock extends SaplingBlock {
-    public NetherSaplingBlock(TreeGrower grower, Properties properties) {
+    private final TagKey<Block> soil;
+
+    public NetherSaplingBlock(TreeGrower grower, TagKey<Block> soil, Properties properties) {
         super(grower, properties);
+        this.soil = soil;
     }
 
     @Override
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-        return super.mayPlaceOn(state, level, pos) || state.is(BlockTags.NYLIUM) || state.is(Blocks.SOUL_SOIL);
+        return super.mayPlaceOn(state, level, pos) || state.is(this.soil);
     }
 
     @Override

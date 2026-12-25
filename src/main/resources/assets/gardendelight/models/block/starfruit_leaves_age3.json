@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/cube",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "gardendelight:block/starfruit_leaves_stage0",
+    "down": "gardendelight:block/starfruit_leaves_stage1",
+    "up": "gardendelight:block/starfruit_leaves_stage0",
+    "north": "gardendelight:block/starfruit_leaves_stage0",
+    "south": "gardendelight:block/starfruit_leaves_stage0",
+    "east": "gardendelight:block/starfruit_leaves_stage0",
+    "west": "gardendelight:block/starfruit_leaves_stage0"
+  }
+}

@@ -80,10 +80,15 @@ public class LingzhiBlock extends HorizontalDirectionalBlock implements Bonemeal
         return null;
     }
 
+    /** Khối kề ở hướng này đổi thì có phải xem lại chỗ bám không. */
+    protected boolean needsSupportFrom(Direction direction, Direction facing) {
+        return direction == facing;
+    }
+
     @Override
     protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction direction,
                                      BlockPos neighborPos, BlockState neighborState, RandomSource random) {
-        return direction == state.getValue(FACING) && !state.canSurvive(level, pos)
+        return this.needsSupportFrom(direction, state.getValue(FACING)) && !state.canSurvive(level, pos)
                 ? Blocks.AIR.defaultBlockState()
                 : super.updateShape(state, level, ticks, pos, direction, neighborPos, neighborState, random);
     }

@@ -78,9 +78,15 @@ public class GardenDelight implements ModInitializer {
         tree("pomelo", 0.6F, 1.0F, BiomeTags.IS_FOREST);
         tree("tangerine", 0.7F, 1.0F, ConventionalBiomeTags.IS_PLAINS);
         // Đợt 5 (Nether): lựu ở Rừng đỏ thẫm, linh chi ở Rừng kì dị, hoa tiêu ở Châu thổ đá bazan
-        nether("trees_pomegranate", Biomes.CRIMSON_FOREST);
-        nether("patch_lingzhi", Biomes.WARPED_FOREST);
-        nether("patch_sichuan_pepper", Biomes.BASALT_DELTAS);
+        dimension("trees_pomegranate", Biomes.CRIMSON_FOREST);
+        dimension("patch_lingzhi", Biomes.WARPED_FOREST);
+        dimension("patch_sichuan_pepper", Biomes.BASALT_DELTAS);
+        // Đợt 5 (The End): khế, hoa quỳnh ở đảo ngoài; nấm tuyết bám cây điệp hợp và Thành phố End
+        for (ResourceKey<Biome> island : java.util.List.of(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS)) {
+            dimension("trees_starfruit", island);
+            dimension("patch_epiphyllum", island);
+            dimension("patch_tremella", island);
+        }
         // Đợt 5: ổi ở xavan và rừng rậm, nghệ và hồ tiêu ở rừng rậm, lá lốt dưới tán rừng
         tree("guava", 0.9F, 2.0F, ConventionalBiomeTags.IS_SAVANNA);
         tree("guava", 0.8F, 2.0F, BiomeTags.IS_JUNGLE);
@@ -98,7 +104,7 @@ public class GardenDelight implements ModInitializer {
                 ResourceKey.create(Registries.PLACED_FEATURE, id("trees_" + kind)));
     }
 
-    private static void nether(String placed, ResourceKey<Biome> biome) {
+    private static void dimension(String placed, ResourceKey<Biome> biome) {
         BiomeModifications.addFeature(BiomeSelectors.includeByKey(biome), GenerationStep.Decoration.VEGETAL_DECORATION,
                 ResourceKey.create(Registries.PLACED_FEATURE, id(placed)));
     }

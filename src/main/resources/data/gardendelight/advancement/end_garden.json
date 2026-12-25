@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "gardendelight:tremella"
+    },
+    "title": {
+      "translate": "advancements.gardendelight.end_garden.title"
+    },
+    "description": {
+      "translate": "advancements.gardendelight.end_garden.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gardendelight:starfruit"
+          },
+          {
+            "items": "gardendelight:epiphyllum_flower"
+          },
+          {
+            "items": "gardendelight:tremella"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "gardendelight:nether_garden"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "gardendelight:starfruit_slices",
+    "gardendelight:starfruit_slices",
+    "gardendelight:epiphyllum_flower",
+    "gardendelight:dried_tremella",
+    "minecraft:sugar"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:starlight_che",
+    "count": 1
+  }
+}

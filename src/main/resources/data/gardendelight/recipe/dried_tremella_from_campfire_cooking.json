@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "misc",
+  "cookingtime": 600,
+  "experience": 0.35,
+  "ingredient": "gardendelight:tremella",
+  "result": {
+    "id": "gardendelight:dried_tremella"
+  }
+}
