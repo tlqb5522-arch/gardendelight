@@ -1,6 +1,307 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "gardendelight:item/rotten_fruit"
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "minecraft:item_name",
+    "cases": [
+      {
+        "when": {
+          "translate": "item.gardendelight.rotten_fruit.of",
+          "with": [
+            {
+              "translate": "item.gardendelight.pomelo"
+            }
+          ]
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "gardendelight:item/rotten/pomelo"
+        }
+      },
+      {
+        "when": {
+          "translate": "item.gardendelight.rotten_fruit.of",
+          "with": [
+            {
+              "translate": "item.gardendelight.longan"
+            }
+          ]
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "gardendelight:item/rotten/longan"
+        }
+      },
+      {
+        "when": {
+          "translate": "item.gardendelight.rotten_fruit.of",
+          "with": [
+            {
+              "translate": "item.gardendelight.tangerine"
+            }
+          ]
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "gardendelight:item/rotten/tangerine"
+        }
+      },
+      {
+        "when": {
+          "translate": "item.gardendelight.rotten_fruit.of",
+          "with": [
+            {
+              "translate": "item.gardendelight.jackfruit"
+            }
+          ]
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "gardendelight:item/rotten/jackfruit"
+        }
+      },
+      {
+        "when": {
+          "translate": "item.gardendelight.rotten_fruit.of",
+          "with": [
+            {
+              "translate": "item.gardendelight.guava"
+            }
+          ]
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "gardendelight:item/rotten/guava"
+        }
+      },
+      {
+        "when": {
+          "translate": "item.gardendelight.rotten_fruit.of",
+          "with": [
+            {
+              "translate": "item.gardendelight.pomegranate"
+            }
+          ]
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "gardendelight:item/rotten/pomegranate"
+        }
+      },
+      {
+        "when": {
+          "translate": "item.gardendelight.rotten_fruit.of",
+          "with": [
+            {
+              "translate": "item.gardendelight.starfruit"
+            }
+          ]
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "gardendelight:item/rotten/starfruit"
+        }
+      },
+      {
+        "when": {
+          "translate": "item.gardendelight.rotten_fruit.of",
+          "with": [
+            {
+              "translate": "item.culturaldelights.lemon"
+            }
+          ]
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "gardendelight:item/rotten/lemon"
+        }
+      },
+      {
+        "when": {
+          "translate": "item.gardendelight.rotten_fruit.of",
+          "with": [
+            {
+              "translate": "item.culturaldelights.avocado"
+            }
+          ]
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "gardendelight:item/rotten/avocado"
+        }
+      },
+      {
+        "when": {
+          "translate": "item.gardendelight.rotten_fruit.of",
+          "with": [
+            {
+              "translate": "item.fruitsdelight.pear"
+            }
+          ]
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "gardendelight:item/rotten/pear"
+        }
+      },
+      {
+        "when": {
+          "translate": "item.gardendelight.rotten_fruit.of",
+          "with": [
+            {
+              "translate": "item.fruitsdelight.hawberry"
+            }
+          ]
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "gardendelight:item/rotten/hawberry"
+        }
+      },
+      {
+        "when": {
+          "translate": "item.gardendelight.rotten_fruit.of",
+          "with": [
+            {
+              "translate": "item.fruitsdelight.lychee"
+            }
+          ]
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "gardendelight:item/rotten/lychee"
+        }
+      },
+      {
+        "when": {
+          "translate": "item.gardendelight.rotten_fruit.of",
+          "with": [
+            {
+              "translate": "item.fruitsdelight.persimmon"
+            }
+          ]
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "gardendelight:item/rotten/persimmon"
+        }
+      },
+      {
+        "when": {
+          "translate": "item.gardendelight.rotten_fruit.of",
+          "with": [
+            {
+              "translate": "item.fruitsdelight.peach"
+            }
+          ]
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "gardendelight:item/rotten/peach"
+        }
+      },
+      {
+        "when": {
+          "translate": "item.gardendelight.rotten_fruit.of",
+          "with": [
+            {
+              "translate": "item.fruitsdelight.orange"
+            }
+          ]
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "gardendelight:item/rotten/orange"
+        }
+      },
+      {
+        "when": {
+          "translate": "item.gardendelight.rotten_fruit.of",
+          "with": [
+            {
+              "translate": "item.fruitsdelight.mangosteen"
+            }
+          ]
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "gardendelight:item/rotten/mangosteen"
+        }
+      },
+      {
+        "when": {
+          "translate": "item.gardendelight.rotten_fruit.of",
+          "with": [
+            {
+              "translate": "item.fruitsdelight.bayberry"
+            }
+          ]
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "gardendelight:item/rotten/bayberry"
+        }
+      },
+      {
+        "when": {
+          "translate": "item.gardendelight.rotten_fruit.of",
+          "with": [
+            {
+              "translate": "item.fruitsdelight.kiwi"
+            }
+          ]
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "gardendelight:item/rotten/kiwi"
+        }
+      },
+      {
+        "when": {
+          "translate": "item.gardendelight.rotten_fruit.of",
+          "with": [
+            {
+              "translate": "item.fruitsdelight.fig"
+            }
+          ]
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "gardendelight:item/rotten/fig"
+        }
+      },
+      {
+        "when": {
+          "translate": "item.gardendelight.rotten_fruit.of",
+          "with": [
+            {
+              "translate": "item.fruitsdelight.mango"
+            }
+          ]
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "gardendelight:item/rotten/mango"
+        }
+      },
+      {
+        "when": {
+          "translate": "item.gardendelight.rotten_fruit.of",
+          "with": [
+            {
+              "translate": "block.muffins_thaidelight.durian"
+            }
+          ]
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "gardendelight:item/rotten/durian"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "gardendelight:item/rotten_fruit"
+    }
   }
 }
