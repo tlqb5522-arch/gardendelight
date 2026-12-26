@@ -445,4 +445,12 @@ public final class GDItems {
 
     public static void init() {
     }
+
+    /** Quả hỏng mang tên loại quả ("Quả cam hỏng"). Tên là khóa dịch nên tự đổi theo ngôn ngữ của người chơi. */
+    public static net.minecraft.world.item.ItemStack rotten(net.minecraft.world.level.ItemLike fruit) {
+        var stack = new net.minecraft.world.item.ItemStack(ROTTEN_FRUIT);
+        stack.set(net.minecraft.core.component.DataComponents.ITEM_NAME, net.minecraft.network.chat.Component.translatable(
+                "item.gardendelight.rotten_fruit.of", new net.minecraft.world.item.ItemStack(fruit).getItemName()));
+        return stack;
+    }
 }

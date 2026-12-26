@@ -311,6 +311,7 @@
   "advancements.gardendelight.lingzhi_tea.title": "Mushroom of Immortality",
   "advancements.gardendelight.lingzhi_tea.description": "Brew a bottle of lingzhi tea",
   "item.gardendelight.rotten_fruit": "Rotten Fruit",
+  "item.gardendelight.rotten_fruit.of": "Rotten %s",
   "block.gardendelight.hanging_longan": "Longan Bunch",
   "block.gardendelight.hanging_tangerine": "Tangerine",
   "block.gardendelight.hanging_guava": "Guava",
