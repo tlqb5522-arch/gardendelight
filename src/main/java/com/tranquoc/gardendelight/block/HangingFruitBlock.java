@@ -111,7 +111,7 @@ public class HangingFruitBlock extends Block implements BonemealableBlock {
     private void fall(ServerLevel level, BlockPos pos, RandomSource random) {
         level.destroyBlock(pos, false);
         for (int i = this.count(random); i > 0; i--) {
-            Block.popResource(level, pos, new ItemStack(random.nextFloat() < ROT_CHANCE ? GDItems.ROTTEN_FRUIT : this.fruit.get()));
+            Block.popResource(level, pos, random.nextFloat() < ROT_CHANCE ? GDItems.rotten(this.fruit.get()) : new ItemStack(this.fruit.get()));
         }
     }
 
