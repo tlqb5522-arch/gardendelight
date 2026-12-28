@@ -97,6 +97,10 @@ public final class GDFoods {
     public static final FoodProperties GUAVA_GLAZED_CHICKEN = food(12, 0.8F);
     public static final FoodProperties BLACK_PEPPER_BEEF = food(12, 0.8F);
     public static final FoodProperties BRAISED_PEPPER_FISH = food(10, 0.8F);
+    public static final FoodProperties WHITE_RADISH = food(2, 0.4F);
+    public static final FoodProperties WHITE_RADISH_SLICES = food(1, 0.3F);
+    public static final FoodProperties RADISH_PORK_SOUP = food(9, 0.7F);
+    public static final FoodProperties RADISH_BEEF_STEW = food(13, 0.8F);
     public static final FoodProperties TURMERIC_CHICKEN_CURRY = food(14, 0.8F);
     public static final FoodProperties BANH_XEO = food(11, 0.7F);
     public static final FoodProperties GOLDEN_MILK = food(4, 0.5F);

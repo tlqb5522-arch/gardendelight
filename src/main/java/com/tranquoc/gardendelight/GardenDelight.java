@@ -90,6 +90,7 @@ public class GardenDelight implements ModInitializer {
         // Đợt 5: ổi ở xavan và rừng rậm, nghệ và hồ tiêu ở rừng rậm, lá lốt dưới tán rừng
         tree("guava", 0.9F, 2.0F, ConventionalBiomeTags.IS_SAVANNA);
         tree("guava", 0.8F, 2.0F, BiomeTags.IS_JUNGLE);
+        wild("wild_white_radish", 0.2F, 0.9F, ConventionalBiomeTags.IS_PLAINS);
         wild("wild_turmeric", 0.8F, 2.0F, BiomeTags.IS_JUNGLE);
         wild("pepper_vine", 0.8F, 2.0F, BiomeTags.IS_JUNGLE);
         wild("wild_lolot", 0.6F, 1.0F, BiomeTags.IS_FOREST);

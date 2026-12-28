@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gardendelight:white_radish"
+  ],
+  "result": {
+    "id": "gardendelight:white_radish_seeds",
+    "count": 1
+  }
+}

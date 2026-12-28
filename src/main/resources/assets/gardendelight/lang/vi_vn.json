@@ -386,5 +386,13 @@
   "advancements.gardendelight.starfruit.description": "Hái một quả khế chín",
   "advancements.gardendelight.starlight_che.title": "Bát chè đựng cả trời sao",
   "advancements.gardendelight.starlight_che.description": "Nấu chè từ khế, hoa quỳnh và nấm tuyết",
-  "item.gardendelight.sliced_green_starfruit": "Khế xanh thái lát"
+  "item.gardendelight.sliced_green_starfruit": "Khế xanh thái lát",
+  "item.gardendelight.white_radish": "Củ cải trắng",
+  "item.gardendelight.white_radish_seeds": "Hạt củ cải trắng",
+  "item.gardendelight.white_radish_slices": "Củ cải trắng thái lát",
+  "item.gardendelight.radish_pork_soup": "Canh củ cải thịt băm",
+  "item.gardendelight.radish_beef_stew": "Bò kho củ cải",
+  "block.gardendelight.white_radish_crop": "Cây củ cải trắng",
+  "block.gardendelight.wild_white_radish": "Củ cải trắng dại",
+  "block.gardendelight.white_radish_crate": "Thùng củ cải trắng"
 }
