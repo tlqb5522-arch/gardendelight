@@ -117,6 +117,8 @@ public final class GDBlocks {
             BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.white()));
     public static final Block TURMERIC_CROP = crop("turmeric_crop", () -> GDItems.TURMERIC);
     public static final Block TURMERIC_CRATE = crate("turmeric_crate");
+    public static final Block WHITE_RADISH_CROP = crop("white_radish_crop", () -> GDItems.WHITE_RADISH_SEEDS);
+    public static final Block WHITE_RADISH_CRATE = crate("white_radish_crate");
     public static final Block LOLOT_CROP = register("lolot_crop", p -> new ShadeCropBlock(() -> GDItems.LOLOT_LEAF, () -> GDItems.LOLOT_LEAF, p),
             BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT));
     public static final Block LOLOT_CRATE = crate("lolot_crate");
@@ -182,6 +184,7 @@ public final class GDBlocks {
     public static final Block WILD_DRAGON_FRUIT = wild("wild_dragon_fruit", MobEffects.FIRE_RESISTANCE, 6);
     public static final Block WILD_SESAME = wild("wild_sesame", MobEffects.SATURATION, 6);
 
+    public static final Block WILD_WHITE_RADISH = wild("wild_white_radish", MobEffects.HASTE, 6);
     public static final Block WILD_TURMERIC = wild("wild_turmeric", MobEffects.REGENERATION, 6);
     public static final Block WILD_LOLOT = wild("wild_lolot", MobEffects.NIGHT_VISION, 6);
 

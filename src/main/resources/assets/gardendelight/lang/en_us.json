@@ -384,5 +384,13 @@
   "advancements.gardendelight.starfruit.description": "Pick a ripe starfruit",
   "advancements.gardendelight.starlight_che.title": "A Bowl Full of Stars",
   "advancements.gardendelight.starlight_che.description": "Cook a sweet soup of starfruit, epiphyllum and snow fungus",
-  "item.gardendelight.sliced_green_starfruit": "Sliced Green Starfruit"
+  "item.gardendelight.sliced_green_starfruit": "Sliced Green Starfruit",
+  "item.gardendelight.white_radish": "White Radish",
+  "item.gardendelight.white_radish_seeds": "White Radish Seeds",
+  "item.gardendelight.white_radish_slices": "White Radish Slices",
+  "item.gardendelight.radish_pork_soup": "White Radish and Pork Soup",
+  "item.gardendelight.radish_beef_stew": "Beef Stewed with White Radish",
+  "block.gardendelight.white_radish_crop": "White Radish Crop",
+  "block.gardendelight.wild_white_radish": "Wild White Radish",
+  "block.gardendelight.white_radish_crate": "White Radish Crate"
 }

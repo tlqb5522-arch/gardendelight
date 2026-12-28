@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "gardendelight:white_radish_slices",
+    "gardendelight:white_radish_slices",
+    "#c:foods/raw_beef",
+    "gardendelight:black_pepper",
+    "#gardendelight:garlic_or_onion"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "gardendelight:radish_beef_stew",
+    "count": 1
+  }
+}

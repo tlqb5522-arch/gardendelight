@@ -177,6 +177,12 @@ public final class GDItems {
     public static final Item WILD_TURMERIC = blockItem(GDBlocks.WILD_TURMERIC, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
     public static final Item TURMERIC_CRATE = blockItem(GDBlocks.TURMERIC_CRATE, new Item.Properties());
     public static final Item TURMERIC = seed("turmeric", GDBlocks.TURMERIC_CROP, villager(new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    // Củ cải trắng
+    public static final Item WILD_WHITE_RADISH = blockItem(GDBlocks.WILD_WHITE_RADISH, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+    public static final Item WHITE_RADISH_CRATE = blockItem(GDBlocks.WHITE_RADISH_CRATE, new Item.Properties());
+    public static final Item WHITE_RADISH = register("white_radish", Item::new, villager(food(GDFoods.WHITE_RADISH, null).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)));
+    public static final Item WHITE_RADISH_SEEDS = seed("white_radish_seeds", GDBlocks.WHITE_RADISH_CROP, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+    public static final Item WHITE_RADISH_SLICES = register("white_radish_slices", Item::new, food(GDFoods.WHITE_RADISH_SLICES, FoodValues.ConsumableValues.FAST_FOOD).compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM));
     public static final Item TURMERIC_POWDER = register("turmeric_powder", Item::new, new Item.Properties());
     public static final Item WILD_LOLOT = blockItem(GDBlocks.WILD_LOLOT, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
     public static final Item LOLOT_CRATE = blockItem(GDBlocks.LOLOT_CRATE, new Item.Properties());
@@ -327,6 +333,10 @@ public final class GDItems {
             bowl(GDFoods.BLACK_PEPPER_BEEF, FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION));
     public static final Item BRAISED_PEPPER_FISH = register("braised_pepper_fish", props -> new ConsumableItem(props, true),
             bowl(GDFoods.BRAISED_PEPPER_FISH, FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION));
+    public static final Item RADISH_PORK_SOUP = register("radish_pork_soup", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.RADISH_PORK_SOUP, FoodValues.ConsumableValues.NOURISHMENT_SHORT_DURATION));
+    public static final Item RADISH_BEEF_STEW = register("radish_beef_stew", props -> new ConsumableItem(props, true),
+            bowl(GDFoods.RADISH_BEEF_STEW, FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION));
     public static final Item TURMERIC_CHICKEN_CURRY = register("turmeric_chicken_curry", props -> new ConsumableItem(props, true),
             bowl(GDFoods.TURMERIC_CHICKEN_CURRY, FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION));
     public static final Item BANH_XEO = register("banh_xeo", Item::new, food(GDFoods.BANH_XEO, null));
